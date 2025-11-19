@@ -1,0 +1,7 @@
+feat(auth): add Google login support
+
+Issue: #123
+
+Description:
+- Add Google OAuth button to login screen
+- Wire up backend /auth/google endpoint
