@@ -136,7 +136,7 @@ Update game metadata and assets.
 
 #### PATCH `/api/games/{id}/status` – Change game status
 
-Change the status of a game, e.g. mark it as ready for publishing.
+Change the status of a game, e.g. mark it as ready for publishing. Admin can put this game online or reject it
 
 - **Auth:** JWT required  
 - **Content type:** `application/json`  
@@ -152,7 +152,11 @@ Change the status of a game, e.g. mark it as ready for publishing.
 }
 ```
 
-Example: `"action": "READY-FOR-PUBLISHING"`.
+Actions:
+
+- MARK-READY-FOR-PUBLISHING
+- MARK-ONLINE (admin only)
+- MARK-REJECTED (admin only)
 
 - **Response:** `204 No Content`  
 - **Possible error codes:** `400`, `401`, `403`, `404`, `409`, `422`, `500`
@@ -175,7 +179,7 @@ Delete a game.
 
 #### GET `/api/games` – Get all games
 
-Retrieve all games for the current developer / context.
+Retrieve all games for the current developer / context. If admin is making a request - view games from all developers
 
 - **Auth:** JWT required  
 - **Response:**
@@ -205,6 +209,8 @@ Retrieve all games for the current developer / context.
 ---
 
 #### GET `/api/games/{id}` – Get game by ID
+
+Get game info. If admin is making a request—can get info of any game.
 
 - **Auth:** JWT required  
 - **Path params:**
