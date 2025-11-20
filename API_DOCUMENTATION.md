@@ -323,7 +323,7 @@ Retrieve all games for the current developer / context.
 
 ---
 
-#### GET `/api/games/{id}/achievements/{achId}` – Get achievement by ID
+#### GET `/api/games/{id}/achievements/{achId}` – Get achievement by ID (optional)
 
 - **Auth:** JWT required  
 - **Path params:**
