@@ -40,6 +40,12 @@ dependencies {
     testImplementation("org.springframework.modulith:spring-modulith-starter-test")
     testImplementation("org.springframework.security:spring-security-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    //cloudinary
+    implementation("com.cloudinary:cloudinary-http44:1.39.0")
+    //env support
+    implementation("io.github.cdimascio:dotenv-java:2.2.0")
+
 }
 
 dependencyManagement {

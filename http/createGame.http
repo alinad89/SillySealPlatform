@@ -1,0 +1,41 @@
+### Create new game (multipart)
+POST http://localhost:8080/api/games
+Content-Type: multipart/form-data; boundary=GameBoundary
+
+--GameBoundary
+Content-Disposition: form-data; name="metadata"
+Content-Type: application/json
+
+{
+  "key": "tic-tac-toe",
+  "name": "Tic Tac Toe",
+  "description": "Classic 3x3 Tic Tac Toe game against an AI.",
+  "rules": "Place three of your marks in a horizontal, vertical, or diagonal row to win.",
+  "shortDescription": "Simple Tic Tac Toe game.",
+  "tags": ["board", "turn-based", "ai"],
+  "version": "1.0.0",
+  "url": "https://example.com/tictactoe"
+}
+
+--GameBoundary
+Content-Disposition: form-data; name="thumbnail"; filename="thumbnail.png"
+Content-Type: image/png
+
+< ./thumbnail.png
+
+--GameBoundary
+Content-Disposition: form-data; name="coverImage"; filename="cover.png"
+Content-Type: image/png
+
+< ./cover.png
+--GameBoundary
+Content-Disposition: form-data; name="backendFiles"; filename="backend-bundle.py"
+Content-Type: application/zip
+
+< ./main.py
+--GameBoundary
+Content-Disposition: form-data; name="frontendFiles"; filename="frontend-bundle.py"
+Content-Type: application/zip
+
+< ./main.py
+--GameBoundary--
