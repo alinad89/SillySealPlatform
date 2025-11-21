@@ -1,0 +1,16 @@
+### Get current platform info
+GET http://localhost:8080/api/platform-info
+Accept: application/json
+
+###
+
+### Update platform info (PATCH)
+PATCH http://localhost:8080/api/platform-info
+Content-Type: application/json
+Accept: application/json
+
+{
+  "gameplayInfo": "Matches are played to 10 points. Players can join public or private lobbies.",
+  "navigationInfo": "Use the sidebar to access Games, Friends, and Settings. The search bar filters games in real-time.",
+  "accountManagement": "You can change your email, password, and notification settings from the Profile > Account page."
+}
