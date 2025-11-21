@@ -388,7 +388,7 @@ All non-2xx responses use the same JSON structure:
 
 ### Admin
 
-#### PATCH `/api/platform/info` – Edit platform information
+#### PATCH `/api/platform-info` – Edit platform information
 
 Edit information for chatbot about the platform
 
@@ -402,6 +402,24 @@ Edit information for chatbot about the platform
 }
 ```
 - **Response:** `204 No Content`
+
+- **Possible error codes:** `400`, `401`, `403`, `500`
+
+---
+
+#### GET `/api/platform-info` – Get platform information
+
+Get information for chatbot about the platform
+
+- **Auth:** JWT required
+- **Response:** `200 OK`
+```json
+{
+	gameplayInfo: String,
+	navigationInfo: String,
+	accountManagement: String
+}
+```
 
 - **Possible error codes:** `400`, `401`, `403`, `500`
 
