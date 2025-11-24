@@ -12,7 +12,7 @@ Content-Type: application/json
   "description": "Classic 3x3 Tic Tac Toe game against an AI.",
   "rules": "Place three of your marks in a horizontal, vertical, or diagonal row to win.",
   "shortDescription": "Simple Tic Tac Toe game.",
-  "tags": ["board", "turn-based", "ai"],
+  "tags": ["RACING"],
   "version": "1.0.0",
   "url": "https://example.com/tictactoe"
 }

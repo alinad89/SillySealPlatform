@@ -3,6 +3,6 @@ POST http://localhost:8080/api/developers
 Content-Type: application/json
 
 {
-  "name": "Cool Dev",
-  "email": "cool.dev@example.com"
+  "name": "Temp Developer",
+  "email": "temp.developer@example.com"
 }

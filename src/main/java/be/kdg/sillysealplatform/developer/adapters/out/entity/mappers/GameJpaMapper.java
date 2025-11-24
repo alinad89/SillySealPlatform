@@ -27,7 +27,7 @@ public final class GameJpaMapper {
                 entity.getShortDescription(),
                 entity.getRules(),
                 entity.getVersion(),
-                new ArrayList<>(entity.getTags()),
+                entity.getTags(),
                 entity.getUrl(),
                 entity.getThumbnailUrl(),
                 entity.getCoverImageUrl(),

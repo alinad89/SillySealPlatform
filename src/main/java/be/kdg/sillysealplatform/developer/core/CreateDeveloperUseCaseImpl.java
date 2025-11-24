@@ -17,29 +17,12 @@ import java.util.UUID;
 @Transactional
 public class CreateDeveloperUseCaseImpl implements CreateDeveloperUseCase {
 
-    private final LoadDeveloperPort loadDeveloperPort;
     private final SaveDeveloperPort saveDeveloperPort;
 
     @Override
     public Developer createDeveloper(CreateDeveloperCommand command) {
-
-
         Developer developer = Developer.create(command.name(), command.email());
-
         return saveDeveloperPort.save(developer);
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public Developer getDeveloperById(UUID id) {
-        return loadDeveloperPort.findById(new DeveloperId(id))
-                .orElseThrow(() -> new IllegalArgumentException("Developer not found with id: " + id));
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public Developer getDeveloperByEmail(String email) {
-        return loadDeveloperPort.findByEmail(email)
-                .orElseThrow(() -> new IllegalArgumentException("Developer not found with email: " + email));
-    }
 }

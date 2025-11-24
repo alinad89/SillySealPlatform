@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.developer.adapters.out.entity;
 
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
+import be.kdg.sillysealplatform.developer.domain.GameTags;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -47,7 +48,8 @@ public class GameJpaEntity {
     @ElementCollection
     @CollectionTable(name = "game_tags", joinColumns = @JoinColumn(name = "game_id"))
     @Column(name = "tag")
-    private List<String> tags = new ArrayList<>();
+    @Enumerated(EnumType.STRING)
+    private List<GameTags> tags = new ArrayList<>();
 
     private String url;
 
@@ -76,7 +78,7 @@ public class GameJpaEntity {
             String rules,
             String shortDescription,
             String version,
-            List<String> tags,
+            List<GameTags> tags,
             String url,
             String thumbnailUrl,
             String coverImageUrl,
@@ -94,7 +96,7 @@ public class GameJpaEntity {
         this.rules = rules;
         this.shortDescription = shortDescription;
         this.version = version;
-        this.tags = tags != null ? new ArrayList<>(tags) : new ArrayList<>();
+        this.tags = tags;
         this.url = url;
         this.thumbnailUrl = thumbnailUrl;
         this.coverImageUrl = coverImageUrl;
