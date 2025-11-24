@@ -1,13 +1,10 @@
-package be.kdg.sillysealplatform.developer.adapters.out;
+package be.kdg.sillysealplatform.developer.adapters.out.repository;
 
 import be.kdg.sillysealplatform.developer.adapters.out.entity.GameJpaEntity;
-import be.kdg.sillysealplatform.developer.domain.Game;
-import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Repository

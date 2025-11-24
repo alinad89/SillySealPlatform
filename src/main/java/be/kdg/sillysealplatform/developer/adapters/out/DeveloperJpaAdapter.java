@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.developer.adapters.out;
 
 import be.kdg.sillysealplatform.developer.adapters.out.entity.mappers.DeveloperJpaMapper;
+import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRepository;
 import be.kdg.sillysealplatform.developer.domain.Developer;
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;
 import be.kdg.sillysealplatform.developer.domain.ports.out.LoadDeveloperPort;

@@ -1,0 +1,8 @@
+### Create Admin
+POST http://localhost:8080/api/admins
+Content-Type: application/json
+
+{
+  "email": "admin@sillyseal.dev",
+  "sub": "temp-sub-for-now"
+}
