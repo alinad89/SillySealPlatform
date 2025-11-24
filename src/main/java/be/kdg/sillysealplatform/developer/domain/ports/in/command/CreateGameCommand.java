@@ -7,7 +7,6 @@ import java.util.List;
 
 public record CreateGameCommand(
         DeveloperId developerId,
-        String key,
         String name,
         String description,
         String shortDescription,
@@ -17,7 +16,6 @@ public record CreateGameCommand(
         String url,
         String thumbnailUrl,
         String coverImageUrl,
-        String backendBundleUrl,
-        String frontendBundleUrl
+        String backendBundleUrl
 ) {
 }

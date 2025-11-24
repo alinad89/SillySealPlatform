@@ -22,11 +22,7 @@ public class GameJpaAdapter implements SaveGamePort, LoadGamePort {
 
     @Override
     public Game save(Game game) {
-        UUID developerId = game.getDeveloper().id();
-        DeveloperJpaEntity developerEntity = developerRepository.findById(developerId)
-                .orElseThrow(() -> new IllegalStateException("Developer JPA entity not found for id " + developerId));
-
-        var entity = GameJpaMapper.toJpa(game, developerEntity);
+        var entity = GameJpaMapper.toJpa(game);
         var saved = gameRepository.save(entity);
         return GameJpaMapper.fromJpa(saved);
     }
