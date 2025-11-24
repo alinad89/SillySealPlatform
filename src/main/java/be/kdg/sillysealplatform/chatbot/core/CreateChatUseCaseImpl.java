@@ -7,14 +7,17 @@ import be.kdg.sillysealplatform.chatbot.port.out.SaveChatPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class CreateChatUseCaseImpl implements CreateChatUseCase {
-    private final SaveChatPort saveChatPort;
+    private final List<SaveChatPort> saveChatPort;
 
     @Override
     public Chat handle(CreateChatCommand command) {
         var chat = Chat.create(command.user(), command.messageContent());
-        return saveChatPort.save(chat);
+        saveChatPort.forEach(p -> p.save(chat));
+        return chat;
     }
 }
