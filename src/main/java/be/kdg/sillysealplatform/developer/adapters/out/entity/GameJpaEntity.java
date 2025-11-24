@@ -16,19 +16,11 @@ import java.util.UUID;
 @Table(name = "games")
 @Getter
 @NoArgsConstructor
-@AllArgsConstructor
 public class GameJpaEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "developer_id", nullable = false)
-    private DeveloperJpaEntity developer;
-
-    @Column(nullable = false)
-    private String key;
 
     @Column(nullable = false)
     private String name;
@@ -67,12 +59,10 @@ public class GameJpaEntity {
     private LocalDateTime updatedAt;
 
     private String backendBundleUrl;
-    private String frontendBundleUrl;
 
 
     public GameJpaEntity(
             UUID id,
-            String key,
             String name,
             String description,
             String rules,
@@ -83,14 +73,11 @@ public class GameJpaEntity {
             String thumbnailUrl,
             String coverImageUrl,
             GameStatus status,
-            DeveloperJpaEntity developer,
             LocalDateTime createdAt,
             LocalDateTime updatedAt,
-            String backendBundleUrl,
-            String frontendBundleUrl
+            String backendBundleUrl
     ) {
         this.id = id;
-        this.key = key;
         this.name = name;
         this.description = description;
         this.rules = rules;
@@ -101,10 +88,8 @@ public class GameJpaEntity {
         this.thumbnailUrl = thumbnailUrl;
         this.coverImageUrl = coverImageUrl;
         this.status = status;
-        this.developer = developer;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.backendBundleUrl = backendBundleUrl;
-        this.frontendBundleUrl = frontendBundleUrl;
     }
 }

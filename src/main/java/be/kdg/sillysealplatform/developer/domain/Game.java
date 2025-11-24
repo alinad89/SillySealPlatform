@@ -10,28 +10,25 @@ import java.util.List;
 public class Game {
 
     private GameId id;
-    private String key;
     private String name;
     private String description;
     private String rules;
     private String shortDescription;
     private String version;
     private List<GameTags> tags;
-    private String url;
+    private String url; // if option 2 - we get it from them
+                        // if option 1 - we build it ourselves
 
     // NEW
     private String thumbnailUrl;
     private String coverImageUrl;
 
     private GameStatus status;
-    private DeveloperId developer;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private String backendBundleUrl;
-    private String frontendBundleUrl;
+    private String backendBundleUrl; // null when option 2
 
-    private Game(DeveloperId developer,
-                 String key,
+    private Game(
                  String name,
                  String description,
                  String shortDescription,
@@ -41,11 +38,9 @@ public class Game {
                  String url,
                  String thumbnailUrl,
                  String coverImageUrl,
-                 String backendBundleUrl,
-                 String frontendBundleUrl) {
+                 String backendBundleUrl
+    ) {
 
-        this.developer = developer;
-        this.key = key;
         this.name = name;
         this.description = description;
         this.shortDescription = shortDescription;
@@ -56,11 +51,9 @@ public class Game {
         this.thumbnailUrl = thumbnailUrl;
         this.coverImageUrl = coverImageUrl;
         this.backendBundleUrl = backendBundleUrl;
-        this.frontendBundleUrl = frontendBundleUrl;
     }
 
-    public static Game create(DeveloperId developer,
-                              String key,
+    public static Game create(
                               String name,
                               String description,
                               String shortDescription,
@@ -70,12 +63,10 @@ public class Game {
                               String url,
                               String thumbnailUrl,
                               String coverImageUrl,
-                              String backendBundleUrl,
-                              String frontendBundleUrl) {
+                              String backendBundleUrl
+    ) {
 
         Game game = new Game(
-                developer,
-                key,
                 name,
                 description,
                 shortDescription,
@@ -85,8 +76,7 @@ public class Game {
                 url,
                 thumbnailUrl,
                 coverImageUrl,
-                backendBundleUrl,
-                frontendBundleUrl
+                backendBundleUrl
         );
 
         game.status = GameStatus.IN_DEVELOPMENT;
@@ -96,8 +86,6 @@ public class Game {
     }
 
     public static Game rehydrate(GameId id,
-                                 DeveloperId developer,
-                                 String key,
                                  String name,
                                  String description,
                                  String shortDescription,
@@ -108,14 +96,11 @@ public class Game {
                                  String thumbnailUrl,
                                  String coverImageUrl,
                                  String backendBundleUrl,
-                                 String frontendBundleUrl,
                                  GameStatus status,
                                  LocalDateTime createdAt,
                                  LocalDateTime updatedAt) {
 
         Game game = new Game(
-                developer,
-                key,
                 name,
                 description,
                 shortDescription,
@@ -125,8 +110,7 @@ public class Game {
                 url,
                 thumbnailUrl,
                 coverImageUrl,
-                backendBundleUrl,
-                frontendBundleUrl
+                backendBundleUrl
         );
 
         game.id = id;
@@ -172,7 +156,6 @@ public class Game {
     }
 
 
-
     public void updateMetadata(
                                String description,
                                String rules,
@@ -200,8 +183,4 @@ public class Game {
         this.updatedAt = LocalDateTime.now();
     }
 
-    public void updateFrontendBundle(String newFrontendBundleUrl) {
-        this.frontendBundleUrl = newFrontendBundleUrl;
-        this.updatedAt = LocalDateTime.now();
-    }
 }

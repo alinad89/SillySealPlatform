@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public class Lobby {
     private UUID id;
-    private final List<Player> players;
+//    private final List<Player> players;
     private Game game;
     private LobbyStatus status;
 }

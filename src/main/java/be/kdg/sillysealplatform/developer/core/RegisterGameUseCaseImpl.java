@@ -25,7 +25,6 @@ public class RegisterGameUseCaseImpl implements RegisterGameUseCase {
                 .orElseThrow(() -> new DeveloperNotFoundException(command.developerId()));
 
         Game game = developer.createGame(
-                command.key(),
                 command.name(),
                 command.description(),
                 command.shortDescription(),
@@ -35,8 +34,7 @@ public class RegisterGameUseCaseImpl implements RegisterGameUseCase {
                 command.url(),
                 command.thumbnailUrl(),
                 command.coverImageUrl(),
-                command.backendBundleUrl(),
-                command.frontendBundleUrl()
+                command.backendBundleUrl()
         );
 
         return saveGamePort.save(game);

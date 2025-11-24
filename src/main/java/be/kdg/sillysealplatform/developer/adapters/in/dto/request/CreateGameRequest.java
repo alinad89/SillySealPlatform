@@ -6,13 +6,12 @@ import java.util.List;
 import java.util.UUID;
 
 public record CreateGameRequest(
-        String key,
         String name,
         String description,
         String rules,
         String shortDescription,
         List<GameTags> tags,
         String version,
-        String url
+        String url // option 1 - no url, option 2 - yes
 ) {
 }
