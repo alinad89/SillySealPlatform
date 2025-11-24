@@ -824,7 +824,7 @@ POST a friend
 ```
 
 Get all friends
-#### GET `/api/friendlists/me` - get a friendlist for current user
+#### GET `/api/friend-lists/me` - get a friendlist for current user
 - **Auth:** JWT required
 - **Request body:** none
 - **Response:** 200/204
