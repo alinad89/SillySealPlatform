@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ChatJpaAdapter implements SaveChatPort {
 
-    private ChatRepository chatRepository;
+    private final ChatRepository chatRepository;
 
     @Override
     public Chat save(Chat chat) {
