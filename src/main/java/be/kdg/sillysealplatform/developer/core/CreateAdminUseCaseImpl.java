@@ -15,6 +15,7 @@ public class CreateAdminUseCaseImpl implements CreateAdminUseCase {
     @Override
     public Administrator createAdministrator(CreateAdminCommand command) {
         Administrator admin = Administrator.create(
+                command.id(),
                 command.email(),
                 command.sub()
         );

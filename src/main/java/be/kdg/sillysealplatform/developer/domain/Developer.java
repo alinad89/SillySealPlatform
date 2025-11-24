@@ -5,6 +5,7 @@ import lombok.Getter;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Getter
 public class Developer {
@@ -20,8 +21,12 @@ public class Developer {
         this.games = new ArrayList<>();
     }
 
-    public static Developer create(String name, String email) {
-        return new Developer(name, email);
+    public static Developer create(DeveloperId id, String name, String email) {
+        Developer developer = new Developer(name, email);
+        developer.id = (id != null)
+                ? id
+                : new DeveloperId(UUID.randomUUID());
+        return developer;
     }
 
     public static Developer rehydrate(DeveloperId id, String name, String email, List<Game> games) {

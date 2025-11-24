@@ -15,7 +15,6 @@ import java.util.UUID;
 public class AdministratorJpaEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     private String email;

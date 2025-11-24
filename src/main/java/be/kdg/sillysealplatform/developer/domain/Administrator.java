@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
+import java.util.UUID;
+
 @Getter
 public class Administrator {
 
@@ -17,10 +19,13 @@ public class Administrator {
         this.sub = sub;
     }
 
-    public static Administrator create(String email,String sub) {
-        return new Administrator(email,sub);
+    public static Administrator create(AdministratorId id, String email, String sub) {
+        Administrator admin = new Administrator(email, sub);
+        admin.id = (id != null)
+                ? id
+                : new AdministratorId(UUID.randomUUID());
+        return admin;
     }
-
     public static Administrator rehydrate(AdministratorId id,String email,String sub) {
         Administrator admin = new Administrator(email,sub);
         admin.id = id;

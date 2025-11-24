@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.developer.adapters.in;
 
+import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStatusAction;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStatusRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.EditGameRequest;
@@ -195,7 +196,7 @@ public class GameController {
                 new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
 
         // Right now we only support marking ONLINE
-        if (request.action() == GameStatus.ONLINE) {
+        if (request.action() == ChangeGameStatusAction.MARK_ONLINE) {
             MarkGameOnlineCommand command = new MarkGameOnlineCommand(gameId, adminId);
             markGameOnlineUseCase.markGameOnline(command);
             return ResponseEntity.noContent().build(); // 204

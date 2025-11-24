@@ -21,7 +21,7 @@ public class CreateDeveloperUseCaseImpl implements CreateDeveloperUseCase {
 
     @Override
     public Developer createDeveloper(CreateDeveloperCommand command) {
-        Developer developer = Developer.create(command.name(), command.email());
+        Developer developer = Developer.create(command.id() ,command.name(), command.email());
         return saveDeveloperPort.save(developer);
     }
 
