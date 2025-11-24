@@ -505,3 +505,420 @@ Post new message to chat
 ```
 
 - **Possible error codes:** `400`, `401`, `403`, `500`
+
+# Platform BC
+#### POST `/api/players` - save new player in our system
+
+Create new player
+- **Auth:** JWT required
+- **Request body:** none (info from jwt)
+- **Response:** 201
+- **Response body:**
+
+```json
+{
+	id: String
+}
+```
+
+- **Possible error codes:** `401`, `403`, `500`
+
+
+#### POST `/api/lobbies` - create new lobby
+
+Create new lobby
+- **Auth:** JWT required
+- **Request body:**
+```json
+{
+	gameId: String
+}
+```
+- **Response:** 201
+- **Response body:**
+
+```json
+{
+	lobbyId: String,
+	key: String (will be displayed to user and used by other players to join the lobby)
+}
+```
+
+- **Possible error codes:** `401`, `403`, `500`
+
+
+
+#### GET `/api/lobbies/me` - get my current lobby
+
+Get my lobby
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 200/204
+- **Response body:**
+
+```json
+{
+	players: [
+		{
+			id: String,
+			username: String
+		}
+	],
+	game: {
+		id: String,
+		name: String,
+		thumbnail: String,
+		url: String,
+		developerName: String
+	},
+	withAi: boolean,
+	status: String,
+	key: String (will be displayed to user and used by other players to join the lobby)
+}
+```
+- **Possible status values:** `WAITING`, `IN-GAME`
+
+- **Possible error codes:** `401`, `403`, `500`
+
+
+#### PATCH `/api/lobbies/me/status` - change my current lobby status (e.g. start game)
+
+Change status of lobby
+- **Auth:** JWT required
+- **Request body:**
+``` json
+{
+	action: String
+}
+```
+- **Response:** 204
+- **Possible action values:** `START_GAME`, `SEARCH_FOR_OPPONENT`
+- **Possible error codes:** `401`, `403`, `500`
+
+#### PATCH `/api/lobbies/me/with-ai` - change my current lobby mode (e.g. PvP, PvE)
+
+Change mode of lobby
+- **Auth:** JWT required
+- **Request body:**
+``` json
+{
+	withAi: boolean
+}
+```
+- **Response:** 204
+- **Possible error codes:** `401`, `403`, `500`
+
+#### GET `/api/platform/games` – Get all platform available games
+
+Retrieve all games for the platform
+
+- **Auth**: none
+- **Parameters:** `searchQuery`, `filterBy=tags`,
+- **Response:**
+  - `200 OK` – list of games
+  - `204 No Content` – no games
+
+```json
+[
+  {
+    "id": "String",
+    "key": "String",
+    "name": "String",
+    "description": "String",
+    "thumbnailUrl": "String",
+    "coverImageUrl": "String",
+    "rules": "String",
+    "shortDescription": "String",
+    "tags": ["String"],
+    "version": "String",
+    "url": "String",
+    "developerName": "String"
+  }
+]
+```
+
+- **Possible error codes:** `401`, `500`
+
+---
+
+#### GET `/api/platform/games/{id}` – Get game by ID from platform
+
+- **Auth:** none
+- **Path params:**
+  - `id` – game ID
+
+- **Response:** `200 OK`
+
+```json
+{
+  "id": "String",
+  "key": "String",
+  "name": "String",
+  "description": "String",
+  "thumbnailUrl": "String",
+  "coverImageUrl": "String",
+  "rules": "String",
+  "shortDescription": "String",
+  "tags": ["String"],
+  "version": "String",
+  "achievements": [
+	  {
+		  id: String,
+		  name:String,
+		  iconUrl:String,
+		  instructions: String,
+	  }
+  ],
+  "url": "String",
+  "developerName": "String"
+}
+```
+
+- **Possible error codes:** `401`, `404`, `500`
+
+
+#### GET `/api/game-libraries/me` - get my library
+
+Get my game library
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 200
+- **Response body:**
+
+```json
+{
+	games: [
+		{
+			game:
+				{
+				  "id": "String",
+				  "key": "String",
+				  "name": "String",
+				  "description": "String",
+				  "thumbnailUrl": "String",
+				  "coverImageUrl": "String",
+				  "rules": "String",
+				  "shortDescription": "String",
+				  "tags": ["String"],
+				  "version": "String",
+				  "achievements": [
+					  {
+						  id: String,
+						  name:String,
+						  iconUrl:String,
+						  instructions: String,
+						  achievementsObtained:boolean
+					  }
+				  ],
+				  "url": "String",
+				  "developerName": "String"
+				},
+			favourite: boolean
+		}
+	]
+}
+```
+
+- **Possible error codes:** `401`, `403`, `500`
+
+
+
+#### PATCH `/api/game-libraries/me/games` - add game to library
+
+Add a new game to library
+- **Auth:** JWT required
+- **Request body:**
+```json
+{
+	gameId: String
+}
+```
+- **Response:** 204
+- **Response body:** none
+- **Possible error codes:** `401`, `403`, `500`
+
+
+#### PATCH `/api/game-libraries/me/games/{id}` - add game to favourite
+
+Add a game to favourite
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 204
+- **Response body:** none
+- **Possible error codes:** `401`, `403`, `500`
+
+
+#### POST `/api/games/{id}/purchase-session` - create purchase session
+
+Create purchase session
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 200
+- **Response body:**
+```json
+{
+	paymentUrl: String
+}
+```
+- **Possible error codes:** `401`, `403`, `500`
+
+
+#### PATCH `/api/lobbies/{key}` - join a lobby
+Join a lobby
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 200
+- **Response body:** none
+- **Possible error codes:** `401`, `403`, `500`
+
+
+
+#### GET `/api/game-sessions/{id}` - get a specific finished game info
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 200
+- **Response body:**
+```json
+{
+	date: String ("hh:mm dd:MM:yyyy"),
+	result: String ("win/lose/draw")
+}
+```
+- **Possible error codes:** `401`, `403`, `500`
+
+
+
+
+#### GET `/api/game-sessions` - get a list of finished games info
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 200
+- **Response body:**
+```json
+{
+	[
+		{
+			date: String ("hh:mm dd:MM:yyyy"),
+			result: String ("win/lose/draw")
+		}
+	]
+}
+```
+- **Possible error codes:** `401`, `403`, `500`
+# Social BC
+POST a friend
+#### POST `/api/friend-requests` - add a friend
+- **Auth:** JWT required
+- **Request body:** `userId` - id of the user who should receive it
+```json
+{
+	userId: String
+}
+```
+- **Response:** 201
+- **Response body:** `id` - invite id
+```json
+{
+	id: String
+}
+```
+
+Get all friends
+#### GET `/api/friendlists/me` - get a friendlist for current user
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 200/204
+- **Response body:**
+```json
+[
+	{
+		id: String,
+		email: String,
+		username: String
+	}
+]
+```
+
+invite friend to lobby
+#### POST `/api/lobby-invitations` - create a lobby invite
+- **Auth:** JWT required
+- **Request body:**
+```json
+{
+	lobby: String,
+	receiver: String
+}
+```
+- **Response:** 201
+- **Response body:**
+```json
+{
+	id:String
+}
+```
+
+accept a lobby invite
+#### PATCH `/api/lobby-invitations/{id}/accepted` - accept lobby invite
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 204
+- **Response body:** none
+
+
+#### GET `/api/lobby-invitations` - show all my lobby invites
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 200/204
+- **Response body:**
+```json
+[
+	{
+		id: String,
+		sender: {
+			username:String,
+			email:String,
+			id: String
+		},
+		receiver: {
+			username:String,
+			email:String,
+			id: String
+		},
+		lobbyId: String,
+		issuedAt: LocalDateTime,
+	}
+]
+```
+
+
+accept friendrequest
+#### PATCH `/api/friend-requests/{id}/accepted` - accept friend request
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 204
+- **Response body:** none
+
+
+#### GET `/api/friend-requests` - get all friend requests
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 200/204
+- **Response body:**
+```json
+[
+	{
+		id: String,
+		sender: {
+			username:String,
+			email:String,
+			id: String
+		},
+		receiver: {
+			username:String,
+			email:String,
+			id: String
+		},
+		issuedAt: LocalDateTime,
+	}
+]
+```
