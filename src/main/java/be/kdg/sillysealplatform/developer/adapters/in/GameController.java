@@ -43,8 +43,7 @@ public class GameController {
             @RequestPart("metadata") CreateGameRequest metadata,
             @RequestPart("thumbnail") MultipartFile thumbnail,
             @RequestPart("coverImage") MultipartFile coverImage,
-            @RequestPart("backendFiles") MultipartFile backendFiles,
-            @RequestPart("frontendFiles") MultipartFile frontendFiles
+            @RequestPart(value = "backendFiles", required = false) MultipartFile backendFiles
     ) throws IOException {
 
         // TODO: later get this from the authenticated user
@@ -66,45 +65,51 @@ public class GameController {
                 coverImage.getSize()
         );
 
-        // --- upload backend + frontend bundles ---
-        String backendUrl = fileStoragePort.store(
-                backendFiles.getInputStream(),
-                backendFiles.getOriginalFilename(),
-                backendFiles.getContentType(),
-                backendFiles.getSize()
-        );
+        String backendUrl = null;
+        String url = metadata.url();
 
-        String frontendUrl = fileStoragePort.store(
-                frontendFiles.getInputStream(),
-                frontendFiles.getOriginalFilename(),
-                frontendFiles.getContentType(),
-                frontendFiles.getSize()
-        );
+        boolean hasUrl = url != null && !url.isBlank();
+        boolean hasBackend = backendFiles != null && !backendFiles.isEmpty();
+
+        if (hasUrl && hasBackend) {
+            throw new IllegalArgumentException("Provide either 'url' OR 'backendFiles', not both.");
+        }
+        if (!hasUrl && !hasBackend) {
+            throw new IllegalArgumentException("You must provide either 'url' or 'backendFiles'.");
+        }
+
+        if (hasBackend) {
+            backendUrl = fileStoragePort.store(
+                    backendFiles.getInputStream(),
+                    backendFiles.getOriginalFilename(),
+                    backendFiles.getContentType(),
+                    backendFiles.getSize()
+            );
+            url = null;
+        }
 
         CreateGameCommand command = new CreateGameCommand(
                 developerId,
-                metadata.key(),
                 metadata.name(),
                 metadata.description(),
                 metadata.shortDescription(),
                 metadata.rules(),
                 metadata.version(),
                 metadata.tags(),
-                metadata.url(),
+                url,
                 thumbnailUrl,
                 coverImageUrl,
-                backendUrl,
-                frontendUrl
+                backendUrl
         );
 
         Game game = gameUseCase.createGame(command);
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new CreateGameResponse(
-                        game.getId().id().toString(),
-                        game.getKey()
+                        game.getId().id().toString()
                 ));
     }
+
 
 
 

@@ -20,8 +20,6 @@ public final class GameJpaMapper {
 
         return Game.rehydrate(
                 new GameId(entity.getId()),
-                new DeveloperId(entity.getDeveloper().getId()),
-                entity.getKey(),
                 entity.getName(),
                 entity.getDescription(),
                 entity.getShortDescription(),
@@ -32,14 +30,13 @@ public final class GameJpaMapper {
                 entity.getThumbnailUrl(),
                 entity.getCoverImageUrl(),
                 entity.getBackendBundleUrl(),
-                entity.getFrontendBundleUrl(),
                 entity.getStatus(),
                 entity.getCreatedAt(),
                 entity.getUpdatedAt()
         );
     }
 
-    public static GameJpaEntity toJpa(Game game, DeveloperJpaEntity developerEntity) {
+    public static GameJpaEntity toJpa(Game game) {
         if (game == null) {
             return null;
         }
@@ -48,7 +45,6 @@ public final class GameJpaMapper {
 
         return new GameJpaEntity(
                 gameId,
-                game.getKey(),
                 game.getName(),
                 game.getDescription(),
                 game.getRules(),
@@ -59,11 +55,9 @@ public final class GameJpaMapper {
                 game.getThumbnailUrl(),
                 game.getCoverImageUrl(),
                 game.getStatus(),
-                developerEntity,
                 game.getCreatedAt(),
                 game.getUpdatedAt(),
-                game.getBackendBundleUrl(),
-                game.getFrontendBundleUrl()
+                game.getBackendBundleUrl()
         );
     }
 }

@@ -36,7 +36,7 @@ public class Developer {
         return developer;
     }
 
-    public Game createGame(String key,
+    public Game createGame(
                            String name,
                            String description,
                            String shortDescription,
@@ -46,16 +46,14 @@ public class Developer {
                            String url,
                            String thumbnailUrl,
                            String coverImageUrl,
-                           String backendBundleUrl,
-                           String frontendBundleUrl) {
+                           String backendBundleUrl
+    ) {
 
         if (this.id == null) {
             throw new IllegalStateException("Developer must have an id before registering games.");
         }
 
         Game game = Game.create(
-                this.id,
-                key,
                 name,
                 description,
                 shortDescription,
@@ -65,8 +63,7 @@ public class Developer {
                 url,
                 thumbnailUrl,
                 coverImageUrl,
-                backendBundleUrl,
-                frontendBundleUrl
+                backendBundleUrl
         );
 
         this.games.add(game);
@@ -89,7 +86,14 @@ public class Developer {
         }
 
         // Ownership invariant in the domain
-        if (!game.getDeveloper().equals(this.id)) {
+        boolean found = false;
+        for (Game g : games){
+            if (g.getId().equals(game.getId())){
+                found = true;
+            }
+        }
+
+        if (!found){
             throw new IllegalArgumentException(
                     "Game " + game.getId() + " does not belong to developer " + this.id
             );
@@ -124,9 +128,7 @@ public class Developer {
         if (backendBundleUrl != null) {
             game.updateBackendBundle(backendBundleUrl);
         }
-        if (frontendBundleUrl != null) {
-            game.updateFrontendBundle(frontendBundleUrl);
-        }
+
 
         return game;
     }

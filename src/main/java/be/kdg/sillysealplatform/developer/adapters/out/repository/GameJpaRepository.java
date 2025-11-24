@@ -9,6 +9,4 @@ import java.util.UUID;
 
 @Repository
 public interface GameJpaRepository extends JpaRepository<GameJpaEntity, UUID> {
-    boolean existsByKey(String key);
-    List<GameJpaEntity> findByDeveloperId(UUID developerId);
 }

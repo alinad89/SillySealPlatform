@@ -1,0 +1,7 @@
+### Create a new chat
+POST http://localhost:8080/api/chats
+Content-Type: application/json
+
+{
+  "messageContent": "Hello, silly seal platform! Tell me how to use this app."
+}
