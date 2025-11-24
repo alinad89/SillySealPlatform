@@ -15,7 +15,6 @@ public class GetDeveloperMyEmailQueryImpl implements GetDeveloperByEmailQuery {
 
 
     private final LoadDeveloperPort loadDeveloperPort;
-    private final SaveDeveloperPort saveDeveloperPort;
 
     @Override
     @Transactional

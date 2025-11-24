@@ -1,0 +1,37 @@
+### Edit existing game (multipart PATCH with metadata JSON)
+PATCH http://localhost:8080/api/games/e7cfbbc7-1b12-47ea-a811-0fef49360061
+Content-Type: multipart/form-data; boundary=EditGameBoundary
+
+--EditGameBoundary
+Content-Disposition: form-data; name="metadata"
+Content-Type: application/json
+
+{
+  "description": "Updated description for Tic Tac Toe game – now with smarter AI.",
+  "rules": "Same classic rules, but the AI will try to block your moves more aggressively.",
+  "shortDescription": "Tic Tac Toe with improved AI difficulty.",
+  "version": "1.1.0",
+  "tags": ["RACING"]
+}
+
+--EditGameBoundary
+Content-Disposition: form-data; name="thumbnail"; filename="thumbnail-updated.png"
+Content-Type: image/png
+
+< ./meow.png
+--EditGameBoundary
+Content-Disposition: form-data; name="coverImage"; filename="cover-updated.png"
+Content-Type: image/png
+
+< ./cover.png
+--EditGameBoundary
+Content-Disposition: form-data; name="backendFiles"; filename="backend-v1.1.zip"
+Content-Type: application/zip
+
+< ./main.py
+--EditGameBoundary
+Content-Disposition: form-data; name="frontendFiles"; filename="frontend-v1.1.zip"
+Content-Type: application/zip
+
+< ./main.py
+--EditGameBoundary--

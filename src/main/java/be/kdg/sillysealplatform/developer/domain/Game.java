@@ -16,7 +16,7 @@ public class Game {
     private String rules;
     private String shortDescription;
     private String version;
-    private List<String> tags;
+    private List<GameTags> tags;
     private String url;
 
     // NEW
@@ -37,7 +37,7 @@ public class Game {
                  String shortDescription,
                  String rules,
                  String version,
-                 List<String> tags,
+                 List<GameTags> tags,
                  String url,
                  String thumbnailUrl,
                  String coverImageUrl,
@@ -51,7 +51,7 @@ public class Game {
         this.shortDescription = shortDescription;
         this.rules = rules;
         this.version = version;
-        this.tags = tags != null ? new ArrayList<>(tags) : new ArrayList<>();
+        this.tags = tags;
         this.url = url;
         this.thumbnailUrl = thumbnailUrl;
         this.coverImageUrl = coverImageUrl;
@@ -66,7 +66,7 @@ public class Game {
                               String shortDescription,
                               String rules,
                               String version,
-                              List<String> tags,
+                              List<GameTags> tags,
                               String url,
                               String thumbnailUrl,
                               String coverImageUrl,
@@ -103,7 +103,7 @@ public class Game {
                                  String shortDescription,
                                  String rules,
                                  String version,
-                                 List<String> tags,
+                                 List<GameTags> tags,
                                  String url,
                                  String thumbnailUrl,
                                  String coverImageUrl,
@@ -173,21 +173,19 @@ public class Game {
 
 
 
-    public void updateMetadata(String name,
+    public void updateMetadata(
                                String description,
                                String rules,
                                String shortDescription,
-                               List<String> tags,
-                               String version,
-                               String url) {
+                               List<GameTags> tags,
+                               String version) {
 
         this.name = name;
         this.description = description;
         this.rules = rules;
         this.shortDescription = shortDescription;
-        this.tags = tags != null ? new ArrayList<>(tags) : new ArrayList<>();
+        this.tags = tags;
         this.version = version;
-        this.url = url;
         this.updatedAt = LocalDateTime.now();
     }
 
