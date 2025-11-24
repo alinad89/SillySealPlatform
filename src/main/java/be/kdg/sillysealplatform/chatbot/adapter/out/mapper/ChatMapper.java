@@ -26,25 +26,22 @@ public class ChatMapper {
 
         return Chat.rehydrate(
                 new ChatId(entity.getId()),
-                user,
+                new UserId(user.userId().id()),
                 messages,
                 entity.getChatName()
         );
     }
 
-    public static ChatEntity toJpa(Chat chat) {
+    public static ChatEntity toJpa(Chat chat, UserEntity userEntity) {
         List<MessageEmbeddable> messageEmbeddables = chat.getMessages().stream()
                 .map(m -> new MessageEmbeddable(m.aiMessage(), m.content()))
                 .toList();
 
-        UserEntity userEmbeddable = new UserEntity(
-                chat.getUser().userId().id(),
-                chat.getUser().username()
-        );
+
 
         return new ChatEntity(
                 chat.getChatId().id(),
-                userEmbeddable,
+                userEntity,
                 chat.getChatName(),
                 messageEmbeddables
         );

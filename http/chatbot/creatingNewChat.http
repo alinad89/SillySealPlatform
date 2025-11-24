@@ -1,7 +1,17 @@
+@chatId=3ae9aef9-30bc-4915-a6d2-b262ee5c6507
+
 ### Create a new chat
 POST http://localhost:8080/api/chats
 Content-Type: application/json
 
 {
-  "messageContent": "Hello, silly seal platform! Tell me how to use this app."
+  "message": "Hello, silly seal platform! How do I use this app?"
+}
+
+### Post a new message to an existing chat
+POST http://localhost:8080/api/chats/{{chatId}}
+Content-Type: application/json
+
+{
+  "message": "Can you tell me more about my account settings?"
 }

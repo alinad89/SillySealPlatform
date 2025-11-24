@@ -14,7 +14,7 @@ import java.util.UUID;
 public class Chat {
     private ChatId chatId;
     private UserId user;
-    private final List<Message> messages;
+    private List<Message> messages;
     private String chatName;
 
     private Chat(ChatId chatId, UserId user, List<Message> messages, String chatName) {
@@ -34,5 +34,11 @@ public class Chat {
 
     public static Chat rehydrate(ChatId chatId, UserId user, List<Message> messages, String chatName) {
         return new Chat(chatId, user, messages, chatName);
+    }
+
+    public void postMessage(String messageContent) {
+        var list = new ArrayList<Message>(this.getMessages());
+        list.add(new Message(false, messageContent));
+        this.messages = list;
     }
 }
