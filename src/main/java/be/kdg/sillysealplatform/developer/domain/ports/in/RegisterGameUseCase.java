@@ -1,9 +1,9 @@
 package be.kdg.sillysealplatform.developer.domain.ports.in;
 
 import be.kdg.sillysealplatform.developer.domain.Game;
-import be.kdg.sillysealplatform.developer.domain.commands.CreateGameCommand;
+import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateGameCommand;
 
 
-public interface GameUseCase {
+public interface RegisterGameUseCase {
     Game createGame(CreateGameCommand command);
 }

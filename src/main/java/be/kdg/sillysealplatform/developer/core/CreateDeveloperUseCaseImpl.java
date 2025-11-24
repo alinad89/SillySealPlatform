@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.developer.core;
 
 import be.kdg.sillysealplatform.developer.domain.Developer;
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;
-import be.kdg.sillysealplatform.developer.domain.commands.CreateDeveloperCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.in.DeveloperUseCase;
+import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateDeveloperCommand;
+import be.kdg.sillysealplatform.developer.domain.ports.in.CreateDeveloperUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.out.LoadDeveloperPort;
 import be.kdg.sillysealplatform.developer.domain.ports.out.SaveDeveloperPort;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +15,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class DeveloperUseCaseImpl implements DeveloperUseCase {
+public class CreateDeveloperUseCaseImpl implements CreateDeveloperUseCase {
 
     private final LoadDeveloperPort loadDeveloperPort;
     private final SaveDeveloperPort saveDeveloperPort;

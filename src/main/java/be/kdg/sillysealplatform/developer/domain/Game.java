@@ -136,10 +136,42 @@ public class Game {
         return game;
     }
 
-    public void updateStatus(GameStatus newStatus) {
-        this.status = newStatus;
+    private void updatedAt() {
         this.updatedAt = LocalDateTime.now();
     }
+
+
+    public void markReadyForPublishing() {
+        if (this.status != GameStatus.IN_DEVELOPMENT) {
+            throw new IllegalStateException(
+                    "Game can only be marked READY_FOR_PUBLISHING from IN_DEVELOPMENT."
+            );
+        }
+        this.status = GameStatus.READY_FOR_PUBLISHING;
+        updatedAt();
+    }
+
+    public void markOnline() {
+        if (this.status != GameStatus.READY_FOR_PUBLISHING) {
+            throw new IllegalStateException(
+                    "Game can only be marked ONLINE from READY_FOR_PUBLISHING."
+            );
+        }
+        this.status = GameStatus.ONLINE;
+        updatedAt();
+    }
+
+    public void reject() {
+        if (this.status != GameStatus.READY_FOR_PUBLISHING) {
+            throw new IllegalStateException(
+                    "Game can only be rejected from READY_FOR_PUBLISHING."
+            );
+        }
+        this.status = GameStatus.REJECTED;
+        updatedAt();
+    }
+
+
 
     public void updateMetadata(String name,
                                String description,

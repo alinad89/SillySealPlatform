@@ -4,8 +4,8 @@ import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequ
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.CreateGameResponse;
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;
 import be.kdg.sillysealplatform.developer.domain.Game;
-import be.kdg.sillysealplatform.developer.domain.commands.CreateGameCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.in.GameUseCase;
+import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateGameCommand;
+import be.kdg.sillysealplatform.developer.domain.ports.in.RegisterGameUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.out.media.FileStoragePort;
 import be.kdg.sillysealplatform.developer.domain.ports.out.media.ImageStoragePort;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class GameController {
 
-    private final GameUseCase gameUseCase;
+    private final RegisterGameUseCase gameUseCase;
     private final FileStoragePort fileStoragePort;
     private final ImageStoragePort imageStoragePort;
 

@@ -1,10 +1,8 @@
-package be.kdg.sillysealplatform.developer.domain.commands;
+package be.kdg.sillysealplatform.developer.domain.ports.in.command;
 
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
-import java.util.UUID;
 
 public record CreateGameCommand(
         DeveloperId developerId,
