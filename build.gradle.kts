@@ -45,6 +45,10 @@ dependencies {
     implementation("com.cloudinary:cloudinary-http44:1.39.0")
     //env support
     implementation("io.github.cdimascio:dotenv-java:2.2.0")
+    // rabbitmq
+    implementation("org.springframework.boot:spring-boot-starter-amqp")
+    testImplementation("org.springframework.amqp:spring-rabbit-test")
+    implementation("org.springframework.modulith:spring-modulith-events-amqp")
 
 }
 

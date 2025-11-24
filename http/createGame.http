@@ -71,7 +71,7 @@ Content-Type: image/png
 Content-Disposition: form-data; name="backendFiles"; filename="backend-bundle.zip"
 Content-Type: application/zip
 
-< ./frontend-bundle.zip
+< ./backend-bundle.zip
 
 --GameBoundary--
 
