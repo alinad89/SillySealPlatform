@@ -24,12 +24,11 @@ import java.util.UUID;
 public class DeveloperController {
 
     private final CreateDeveloperUseCase createDeveloperUseCase;
-    private final EditGameUseCase editGameUseCase;
 
     @PostMapping
     public ResponseEntity<DeveloperResponse> createDeveloper() {
 
-        DeveloperId developerId = new DeveloperId(UUID.fromString("0295272a-d62e-4b7a-89fb-b13735f44238"));
+        DeveloperId developerId = new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
         String name  = "Temp Developer";
         String email = "temp.developer@example.com";
         CreateDeveloperCommand command = new CreateDeveloperCommand(developerId, name, email);
@@ -38,8 +37,6 @@ public class DeveloperController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new DeveloperResponse(developer.getId().id()));
     }
-
-
 
 
 }

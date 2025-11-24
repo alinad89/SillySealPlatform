@@ -1,7 +1,6 @@
-package be.kdg.sillysealplatform.developer.adapters.out;
+package be.kdg.sillysealplatform.developer.adapters.out.repository;
 
 import be.kdg.sillysealplatform.developer.adapters.out.entity.DeveloperJpaEntity;
-import be.kdg.sillysealplatform.developer.domain.Developer;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,16 +1,18 @@
 package be.kdg.sillysealplatform.developer.adapters.in;
 
+import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStatusAction;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStatusRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.EditGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.CreateGameResponse;
-import be.kdg.sillysealplatform.developer.domain.DeveloperId;
-import be.kdg.sillysealplatform.developer.domain.Game;
-import be.kdg.sillysealplatform.developer.domain.GameId;
-import be.kdg.sillysealplatform.developer.domain.GameTags;
+import be.kdg.sillysealplatform.developer.domain.*;
+import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatusChangeException;
 import be.kdg.sillysealplatform.developer.domain.ports.in.EditGameUseCase;
+import be.kdg.sillysealplatform.developer.domain.ports.in.MarkGameOnlineUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateGameCommand;
 import be.kdg.sillysealplatform.developer.domain.ports.in.RegisterGameUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.in.command.EditGameCommand;
+import be.kdg.sillysealplatform.developer.domain.ports.in.command.MarkGameOnlineCommand;
 import be.kdg.sillysealplatform.developer.domain.ports.out.media.FileStoragePort;
 import be.kdg.sillysealplatform.developer.domain.ports.out.media.ImageStoragePort;
 import lombok.RequiredArgsConstructor;
@@ -33,6 +35,8 @@ public class GameController {
     private final FileStoragePort fileStoragePort;
     private final ImageStoragePort imageStoragePort;
     private final EditGameUseCase editGameUseCase;
+    private final MarkGameOnlineUseCase markGameOnlineUseCase;
+
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<CreateGameResponse> registerGame(
@@ -44,7 +48,7 @@ public class GameController {
 
         // TODO: later get this from the authenticated user
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
 
         // --- upload images ---
         String thumbnailUrl = imageStoragePort.store(
@@ -121,7 +125,7 @@ public class GameController {
 
         // TODO: later get from authenticated user (for now same approach as POST)
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("0295272a-d62e-4b7a-89fb-b13735f44238"));
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
         GameId gameId = new GameId(UUID.fromString(id));
 
         // Only generate URLs when new files are uploaded.
@@ -182,6 +186,28 @@ public class GameController {
         editGameUseCase.editGame(command);
 
         return ResponseEntity.noContent().build(); // 204
+    }
+
+
+    @PatchMapping(path = "/{id}/status", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Void> changeStatus(
+            @PathVariable("id") String id,
+            @RequestBody ChangeGameStatusRequest request
+    ) {
+        GameId gameId = new GameId(UUID.fromString(id));
+
+
+        AdministratorId adminId =
+                new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
+
+        // Right now we only support marking ONLINE
+        if (request.action() == ChangeGameStatusAction.MARK_ONLINE) {
+            MarkGameOnlineCommand command = new MarkGameOnlineCommand(gameId, adminId);
+            markGameOnlineUseCase.markGameOnline(command);
+            return ResponseEntity.noContent().build(); // 204
+        }
+
+        throw new UnsupportedGameStatusChangeException(request.action());
     }
 
 }

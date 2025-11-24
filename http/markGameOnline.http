@@ -1,0 +1,7 @@
+### Mark game as ONLINE (admin approves)
+PATCH http://localhost:8080/api/games/0b8f2b56-87c4-47fc-9115-ea752c7187de/status
+Content-Type: application/json
+
+{
+  "action": "ONLINE"
+}

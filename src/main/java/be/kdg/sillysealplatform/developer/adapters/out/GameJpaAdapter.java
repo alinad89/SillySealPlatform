@@ -3,6 +3,8 @@ package be.kdg.sillysealplatform.developer.adapters.out;
 
 import be.kdg.sillysealplatform.developer.adapters.out.entity.DeveloperJpaEntity;
 import be.kdg.sillysealplatform.developer.adapters.out.entity.mappers.GameJpaMapper;
+import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRepository;
+import be.kdg.sillysealplatform.developer.adapters.out.repository.GameJpaRepository;
 import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.domain.GameId;
 import be.kdg.sillysealplatform.developer.domain.ports.out.LoadGamePort;
