@@ -1,13 +1,6 @@
 package be.kdg.sillysealplatform.chatbot.adapter.out.entity;
 
-import jakarta.persistence.CollectionTable;
-import jakarta.persistence.ElementCollection;
-import jakarta.persistence.Embeddable;
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Column;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -22,8 +15,8 @@ public class ChatEntity {
     @Id
     private UUID id;
 
-    @Embedded
-    private UserEmbeddable user;
+    @ManyToOne(fetch = FetchType.EAGER)
+    private UserEntity user;
 
     private String chatName;
 
@@ -32,26 +25,13 @@ public class ChatEntity {
     private List<MessageEmbeddable> messages = new ArrayList<>();
 
     public ChatEntity(UUID id,
-                      UserEmbeddable user,
+                      UserEntity user,
                       String chatName,
                       List<MessageEmbeddable> messages) {
         this.id = id;
         this.user = user;
         this.chatName = chatName;
         this.messages = messages;
-    }
-
-    @Embeddable
-    @NoArgsConstructor
-    @Getter
-    public static class UserEmbeddable {
-        private UUID userId;
-        private String username;
-
-        public UserEmbeddable(UUID userId, String username) {
-            this.userId = userId;
-            this.username = username;
-        }
     }
 
     @Embeddable

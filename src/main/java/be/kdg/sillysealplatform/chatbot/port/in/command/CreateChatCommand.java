@@ -1,9 +1,11 @@
 package be.kdg.sillysealplatform.chatbot.port.in.command;
 
+import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
+
 import java.util.UUID;
 
 public record CreateChatCommand(
-        UUID user,
+        UserId user,
         String messageContent
 ) {
 }

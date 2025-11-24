@@ -2,7 +2,7 @@ package be.kdg.sillysealplatform.chatbot.adapter.out.mapper;
 
 import be.kdg.sillysealplatform.chatbot.adapter.out.entity.ChatEntity;
 import be.kdg.sillysealplatform.chatbot.adapter.out.entity.ChatEntity.MessageEmbeddable;
-import be.kdg.sillysealplatform.chatbot.adapter.out.entity.ChatEntity.UserEmbeddable;
+import be.kdg.sillysealplatform.chatbot.adapter.out.entity.UserEntity;
 import be.kdg.sillysealplatform.chatbot.domain.Chat;
 import be.kdg.sillysealplatform.chatbot.domain.value.Message;
 import be.kdg.sillysealplatform.chatbot.domain.value.User;
@@ -17,11 +17,11 @@ public class ChatMapper {
                 .map(m -> new Message(m.isAiMessage(), m.getContent()))
                 .toList();
 
-        UserEmbeddable userEmbeddable = entity.getUser();
+        UserEntity userEntity = entity.getUser();
 
         User user = new User(
-                new UserId(userEmbeddable.getUserId()),
-                userEmbeddable.getUsername()
+                new UserId(userEntity.getUserId()),
+                userEntity.getUsername()
         );
 
         return Chat.rehydrate(
@@ -37,7 +37,7 @@ public class ChatMapper {
                 .map(m -> new MessageEmbeddable(m.aiMessage(), m.content()))
                 .toList();
 
-        UserEmbeddable userEmbeddable = new UserEmbeddable(
+        UserEntity userEmbeddable = new UserEntity(
                 chat.getUser().userId().id(),
                 chat.getUser().username()
         );
