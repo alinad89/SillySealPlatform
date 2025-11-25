@@ -5,6 +5,7 @@ import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStat
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.EditGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.CreateGameResponse;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameDetailsResponse;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameListItemResponse;
 import be.kdg.sillysealplatform.developer.domain.*;
 import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatusChangeException;
@@ -225,7 +226,7 @@ public class GameController {
     }
 
 
-    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping
     public ResponseEntity<List<GameListItemResponse>> getGames(
             @RequestParam(value = "search", required = false) String search
     ) {
@@ -242,6 +243,17 @@ public class GameController {
         }
 
         return ResponseEntity.ok(response);
+    }
+
+
+    @GetMapping( "/{id}")
+    public ResponseEntity<GameDetailsResponse> getGameDetails(
+            @PathVariable("id") String id
+    ) {
+        GameId gameId = new GameId(UUID.fromString(id));
+        var game = gameQueryPort.getGameDetails(gameId);
+
+        return ResponseEntity.ok(GameDetailsResponse.fromDomain(game));
     }
 
 }
