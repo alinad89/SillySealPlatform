@@ -1,6 +1,8 @@
 package be.kdg.sillysealplatform.developer.core;
 
 import be.kdg.sillysealplatform.developer.domain.Game;
+import be.kdg.sillysealplatform.developer.domain.GameId;
+import be.kdg.sillysealplatform.developer.domain.exception.GameNotFoundException;
 import be.kdg.sillysealplatform.developer.ports.in.query.GameQueryPort;
 import be.kdg.sillysealplatform.developer.ports.out.LoadGamePort;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +28,12 @@ public class GameQueryPortImpl implements GameQueryPort {
             return loadGamePort.loadAll();
         }
         return loadGamePort.searchByName(query);
+    }
+
+    @Override
+    public Game getGameDetails(GameId id) {
+        return loadGamePort.load(id)
+                .orElseThrow(() -> new GameNotFoundException(id));
     }
 
 
