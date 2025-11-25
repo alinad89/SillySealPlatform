@@ -1,0 +1,18 @@
+### 1) Remove game – happy path
+# Assumes the hard-coded developerId in controller is the owner
+DELETE http://localhost:8080/api/games/49c05c8b-5985-42ec-a007-b7f0618e9605
+Accept: application/json
+
+###
+
+### 2) Remove game – non-existing game
+# Use a random UUID that doesn't exist in DB
+DELETE http://localhost:8080/api/games/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###
+
+### 3) Remove game – game ONLINE (should trigger GameRemovalNotAllowedException)
+# First mark the game ONLINE via your /status endpoint, then call this:
+DELETE http://localhost:8080/api/games/b0769027-70af-4eb6-bdc7-85f8a6676027
+Accept: application/json

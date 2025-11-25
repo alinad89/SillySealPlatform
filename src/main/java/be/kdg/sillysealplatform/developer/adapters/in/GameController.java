@@ -9,14 +9,8 @@ import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameDetailsRe
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameListItemResponse;
 import be.kdg.sillysealplatform.developer.domain.*;
 import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatusChangeException;
-import be.kdg.sillysealplatform.developer.ports.in.EditGameUseCase;
-import be.kdg.sillysealplatform.developer.ports.in.MarkGameOnlineUseCase;
-import be.kdg.sillysealplatform.developer.ports.in.MarkGameReadyForPublishingUseCase;
-import be.kdg.sillysealplatform.developer.ports.in.command.CreateGameCommand;
-import be.kdg.sillysealplatform.developer.ports.in.RegisterGameUseCase;
-import be.kdg.sillysealplatform.developer.ports.in.command.EditGameCommand;
-import be.kdg.sillysealplatform.developer.ports.in.command.MarkGameOnlineCommand;
-import be.kdg.sillysealplatform.developer.ports.in.command.MarkGameReadyForPublishingCommand;
+import be.kdg.sillysealplatform.developer.ports.in.*;
+import be.kdg.sillysealplatform.developer.ports.in.command.*;
 import be.kdg.sillysealplatform.developer.ports.in.query.GameQueryPort;
 import be.kdg.sillysealplatform.developer.ports.out.media.FileStoragePort;
 import be.kdg.sillysealplatform.developer.ports.out.media.ImageStoragePort;
@@ -43,6 +37,8 @@ public class GameController {
     private final MarkGameOnlineUseCase markGameOnlineUseCase;
     private final MarkGameReadyForPublishingUseCase markGameReadyForPublishingUseCase;
     private final GameQueryPort gameQueryPort;
+    private final RemoveGameUseCase removeGameUseCase;
+
 
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -255,6 +251,24 @@ public class GameController {
 
         return ResponseEntity.ok(GameDetailsResponse.fromDomain(game));
     }
+
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> removeGame(
+            @PathVariable("id") String id
+    ) {
+        GameId gameId = new GameId(UUID.fromString(id));
+
+        // TODO: later get developerId from authenticated user
+        DeveloperId developerId =
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+
+        removeGameUseCase.removeGame(
+                new RemoveGameCommand(gameId, developerId)
+        );
+        return ResponseEntity.noContent().build();
+    }
+
 
 }
 
