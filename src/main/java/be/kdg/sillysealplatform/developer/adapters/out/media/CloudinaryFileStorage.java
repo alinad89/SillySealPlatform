@@ -1,7 +1,7 @@
 // be/kdg/sillysealplatform/developer/adapters/out/media/CloudinaryFileStorage.java
 package be.kdg.sillysealplatform.developer.adapters.out.media;
 
-import be.kdg.sillysealplatform.developer.domain.ports.out.media.FileStoragePort;
+import be.kdg.sillysealplatform.developer.ports.out.media.FileStoragePort;
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
 

@@ -1,0 +1,8 @@
+### Get all games
+GET http://localhost:8080/api/games
+Accept: application/json
+
+
+### Search games by name (e.g. "tic")
+GET http://localhost:8080/api/games?search=meow
+Accept: application/json

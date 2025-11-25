@@ -5,8 +5,8 @@ import be.kdg.sillysealplatform.developer.adapters.out.entity.mappers.AdminJpaMa
 import be.kdg.sillysealplatform.developer.adapters.out.repository.AdminJpaRepository;
 import be.kdg.sillysealplatform.developer.domain.Administrator;
 import be.kdg.sillysealplatform.developer.domain.AdministratorId;
-import be.kdg.sillysealplatform.developer.domain.ports.out.LoadAdminPort;
-import be.kdg.sillysealplatform.developer.domain.ports.out.SaveAdminPort;
+import be.kdg.sillysealplatform.developer.ports.out.LoadAdminPort;
+import be.kdg.sillysealplatform.developer.ports.out.SaveAdminPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

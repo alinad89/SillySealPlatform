@@ -1,10 +1,14 @@
 package be.kdg.sillysealplatform.developer.domain;
 
+import be.kdg.sillysealplatform.common.events.*;
+
+import be.kdg.sillysealplatform.developer.domain.exception.GameRemovalNotAllowedException;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Getter
 public class Game {
@@ -16,31 +20,33 @@ public class Game {
     private String shortDescription;
     private String version;
     private List<GameTags> tags;
-    private String url; // if option 2 - we get it from them
-                        // if option 1 - we build it ourselves
+    private String url;
 
-    // NEW
     private String thumbnailUrl;
     private String coverImageUrl;
 
     private GameStatus status;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private String backendBundleUrl; // null when option 2
+    private String backendBundleUrl;
+
+    private DeveloperId developerId;
+
+    private final List<DomainEvent> events = new ArrayList<>();
 
     private Game(
-                 String name,
-                 String description,
-                 String shortDescription,
-                 String rules,
-                 String version,
-                 List<GameTags> tags,
-                 String url,
-                 String thumbnailUrl,
-                 String coverImageUrl,
-                 String backendBundleUrl
+            String name,
+            String description,
+            String shortDescription,
+            String rules,
+            String version,
+            List<GameTags> tags,
+            String url,
+            String thumbnailUrl,
+            String coverImageUrl,
+            String backendBundleUrl,
+            DeveloperId developerId
     ) {
-
         this.name = name;
         this.description = description;
         this.shortDescription = shortDescription;
@@ -51,21 +57,22 @@ public class Game {
         this.thumbnailUrl = thumbnailUrl;
         this.coverImageUrl = coverImageUrl;
         this.backendBundleUrl = backendBundleUrl;
+        this.developerId = developerId;
     }
 
     public static Game create(
-                              String name,
-                              String description,
-                              String shortDescription,
-                              String rules,
-                              String version,
-                              List<GameTags> tags,
-                              String url,
-                              String thumbnailUrl,
-                              String coverImageUrl,
-                              String backendBundleUrl
+            String name,
+            String description,
+            String shortDescription,
+            String rules,
+            String version,
+            List<GameTags> tags,
+            String url,
+            String thumbnailUrl,
+            String coverImageUrl,
+            String backendBundleUrl,
+            DeveloperId developerId
     ) {
-
         Game game = new Game(
                 name,
                 description,
@@ -76,63 +83,69 @@ public class Game {
                 url,
                 thumbnailUrl,
                 coverImageUrl,
-                backendBundleUrl
+                backendBundleUrl,
+                developerId
         );
-
+        game.id = new GameId(UUID.randomUUID());
         game.status = GameStatus.IN_DEVELOPMENT;
         game.createdAt = LocalDateTime.now();
         game.updatedAt = game.createdAt;
         return game;
     }
 
-    public static Game rehydrate(GameId id,
-                                 String name,
-                                 String description,
-                                 String shortDescription,
-                                 String rules,
-                                 String version,
-                                 List<GameTags> tags,
-                                 String url,
-                                 String thumbnailUrl,
-                                 String coverImageUrl,
-                                 String backendBundleUrl,
-                                 GameStatus status,
-                                 LocalDateTime createdAt,
-                                 LocalDateTime updatedAt) {
-
+    public static Game rehydrate(
+            GameId id,
+            DeveloperId developerId,
+            String name,
+            String description,
+            String shortDescription,
+            String rules,
+            String version,
+            List<GameTags> tags,
+            String url,
+            String thumbnailUrl,
+            String coverImageUrl,
+            String backendBundleUrl,
+            GameStatus status,
+            LocalDateTime createdAt,
+            LocalDateTime updatedAt
+    ) {
         Game game = new Game(
                 name,
                 description,
                 shortDescription,
                 rules,
                 version,
-                tags,
+                tags != null ? tags : new ArrayList<>(),
                 url,
                 thumbnailUrl,
                 coverImageUrl,
-                backendBundleUrl
+                backendBundleUrl,
+                developerId
         );
 
         game.id = id;
         game.status = status;
         game.createdAt = createdAt;
         game.updatedAt = updatedAt;
+
         return game;
     }
 
-    private void updatedAt() {
+
+    private void touch() {
         this.updatedAt = LocalDateTime.now();
     }
 
-
-    public void markReadyForPublishing() {
+    public void markReadyForPublishing(DeveloperId developerId) {
+        ensureOwnedBy(developerId);
         if (this.status != GameStatus.IN_DEVELOPMENT) {
             throw new IllegalStateException(
                     "Game can only be marked READY_FOR_PUBLISHING from IN_DEVELOPMENT."
             );
         }
         this.status = GameStatus.READY_FOR_PUBLISHING;
-        updatedAt();
+        touch();
     }
 
     public void markOnline() {
@@ -142,7 +155,24 @@ public class Game {
             );
         }
         this.status = GameStatus.ONLINE;
-        updatedAt();
+        touch();
+
+        if (this.backendBundleUrl != null && !this.backendBundleUrl.isBlank()) {
+            registerEvent(new GameMarkedOnlineWithBackendBundle(
+                    this.id.id(),
+                    this.name,
+                    this.backendBundleUrl
+            ));
+            registerEvent(new GameBackendBundleUploadedEvent(
+                    this.id.id(),
+                    this.backendBundleUrl
+            ));
+        } else {
+            registerEvent(new GameMarkedOnlineWithoutBackendBundle(
+                    this.id.id(),
+                    this.name
+            ));
+        }
     }
 
     public void reject() {
@@ -152,35 +182,89 @@ public class Game {
             );
         }
         this.status = GameStatus.REJECTED;
-        updatedAt();
+        touch();
     }
 
-
     public void updateMetadata(
-                               String description,
-                               String rules,
-                               String shortDescription,
-                               List<GameTags> tags,
-                               String version) {
-
-        this.name = name;
+            String description,
+            String rules,
+            String shortDescription,
+            List<GameTags> tags,
+            String version
+    ) {
         this.description = description;
         this.rules = rules;
         this.shortDescription = shortDescription;
         this.tags = tags;
         this.version = version;
-        this.updatedAt = LocalDateTime.now();
+        touch();
     }
 
     public void updateImages(String thumbnailUrl, String coverImageUrl) {
         this.thumbnailUrl = thumbnailUrl;
         this.coverImageUrl = coverImageUrl;
-        this.updatedAt = LocalDateTime.now();
+        touch();
     }
 
     public void updateBackendBundle(String newBackendBundleUrl) {
         this.backendBundleUrl = newBackendBundleUrl;
-        this.updatedAt = LocalDateTime.now();
+        touch();
     }
 
+
+    public void remove(DeveloperId requestedBy) {
+        // wrong developer
+        if (!this.developerId.equals(requestedBy)) {
+            throw GameRemovalNotAllowedException.wrongDeveloper(
+                    this.id,
+                    requestedBy,
+                    this.developerId
+            );
+        }
+
+        if (this.status == GameStatus.ONLINE) {
+            throw GameRemovalNotAllowedException.invalidStatus(this.id, this.status);
+        }
+
+        var devId = this.developerId.id();
+        registerEvent(new GameRemovedEvent(
+                this.id.id(),
+                this.name,
+                devId
+        ));
+    }
+    public void ensureOwnedBy(DeveloperId developerId) {
+        if (!this.developerId.equals(developerId)) {
+            throw new IllegalArgumentException(
+                    "Game " + id + " does not belong to developer " + developerId
+            );
+        }
+    }
+
+
+    public void requestSelfPlay(int episodes, MctsConfig mctsConfig) {
+        if (this.status != GameStatus.ONLINE) {
+            throw new IllegalStateException(
+                    "Self-play can only be requested when the game is ONLINE. Current status: " + this.status
+            );
+        }
+
+        registerEvent(new GameSelfPlayRequestedEvent(
+                this.id.id(),
+                episodes,
+                mctsConfig
+        ));
+    }
+
+    // events
+
+    private void registerEvent(DomainEvent event) {
+        events.add(event);
+    }
+
+    public List<DomainEvent> pullEvents() {
+        List<DomainEvent> copy = List.copyOf(events);
+        events.clear();
+        return copy;
+    }
 }

@@ -1,23 +1,23 @@
 // be/kdg/sillysealplatform/developer/adapters/out/GameJpaAdapter.java
 package be.kdg.sillysealplatform.developer.adapters.out;
 
-import be.kdg.sillysealplatform.developer.adapters.out.entity.DeveloperJpaEntity;
 import be.kdg.sillysealplatform.developer.adapters.out.entity.mappers.GameJpaMapper;
 import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRepository;
 import be.kdg.sillysealplatform.developer.adapters.out.repository.GameJpaRepository;
 import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.domain.GameId;
-import be.kdg.sillysealplatform.developer.domain.ports.out.LoadGamePort;
-import be.kdg.sillysealplatform.developer.domain.ports.out.SaveGamePort;
+import be.kdg.sillysealplatform.developer.ports.out.DeleteGamePort;
+import be.kdg.sillysealplatform.developer.ports.out.LoadGamePort;
+import be.kdg.sillysealplatform.developer.ports.out.SaveGamePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
-public class GameJpaAdapter implements SaveGamePort, LoadGamePort {
+public class GameJpaAdapter implements SaveGamePort, LoadGamePort , DeleteGamePort {
 
     private final GameJpaRepository gameRepository;
     private final DeveloperJpaRepository developerRepository;
@@ -33,5 +33,24 @@ public class GameJpaAdapter implements SaveGamePort, LoadGamePort {
     public Optional<Game> load(GameId id) {
         return gameRepository.findById(id.id())
                 .map(GameJpaMapper::fromJpa);
+    }
+
+    @Override
+    public List<Game> loadAll() {
+        return gameRepository.findAll().stream()
+                .map(GameJpaMapper::fromJpa)
+                .toList();
+    }
+
+    @Override
+    public List<Game> searchByName(String query) {
+        return gameRepository.findByNameContainingIgnoreCase(query).stream()
+                .map(GameJpaMapper::fromJpa)
+                .toList();
+    }
+
+    @Override
+    public void delete(Game game) {
+        gameRepository.deleteById(game.getId().id());
     }
 }
