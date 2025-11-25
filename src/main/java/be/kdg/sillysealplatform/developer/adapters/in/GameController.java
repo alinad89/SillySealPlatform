@@ -4,17 +4,20 @@ import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStat
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStatusRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.EditGameRequest;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.request.TriggerSelfPlayRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.CreateGameResponse;
 import be.kdg.sillysealplatform.developer.domain.*;
 import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatusChangeException;
 import be.kdg.sillysealplatform.developer.domain.ports.in.EditGameUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.in.MarkGameOnlineUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.in.MarkGameReadyForPublishingUseCase;
+import be.kdg.sillysealplatform.developer.domain.ports.in.TriggerSelfPlayUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateGameCommand;
 import be.kdg.sillysealplatform.developer.domain.ports.in.RegisterGameUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.in.command.EditGameCommand;
 import be.kdg.sillysealplatform.developer.domain.ports.in.command.MarkGameOnlineCommand;
 import be.kdg.sillysealplatform.developer.domain.ports.in.command.MarkGameReadyForPublishingCommand;
+import be.kdg.sillysealplatform.developer.domain.ports.in.command.TriggerSelfPlayCommand;
 import be.kdg.sillysealplatform.developer.domain.ports.out.media.FileStoragePort;
 import be.kdg.sillysealplatform.developer.domain.ports.out.media.ImageStoragePort;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +42,7 @@ public class GameController {
     private final EditGameUseCase editGameUseCase;
     private final MarkGameOnlineUseCase markGameOnlineUseCase;
     private final MarkGameReadyForPublishingUseCase markGameReadyForPublishingUseCase;
+    private final TriggerSelfPlayUseCase triggerSelfPlayUseCase;
 
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -219,6 +223,29 @@ public class GameController {
         }
 
         throw new UnsupportedGameStatusChangeException(request.action());
+    }
+
+
+    @PostMapping(path = "/{id}/selfplay", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Void> triggerSelfPlay(
+            @PathVariable("id") String id,
+            @RequestBody TriggerSelfPlayRequest request
+    ) {
+        GameId gameId = new GameId(UUID.fromString(id));
+
+        AdministratorId adminId =
+                new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
+
+        TriggerSelfPlayCommand command = new TriggerSelfPlayCommand(
+                gameId,
+                adminId,
+                request.episodes(),
+                request.mctsConfig()
+        );
+
+        triggerSelfPlayUseCase.trigger(command);
+
+        return ResponseEntity.accepted().build(); // 202 Accepted
     }
 
 }

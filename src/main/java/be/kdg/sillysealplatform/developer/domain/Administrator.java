@@ -54,9 +54,10 @@ public class Administrator {
         return game;
     }
 
-    private void registerEvent(DomainEvent event) {
+    public void registerEvent(DomainEvent event) {
         this.events.add(event);
     }
+
     public List<DomainEvent> pullEvents() {
         List<DomainEvent> copy = List.copyOf(this.events);
         this.events.clear();
