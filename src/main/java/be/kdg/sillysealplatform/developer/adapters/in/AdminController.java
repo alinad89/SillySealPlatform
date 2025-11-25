@@ -1,12 +1,10 @@
 package be.kdg.sillysealplatform.developer.adapters.in;
 
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.AdminResponse;
-import be.kdg.sillysealplatform.developer.core.CreateAdminUseCaseImpl;
 import be.kdg.sillysealplatform.developer.domain.Administrator;
 import be.kdg.sillysealplatform.developer.domain.AdministratorId;
-import be.kdg.sillysealplatform.developer.domain.DeveloperId;
-import be.kdg.sillysealplatform.developer.domain.ports.in.CreateAdminUseCase;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateAdminCommand;
+import be.kdg.sillysealplatform.developer.ports.in.CreateAdminUseCase;
+import be.kdg.sillysealplatform.developer.ports.in.command.CreateAdminCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

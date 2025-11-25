@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.developer.domain.ports.out;
+package be.kdg.sillysealplatform.developer.ports.out;
 
 import be.kdg.sillysealplatform.developer.domain.Developer;
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;

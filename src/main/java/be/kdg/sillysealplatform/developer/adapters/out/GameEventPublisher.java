@@ -1,8 +1,7 @@
 package be.kdg.sillysealplatform.developer.adapters.out;
 
-import be.kdg.sillysealplatform.developer.domain.Administrator;
 import be.kdg.sillysealplatform.developer.domain.Game;
-import be.kdg.sillysealplatform.developer.domain.ports.out.SaveGamePort;
+import be.kdg.sillysealplatform.developer.ports.out.SaveGamePort;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 

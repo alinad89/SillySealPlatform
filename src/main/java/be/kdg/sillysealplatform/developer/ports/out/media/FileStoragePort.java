@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.developer.domain.ports.out.media;
+package be.kdg.sillysealplatform.developer.ports.out.media;
 
 import java.io.InputStream;
 
