@@ -1,0 +1,26 @@
+package be.kdg.sillysealplatform.chatbot.adapter.out;
+
+import be.kdg.sillysealplatform.chatbot.domain.Chat;
+import be.kdg.sillysealplatform.chatbot.port.out.SaveChatPort;
+import lombok.RequiredArgsConstructor;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class ChatWebSocketAdapter implements SaveChatPort {
+    private final SimpMessagingTemplate messagingTemplate;
+
+    @Override
+    public Chat save(Chat chat) {
+        var messages = chat.getMessages();
+        if (messages.isEmpty()) {
+            return chat;
+        }
+
+        var latestMessage = messages.getLast();
+        var destination = "/ws/chats/%s".formatted(chat.getChatId().id().toString());
+        messagingTemplate.convertAndSend(destination, latestMessage);
+        return chat;
+    }
+}

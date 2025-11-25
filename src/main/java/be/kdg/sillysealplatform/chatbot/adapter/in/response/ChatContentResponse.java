@@ -8,7 +8,3 @@ public record ChatContentResponse(
 ) {
 }
 
-record MessageResponse(
-        String content,
-        boolean aiMessage
-){}
