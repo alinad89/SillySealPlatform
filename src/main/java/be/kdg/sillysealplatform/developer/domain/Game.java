@@ -242,7 +242,19 @@ public class Game {
     }
 
 
+    public void requestSelfPlay(int episodes, MctsConfig mctsConfig) {
+        if (this.status != GameStatus.ONLINE) {
+            throw new IllegalStateException(
+                    "Self-play can only be requested when the game is ONLINE. Current status: " + this.status
+            );
+        }
 
+        registerEvent(new GameSelfPlayRequestedEvent(
+                this.id.id(),
+                episodes,
+                mctsConfig
+        ));
+    }
 
     // events
 
