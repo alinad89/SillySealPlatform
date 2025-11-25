@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.developer.ports.out;
 
-import be.kdg.sillysealplatform.developer.domain.GameId;
+import be.kdg.sillysealplatform.developer.domain.Game;
 
 public interface DeleteGamePort {
-    void delete(GameId gameId);
+    void delete(Game game);
 }

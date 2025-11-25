@@ -23,8 +23,7 @@ public class GameEventPublisher implements SaveGamePort, DeleteGamePort {
     }
 
     @Override
-    public void delete(GameId gameId) {
-        // This port only handles event publishing, not actual deletion
-        // Actual deletion is handled by GameJpaAdapter
+    public void delete(Game game) {
+        game.pullEvents().forEach(applicationEventPublisher::publishEvent);
     }
 }
