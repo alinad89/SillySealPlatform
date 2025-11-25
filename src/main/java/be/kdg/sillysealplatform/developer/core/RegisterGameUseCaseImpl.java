@@ -1,12 +1,11 @@
 package be.kdg.sillysealplatform.developer.core;
 
 import be.kdg.sillysealplatform.developer.domain.exception.DeveloperNotFoundException;
-import be.kdg.sillysealplatform.developer.domain.Developer;
 import be.kdg.sillysealplatform.developer.domain.Game;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateGameCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.in.RegisterGameUseCase;
-import be.kdg.sillysealplatform.developer.domain.ports.out.LoadDeveloperPort;
-import be.kdg.sillysealplatform.developer.domain.ports.out.SaveGamePort;
+import be.kdg.sillysealplatform.developer.ports.in.command.CreateGameCommand;
+import be.kdg.sillysealplatform.developer.ports.in.RegisterGameUseCase;
+import be.kdg.sillysealplatform.developer.ports.out.LoadDeveloperPort;
+import be.kdg.sillysealplatform.developer.ports.out.SaveGamePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

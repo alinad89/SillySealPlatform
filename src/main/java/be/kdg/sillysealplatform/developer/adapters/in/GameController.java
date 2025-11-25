@@ -5,18 +5,20 @@ import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStat
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.EditGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.CreateGameResponse;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameListItemResponse;
 import be.kdg.sillysealplatform.developer.domain.*;
 import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatusChangeException;
-import be.kdg.sillysealplatform.developer.domain.ports.in.EditGameUseCase;
-import be.kdg.sillysealplatform.developer.domain.ports.in.MarkGameOnlineUseCase;
-import be.kdg.sillysealplatform.developer.domain.ports.in.MarkGameReadyForPublishingUseCase;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateGameCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.in.RegisterGameUseCase;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.EditGameCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.MarkGameOnlineCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.MarkGameReadyForPublishingCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.out.media.FileStoragePort;
-import be.kdg.sillysealplatform.developer.domain.ports.out.media.ImageStoragePort;
+import be.kdg.sillysealplatform.developer.ports.in.EditGameUseCase;
+import be.kdg.sillysealplatform.developer.ports.in.MarkGameOnlineUseCase;
+import be.kdg.sillysealplatform.developer.ports.in.MarkGameReadyForPublishingUseCase;
+import be.kdg.sillysealplatform.developer.ports.in.command.CreateGameCommand;
+import be.kdg.sillysealplatform.developer.ports.in.RegisterGameUseCase;
+import be.kdg.sillysealplatform.developer.ports.in.command.EditGameCommand;
+import be.kdg.sillysealplatform.developer.ports.in.command.MarkGameOnlineCommand;
+import be.kdg.sillysealplatform.developer.ports.in.command.MarkGameReadyForPublishingCommand;
+import be.kdg.sillysealplatform.developer.ports.in.query.ListGamesQuery;
+import be.kdg.sillysealplatform.developer.ports.out.media.FileStoragePort;
+import be.kdg.sillysealplatform.developer.ports.out.media.ImageStoragePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -39,6 +41,7 @@ public class GameController {
     private final EditGameUseCase editGameUseCase;
     private final MarkGameOnlineUseCase markGameOnlineUseCase;
     private final MarkGameReadyForPublishingUseCase markGameReadyForPublishingUseCase;
+    private final ListGamesQuery listGamesQuery;
 
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -219,6 +222,16 @@ public class GameController {
         }
 
         throw new UnsupportedGameStatusChangeException(request.action());
+    }
+
+
+    @GetMapping
+    public ResponseEntity<List<GameListItemResponse>> getGames() {
+        var games = listGamesQuery.listGames();
+        var response = games.stream()
+                .map(GameListItemResponse::fromDomain)
+                .toList();
+        return ResponseEntity.ok(response);
     }
 
 }

@@ -1,7 +1,7 @@
-package be.kdg.sillysealplatform.developer.domain.ports.in;
+package be.kdg.sillysealplatform.developer.ports.in;
 
 import be.kdg.sillysealplatform.developer.domain.Administrator;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateAdminCommand;
+import be.kdg.sillysealplatform.developer.ports.in.command.CreateAdminCommand;
 
 public interface CreateAdminUseCase {
     Administrator createAdministrator(CreateAdminCommand command);
