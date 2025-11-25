@@ -40,4 +40,11 @@ public class GameJpaAdapter implements SaveGamePort, LoadGamePort {
                 .map(GameJpaMapper::fromJpa)
                 .toList();
     }
+
+    @Override
+    public List<Game> searchByName(String query) {
+        return gameRepository.findByNameContainingIgnoreCase(query).stream()
+                .map(GameJpaMapper::fromJpa)
+                .toList();
+    }
 }

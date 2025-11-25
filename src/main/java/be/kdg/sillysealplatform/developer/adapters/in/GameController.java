@@ -16,7 +16,7 @@ import be.kdg.sillysealplatform.developer.ports.in.RegisterGameUseCase;
 import be.kdg.sillysealplatform.developer.ports.in.command.EditGameCommand;
 import be.kdg.sillysealplatform.developer.ports.in.command.MarkGameOnlineCommand;
 import be.kdg.sillysealplatform.developer.ports.in.command.MarkGameReadyForPublishingCommand;
-import be.kdg.sillysealplatform.developer.ports.in.query.ListGamesQuery;
+import be.kdg.sillysealplatform.developer.ports.in.query.GameQueryPort;
 import be.kdg.sillysealplatform.developer.ports.out.media.FileStoragePort;
 import be.kdg.sillysealplatform.developer.ports.out.media.ImageStoragePort;
 import lombok.RequiredArgsConstructor;
@@ -41,7 +41,7 @@ public class GameController {
     private final EditGameUseCase editGameUseCase;
     private final MarkGameOnlineUseCase markGameOnlineUseCase;
     private final MarkGameReadyForPublishingUseCase markGameReadyForPublishingUseCase;
-    private final ListGamesQuery listGamesQuery;
+    private final GameQueryPort gameQueryPort;
 
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -225,12 +225,22 @@ public class GameController {
     }
 
 
-    @GetMapping
-    public ResponseEntity<List<GameListItemResponse>> getGames() {
-        var games = listGamesQuery.listGames();
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<GameListItemResponse>> getGames(
+            @RequestParam(value = "search", required = false) String search
+    ) {
+        var games = (search == null || search.isBlank())
+                ? gameQueryPort.listGames()
+                : gameQueryPort.searchGames(search);
+
         var response = games.stream()
                 .map(GameListItemResponse::fromDomain)
                 .toList();
+
+        if (response.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
         return ResponseEntity.ok(response);
     }
 

@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface LoadGamePort {
     Optional<Game> load(GameId id);
     List<Game> loadAll();
+    List<Game> searchByName(String query);
 }
