@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.developer.domain;
 
+import be.kdg.sillysealplatform.common.events.DomainEvent;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
@@ -14,6 +15,7 @@ public class Developer {
     private String name;
     private String email;
     private List<Game> games;
+    private List<DomainEvent> events = new ArrayList<>();
 
     private Developer(String name, String email) {
         this.name = name;
@@ -130,6 +132,30 @@ public class Developer {
         }
 
 
+        return game;
+    }
+
+    public Game markGameReadyForPublishing(Game game) {
+        if (this.id == null) {
+            throw new IllegalStateException("Developer must have an id before marking games ready for publishing.");
+        }
+
+        // TODO: add this back later -> ownership invariant in the domain
+//        boolean found = false;
+//        for (Game g : games) {
+//            if (g.getId().equals(game.getId())) {
+//                found = true;
+//                break;
+//            }
+//        }
+//
+//        if (!found) {
+//            throw new IllegalArgumentException(
+//                    "Game " + game.getId() + " does not belong to developer " + this.id
+//            );
+//        }
+
+        game.markReadyForPublishing();
         return game;
     }
 

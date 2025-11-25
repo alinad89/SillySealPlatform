@@ -9,10 +9,12 @@ import be.kdg.sillysealplatform.developer.domain.*;
 import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatusChangeException;
 import be.kdg.sillysealplatform.developer.domain.ports.in.EditGameUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.in.MarkGameOnlineUseCase;
+import be.kdg.sillysealplatform.developer.domain.ports.in.MarkGameReadyForPublishingUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateGameCommand;
 import be.kdg.sillysealplatform.developer.domain.ports.in.RegisterGameUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.in.command.EditGameCommand;
 import be.kdg.sillysealplatform.developer.domain.ports.in.command.MarkGameOnlineCommand;
+import be.kdg.sillysealplatform.developer.domain.ports.in.command.MarkGameReadyForPublishingCommand;
 import be.kdg.sillysealplatform.developer.domain.ports.out.media.FileStoragePort;
 import be.kdg.sillysealplatform.developer.domain.ports.out.media.ImageStoragePort;
 import lombok.RequiredArgsConstructor;
@@ -36,6 +38,7 @@ public class GameController {
     private final ImageStoragePort imageStoragePort;
     private final EditGameUseCase editGameUseCase;
     private final MarkGameOnlineUseCase markGameOnlineUseCase;
+    private final MarkGameReadyForPublishingUseCase markGameReadyForPublishingUseCase;
 
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -48,7 +51,7 @@ public class GameController {
 
         // TODO: later get this from the authenticated user
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
 
         // --- upload images ---
         String thumbnailUrl = imageStoragePort.store(
@@ -196,14 +199,22 @@ public class GameController {
     ) {
         GameId gameId = new GameId(UUID.fromString(id));
 
-
-        AdministratorId adminId =
-                new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
-
-        // Right now we only support marking ONLINE
         if (request.action() == ChangeGameStatusAction.MARK_ONLINE) {
+            // Admin marking game online
+            AdministratorId adminId =
+                    new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
             MarkGameOnlineCommand command = new MarkGameOnlineCommand(gameId, adminId);
             markGameOnlineUseCase.markGameOnline(command);
+            return ResponseEntity.noContent().build(); // 204
+        }
+
+        if (request.action() == ChangeGameStatusAction.MARK_READY_FOR_PUBLISHING) {
+            // Developer marking game ready for publishing
+            // TODO: later get this from the authenticated user
+            DeveloperId developerId =
+                    new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
+            MarkGameReadyForPublishingCommand command = new MarkGameReadyForPublishingCommand(gameId, developerId);
+            markGameReadyForPublishingUseCase.markGameReadyForPublishing(command);
             return ResponseEntity.noContent().build(); // 204
         }
 

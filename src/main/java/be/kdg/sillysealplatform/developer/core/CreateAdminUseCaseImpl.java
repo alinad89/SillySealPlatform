@@ -7,10 +7,13 @@ import be.kdg.sillysealplatform.developer.domain.ports.out.SaveAdminPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class CreateAdminUseCaseImpl implements CreateAdminUseCase {
-     private final SaveAdminPort saveAdminPort;
+
+    private final List<SaveAdminPort> saveAdminPorts;
 
     @Override
     public Administrator createAdministrator(CreateAdminCommand command) {
@@ -19,6 +22,11 @@ public class CreateAdminUseCaseImpl implements CreateAdminUseCase {
                 command.email(),
                 command.sub()
         );
-        return saveAdminPort.save(admin);
+
+        for (SaveAdminPort port : saveAdminPorts) {
+            port.save(admin);
+        }
+
+        return admin;
     }
 }

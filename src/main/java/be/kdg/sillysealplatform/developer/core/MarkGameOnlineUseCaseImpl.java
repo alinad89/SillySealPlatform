@@ -8,18 +8,30 @@ import be.kdg.sillysealplatform.developer.domain.ports.in.MarkGameOnlineUseCase;
 import be.kdg.sillysealplatform.developer.domain.ports.in.command.MarkGameOnlineCommand;
 import be.kdg.sillysealplatform.developer.domain.ports.out.LoadAdminPort;
 import be.kdg.sillysealplatform.developer.domain.ports.out.LoadGamePort;
+import be.kdg.sillysealplatform.developer.domain.ports.out.SaveAdminPort;
 import be.kdg.sillysealplatform.developer.domain.ports.out.SaveGamePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
-@RequiredArgsConstructor
+@Transactional
+//@RequiredArgsConstructor
 public class MarkGameOnlineUseCaseImpl implements MarkGameOnlineUseCase {
 
     private final LoadAdminPort loadAdminPort;
+    private final List<SaveAdminPort> saveAdminPort;
     private final LoadGamePort loadGamePort;
     private final SaveGamePort saveGamePort;
 
+    public MarkGameOnlineUseCaseImpl(LoadAdminPort loadAdminPort, List<SaveAdminPort> saveAdminPort, LoadGamePort loadGamePort, SaveGamePort saveGamePort) {
+        this.loadAdminPort = loadAdminPort;
+        this.saveAdminPort = saveAdminPort;
+        this.loadGamePort = loadGamePort;
+        this.saveGamePort = saveGamePort;
+    }
 
     @Override
     public void markGameOnline(MarkGameOnlineCommand command) {
@@ -33,7 +45,9 @@ public class MarkGameOnlineUseCaseImpl implements MarkGameOnlineUseCase {
 
 
         Game updated = admin.markGameOnline(game);
-
+        for (SaveAdminPort savePort : saveAdminPort){
+            savePort.save(admin);
+        }
 
         saveGamePort.save(updated);
     }
