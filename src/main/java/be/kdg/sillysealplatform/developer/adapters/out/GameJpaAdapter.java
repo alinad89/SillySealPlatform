@@ -50,7 +50,7 @@ public class GameJpaAdapter implements SaveGamePort, LoadGamePort , DeleteGamePo
     }
 
     @Override
-    public void delete(GameId gameId) {
-        gameRepository.deleteById(gameId.id());
+    public void delete(Game game) {
+        gameRepository.deleteById(game.getId().id());
     }
 }

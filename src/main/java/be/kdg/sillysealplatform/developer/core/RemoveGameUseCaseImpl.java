@@ -27,7 +27,6 @@ public class RemoveGameUseCaseImpl implements RemoveGameUseCase {
 
         game.remove(command.developerId());
 
-        // Delete through all delete ports
         deleteGamePorts.forEach(port -> port.delete(game));
     }
 }
