@@ -18,37 +18,25 @@ import java.util.List;
 
 @Service
 @Transactional
-//@RequiredArgsConstructor
+@RequiredArgsConstructor
 public class MarkGameOnlineUseCaseImpl implements MarkGameOnlineUseCase {
 
     private final LoadAdminPort loadAdminPort;
-    private final List<SaveAdminPort> saveAdminPort;
     private final LoadGamePort loadGamePort;
-    private final SaveGamePort saveGamePort;
+    private final List<SaveGamePort> saveGamePorts;
 
-    public MarkGameOnlineUseCaseImpl(LoadAdminPort loadAdminPort, List<SaveAdminPort> saveAdminPort, LoadGamePort loadGamePort, SaveGamePort saveGamePort) {
-        this.loadAdminPort = loadAdminPort;
-        this.saveAdminPort = saveAdminPort;
-        this.loadGamePort = loadGamePort;
-        this.saveGamePort = saveGamePort;
-    }
+
 
     @Override
     public void markGameOnline(MarkGameOnlineCommand command) {
 
-        Administrator admin = loadAdminPort.findById(command.adminId())
+        loadAdminPort.findById(command.adminId())
                 .orElseThrow(() -> new AdminNotFoundException(command.adminId()));
-
 
         Game game = loadGamePort.load(command.gameId())
                 .orElseThrow(() -> new GameNotFoundException(command.gameId()));
 
-
-        Game updated = admin.markGameOnline(game);
-        for (SaveAdminPort savePort : saveAdminPort){
-            savePort.save(admin);
-        }
-
-        saveGamePort.save(updated);
+        game.markOnline();
+        saveGamePorts.forEach(port -> port.save(game));
     }
 }
