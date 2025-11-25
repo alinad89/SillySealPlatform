@@ -41,4 +41,6 @@ public class ChatController {
                 request.message(), new ChatId(id)));
         return ResponseEntity.status(HttpStatus.CREATED).body(new ChatIdResponse(chat.getChatId().id().toString()));
     }
+
+
 }
