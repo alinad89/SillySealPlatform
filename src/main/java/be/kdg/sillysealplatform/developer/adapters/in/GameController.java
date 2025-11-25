@@ -4,6 +4,7 @@ import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStat
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStatusRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.EditGameRequest;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.request.TriggerSelfPlayRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.CreateGameResponse;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameDetailsResponse;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameListItemResponse;
@@ -36,6 +37,7 @@ public class GameController {
     private final EditGameUseCase editGameUseCase;
     private final MarkGameOnlineUseCase markGameOnlineUseCase;
     private final MarkGameReadyForPublishingUseCase markGameReadyForPublishingUseCase;
+    private final TriggerSelfPlayUseCase triggerSelfPlayUseCase;
     private final GameQueryPort gameQueryPort;
     private final RemoveGameUseCase removeGameUseCase;
 
@@ -51,7 +53,7 @@ public class GameController {
 
         // TODO: later get this from the authenticated user
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
 
         // --- upload images ---
         String thumbnailUrl = imageStoragePort.store(
@@ -212,7 +214,7 @@ public class GameController {
             // Developer marking game ready for publishing
             // TODO: later get this from the authenticated user
             DeveloperId developerId =
-                    new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                    new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
             MarkGameReadyForPublishingCommand command = new MarkGameReadyForPublishingCommand(gameId, developerId);
             markGameReadyForPublishingUseCase.markGameReadyForPublishing(command);
             return ResponseEntity.noContent().build(); // 204
@@ -269,6 +271,29 @@ public class GameController {
         return ResponseEntity.noContent().build();
     }
 
+
+
+    @PostMapping(path = "/{id}/selfplay", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Void> triggerSelfPlay(
+            @PathVariable("id") String id,
+            @RequestBody TriggerSelfPlayRequest request
+    ) {
+        GameId gameId = new GameId(UUID.fromString(id));
+
+        AdministratorId adminId =
+                new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
+
+        be.kdg.sillysealplatform.developer.domain.ports.in.command.TriggerSelfPlayCommand command = new be.kdg.sillysealplatform.developer.domain.ports.in.command.TriggerSelfPlayCommand(
+                gameId,
+                adminId,
+                request.episodes(),
+                request.mctsConfig()
+        );
+
+        triggerSelfPlayUseCase.trigger(command);
+
+        return ResponseEntity.accepted().build(); // 202 Accepted
+    }
 
 }
 
