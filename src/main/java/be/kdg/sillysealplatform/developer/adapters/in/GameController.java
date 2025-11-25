@@ -6,6 +6,7 @@ import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequ
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.EditGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.TriggerSelfPlayRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.CreateGameResponse;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.response.DeveloperGameListItemResponse;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameDetailsResponse;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameListItemResponse;
 import be.kdg.sillysealplatform.developer.domain.*;
@@ -13,6 +14,7 @@ import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatus
 import be.kdg.sillysealplatform.developer.ports.in.*;
 import be.kdg.sillysealplatform.developer.ports.in.command.*;
 import be.kdg.sillysealplatform.developer.ports.in.query.GameQueryPort;
+import be.kdg.sillysealplatform.developer.ports.in.query.ListDeveloperGamesQuery;
 import be.kdg.sillysealplatform.developer.ports.out.media.FileStoragePort;
 import be.kdg.sillysealplatform.developer.ports.out.media.ImageStoragePort;
 import lombok.RequiredArgsConstructor;
@@ -40,6 +42,7 @@ public class GameController {
     private final TriggerSelfPlayUseCase triggerSelfPlayUseCase;
     private final GameQueryPort gameQueryPort;
     private final RemoveGameUseCase removeGameUseCase;
+    private final ListDeveloperGamesQuery listDeveloperGamesQuery;
 
 
 
@@ -269,6 +272,21 @@ public class GameController {
                 new RemoveGameCommand(gameId, developerId)
         );
         return ResponseEntity.noContent().build();
+    }
+
+
+    @GetMapping("/me")
+    public ResponseEntity<List<DeveloperGameListItemResponse>> listMyGames() {
+        // TODO: later take from Keycloak token
+        DeveloperId developerId =
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+
+        var games = listDeveloperGamesQuery.listGamesForDeveloper(developerId);
+        var body = games.stream()
+                .map(DeveloperGameListItemResponse::fromDomain)
+                .toList();
+
+        return ResponseEntity.ok(body);
     }
 
 

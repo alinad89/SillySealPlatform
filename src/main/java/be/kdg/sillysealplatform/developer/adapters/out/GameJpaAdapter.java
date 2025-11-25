@@ -4,6 +4,7 @@ package be.kdg.sillysealplatform.developer.adapters.out;
 import be.kdg.sillysealplatform.developer.adapters.out.entity.mappers.GameJpaMapper;
 import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRepository;
 import be.kdg.sillysealplatform.developer.adapters.out.repository.GameJpaRepository;
+import be.kdg.sillysealplatform.developer.domain.DeveloperId;
 import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.domain.GameId;
 import be.kdg.sillysealplatform.developer.ports.out.DeleteGamePort;
@@ -52,5 +53,13 @@ public class GameJpaAdapter implements SaveGamePort, LoadGamePort , DeleteGamePo
     @Override
     public void delete(Game game) {
         gameRepository.deleteById(game.getId().id());
+    }
+
+    @Override
+    public List<Game> findByDeveloperId(DeveloperId developerId) {
+        return gameRepository.findByDeveloperId(developerId.id())
+                .stream()
+                .map(GameJpaMapper::fromJpa)
+                .toList();
     }
 }
