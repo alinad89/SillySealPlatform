@@ -29,10 +29,10 @@ Content-Type: image/png
 < ./cover.png
 
 --GameBoundary
-Content-Disposition: form-data; name="frontendFiles"; filename="frontend-bundle.zip"
+Content-Disposition: form-data; name="frontendFiles"; filename="backend-bundle.zip"
 Content-Type: application/zip
 
-< ./frontend-bundle.zip
+< ./main.py
 
 --GameBoundary--
 
@@ -71,7 +71,7 @@ Content-Type: image/png
 Content-Disposition: form-data; name="backendFiles"; filename="backend-bundle.zip"
 Content-Type: application/zip
 
-< ./backend-bundle.zip
+< ./main.py
 
 --GameBoundary--
 

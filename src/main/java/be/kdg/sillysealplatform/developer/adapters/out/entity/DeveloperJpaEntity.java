@@ -26,15 +26,5 @@ public class DeveloperJpaEntity {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "developer_id")
-    private List<GameJpaEntity> games = new ArrayList<>();
-
-    public DeveloperJpaEntity(UUID id, String name, String email) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.games = new ArrayList<>();
-    }
 
 }

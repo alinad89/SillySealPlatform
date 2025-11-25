@@ -51,7 +51,7 @@ public class GameController {
 
         // TODO: later get this from the authenticated user
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
 
         // --- upload images ---
         String thumbnailUrl = imageStoragePort.store(
@@ -212,7 +212,7 @@ public class GameController {
             // Developer marking game ready for publishing
             // TODO: later get this from the authenticated user
             DeveloperId developerId =
-                    new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
+                    new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
             MarkGameReadyForPublishingCommand command = new MarkGameReadyForPublishingCommand(gameId, developerId);
             markGameReadyForPublishingUseCase.markGameReadyForPublishing(command);
             return ResponseEntity.noContent().build(); // 204
