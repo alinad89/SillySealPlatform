@@ -15,3 +15,6 @@ Content-Type: application/json
 {
   "message": "Can you tell me more about my account settings?"
 }
+
+### Get all chats for the hardcoded user
+GET http://localhost:8080/api/chats
