@@ -4,19 +4,19 @@ import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStat
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStatusRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.EditGameRequest;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.request.TriggerSelfPlayRequest;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.CreateGameResponse;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.response.DeveloperGameListItemResponse;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameDetailsResponse;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameListItemResponse;
 import be.kdg.sillysealplatform.developer.domain.*;
 import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatusChangeException;
-import be.kdg.sillysealplatform.developer.domain.ports.in.EditGameUseCase;
-import be.kdg.sillysealplatform.developer.domain.ports.in.MarkGameOnlineUseCase;
-import be.kdg.sillysealplatform.developer.domain.ports.in.MarkGameReadyForPublishingUseCase;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.CreateGameCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.in.RegisterGameUseCase;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.EditGameCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.MarkGameOnlineCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.MarkGameReadyForPublishingCommand;
-import be.kdg.sillysealplatform.developer.domain.ports.out.media.FileStoragePort;
-import be.kdg.sillysealplatform.developer.domain.ports.out.media.ImageStoragePort;
+import be.kdg.sillysealplatform.developer.ports.in.*;
+import be.kdg.sillysealplatform.developer.ports.in.command.*;
+import be.kdg.sillysealplatform.developer.ports.in.query.GameQueryPort;
+import be.kdg.sillysealplatform.developer.ports.in.query.ListDeveloperGamesQuery;
+import be.kdg.sillysealplatform.developer.ports.out.media.FileStoragePort;
+import be.kdg.sillysealplatform.developer.ports.out.media.ImageStoragePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -39,6 +39,11 @@ public class GameController {
     private final EditGameUseCase editGameUseCase;
     private final MarkGameOnlineUseCase markGameOnlineUseCase;
     private final MarkGameReadyForPublishingUseCase markGameReadyForPublishingUseCase;
+    private final TriggerSelfPlayUseCase triggerSelfPlayUseCase;
+    private final GameQueryPort gameQueryPort;
+    private final RemoveGameUseCase removeGameUseCase;
+    private final ListDeveloperGamesQuery listDeveloperGamesQuery;
+
 
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -51,7 +56,7 @@ public class GameController {
 
         // TODO: later get this from the authenticated user
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
 
         // --- upload images ---
         String thumbnailUrl = imageStoragePort.store(
@@ -212,13 +217,100 @@ public class GameController {
             // Developer marking game ready for publishing
             // TODO: later get this from the authenticated user
             DeveloperId developerId =
-                    new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                    new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
             MarkGameReadyForPublishingCommand command = new MarkGameReadyForPublishingCommand(gameId, developerId);
             markGameReadyForPublishingUseCase.markGameReadyForPublishing(command);
             return ResponseEntity.noContent().build(); // 204
         }
 
         throw new UnsupportedGameStatusChangeException(request.action());
+    }
+
+
+    @GetMapping
+    public ResponseEntity<List<GameListItemResponse>> getGames(
+            @RequestParam(value = "search", required = false) String search
+    ) {
+        var games = (search == null || search.isBlank())
+                ? gameQueryPort.listGames()
+                : gameQueryPort.searchGames(search);
+
+        var response = games.stream()
+                .map(GameListItemResponse::fromDomain)
+                .toList();
+
+        if (response.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(response);
+    }
+
+
+    @GetMapping( "/{id}")
+    public ResponseEntity<GameDetailsResponse> getGameDetails(
+            @PathVariable("id") String id
+    ) {
+        GameId gameId = new GameId(UUID.fromString(id));
+        var game = gameQueryPort.getGameDetails(gameId);
+
+        return ResponseEntity.ok(GameDetailsResponse.fromDomain(game));
+    }
+
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> removeGame(
+            @PathVariable("id") String id
+    ) {
+        GameId gameId = new GameId(UUID.fromString(id));
+
+        // TODO: later get developerId from authenticated user
+        DeveloperId developerId =
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+
+        removeGameUseCase.removeGame(
+                new RemoveGameCommand(gameId, developerId)
+        );
+        return ResponseEntity.noContent().build();
+    }
+
+
+    @GetMapping("/me")
+    public ResponseEntity<List<DeveloperGameListItemResponse>> listMyGames() {
+        // TODO: later take from Keycloak token
+        DeveloperId developerId =
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+
+        var games = listDeveloperGamesQuery.listGamesForDeveloper(developerId);
+        var body = games.stream()
+                .map(DeveloperGameListItemResponse::fromDomain)
+                .toList();
+
+        return ResponseEntity.ok(body);
+    }
+
+
+
+    @PostMapping(path = "/{id}/selfplay", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Void> triggerSelfPlay(
+            @PathVariable("id") String id,
+            @RequestBody TriggerSelfPlayRequest request
+    ) {
+        GameId gameId = new GameId(UUID.fromString(id));
+
+        AdministratorId adminId =
+                new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
+
+        be.kdg.sillysealplatform.developer.domain.ports.in.command.TriggerSelfPlayCommand command = new be.kdg.sillysealplatform.developer.domain.ports.in.command.TriggerSelfPlayCommand(
+                gameId,
+                adminId,
+                request.episodes(),
+                request.mctsConfig()
+        );
+
+        triggerSelfPlayUseCase.trigger(command);
+
+        return ResponseEntity.accepted().build(); // 202 Accepted
     }
 
 }

@@ -9,4 +9,6 @@ import java.util.UUID;
 
 @Repository
 public interface GameJpaRepository extends JpaRepository<GameJpaEntity, UUID> {
+    List<GameJpaEntity> findByNameContainingIgnoreCase(String namePart);
+    List<GameJpaEntity> findByDeveloperId(UUID developerId);
 }

@@ -1,6 +1,6 @@
 package be.kdg.sillysealplatform.developer.adapters.out.media;
 
-import be.kdg.sillysealplatform.developer.domain.ports.out.media.ImageStoragePort;
+import be.kdg.sillysealplatform.developer.ports.out.media.ImageStoragePort;
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
 

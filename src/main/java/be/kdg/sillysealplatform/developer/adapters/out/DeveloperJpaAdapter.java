@@ -4,8 +4,8 @@ import be.kdg.sillysealplatform.developer.adapters.out.entity.mappers.DeveloperJ
 import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRepository;
 import be.kdg.sillysealplatform.developer.domain.Developer;
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;
-import be.kdg.sillysealplatform.developer.domain.ports.out.LoadDeveloperPort;
-import be.kdg.sillysealplatform.developer.domain.ports.out.SaveDeveloperPort;
+import be.kdg.sillysealplatform.developer.ports.out.LoadDeveloperPort;
+import be.kdg.sillysealplatform.developer.ports.out.SaveDeveloperPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
