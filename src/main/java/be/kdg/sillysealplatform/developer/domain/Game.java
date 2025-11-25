@@ -1,10 +1,8 @@
 package be.kdg.sillysealplatform.developer.domain;
 
-import be.kdg.sillysealplatform.common.events.DomainEvent;
-import be.kdg.sillysealplatform.common.events.GameBackendBundleUploadedEvent;
-import be.kdg.sillysealplatform.common.events.GameMarkedOnlineWithBackendBundle;
-import be.kdg.sillysealplatform.common.events.GameMarkedOnlineWithoutBackendBundle;
+import be.kdg.sillysealplatform.common.events.*;
 
+import be.kdg.sillysealplatform.developer.domain.exception.GameRemovalNotAllowedException;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
@@ -213,6 +211,28 @@ public class Game {
         touch();
     }
 
+
+    public void remove(DeveloperId requestedBy) {
+        // wrong developer
+        if (!this.developerId.equals(requestedBy)) {
+            throw GameRemovalNotAllowedException.wrongDeveloper(
+                    this.id,
+                    requestedBy,
+                    this.developerId
+            );
+        }
+
+        if (this.status == GameStatus.ONLINE) {
+            throw GameRemovalNotAllowedException.invalidStatus(this.id, this.status);
+        }
+
+        var devId = this.developerId.id();
+        registerEvent(new GameRemovedEvent(
+                this.id.id(),
+                this.name,
+                devId
+        ));
+    }
     public void ensureOwnedBy(DeveloperId developerId) {
         if (!this.developerId.equals(developerId)) {
             throw new IllegalArgumentException(
@@ -220,6 +240,8 @@ public class Game {
             );
         }
     }
+
+
 
 
     // events

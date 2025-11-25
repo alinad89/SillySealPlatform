@@ -6,6 +6,7 @@ import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRe
 import be.kdg.sillysealplatform.developer.adapters.out.repository.GameJpaRepository;
 import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.domain.GameId;
+import be.kdg.sillysealplatform.developer.ports.out.DeleteGamePort;
 import be.kdg.sillysealplatform.developer.ports.out.LoadGamePort;
 import be.kdg.sillysealplatform.developer.ports.out.SaveGamePort;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +17,7 @@ import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
-public class GameJpaAdapter implements SaveGamePort, LoadGamePort {
+public class GameJpaAdapter implements SaveGamePort, LoadGamePort , DeleteGamePort {
 
     private final GameJpaRepository gameRepository;
     private final DeveloperJpaRepository developerRepository;
@@ -46,5 +47,10 @@ public class GameJpaAdapter implements SaveGamePort, LoadGamePort {
         return gameRepository.findByNameContainingIgnoreCase(query).stream()
                 .map(GameJpaMapper::fromJpa)
                 .toList();
+    }
+
+    @Override
+    public void delete(Game game) {
+        gameRepository.deleteById(game.getId().id());
     }
 }
