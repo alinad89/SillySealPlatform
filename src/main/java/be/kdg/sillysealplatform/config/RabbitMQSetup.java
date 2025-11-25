@@ -15,7 +15,7 @@ public class RabbitMQSetup {
     // Chatbot BC
     public static final String USER_MESSAGE_SENT_QUEUE = "user.message.sent";
     public static final String CHATBOT_MESSAGE_SENT_QUEUE = "chatbot.message.sent";
-    public static final String PLATFORM_INFO_SENT_QUEUE = "platform.info.sent";
+    public static final String PLATFORM_INFO_UPDATED_QUEUE = "platform.info.updated";
     // ---
 
     @Bean
@@ -43,8 +43,8 @@ public class RabbitMQSetup {
     }
 
     @Bean
-    public Queue platformInfoSentQueue() {
-        return QueueBuilder.durable(PLATFORM_INFO_SENT_QUEUE).build();
+    public Queue platformInfoUpdatedQueue() {
+        return QueueBuilder.durable(PLATFORM_INFO_UPDATED_QUEUE).build();
     }
 
     @Bean
@@ -67,9 +67,9 @@ public class RabbitMQSetup {
                 .with("chatbot.chatbot.message.sent.v1");
     }
     @Bean
-    public Binding platformInfoSentBinding(TopicExchange mainExchange, Queue platformInfoSentQueue) {
-        return BindingBuilder.bind(platformInfoSentQueue)
+    public Binding platformInfoSentBinding(TopicExchange mainExchange, Queue platformInfoUpdatedQueue) {
+        return BindingBuilder.bind(platformInfoUpdatedQueue)
                 .to(mainExchange)
-                .with("chatbot.platform.info.sent.v1");
+                .with("chatbot.platform.info.updated.v1");
     }
 }

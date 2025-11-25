@@ -5,15 +5,15 @@ import org.springframework.modulith.events.Externalized;
 
 import java.time.LocalDateTime;
 
-@Externalized("sillyseal.events::chatbot.platform.info.sent.v1")
-public record PlatformInfoSentEvent(
+@Externalized("sillyseal.events::chatbot.platform.info.updated.v1")
+public record PlatformInfoUpdatedEvent(
         String gameplayInfo,
         String navigationInfo,
         String accountManagementInfo,
         LocalDateTime timestamp
 ) implements DomainEvent {
 
-    public PlatformInfoSentEvent(String gameplayInfo, String navigationInfo, String accountManagementInfo) {
+    public PlatformInfoUpdatedEvent(String gameplayInfo, String navigationInfo, String accountManagementInfo) {
         this(gameplayInfo, navigationInfo, accountManagementInfo, LocalDateTime.now());
     }
 
