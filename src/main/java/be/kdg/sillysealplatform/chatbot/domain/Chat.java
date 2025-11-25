@@ -4,6 +4,7 @@ import be.kdg.sillysealplatform.chatbot.domain.value.Message;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
 import be.kdg.sillysealplatform.chatbot.domain.value.User;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
+import be.kdg.sillysealplatform.common.events.DomainEvent;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -16,6 +17,7 @@ public class Chat {
     private UserId user;
     private List<Message> messages;
     private String chatName;
+    private List<DomainEvent> events = new ArrayList<>();
 
     private Chat(ChatId chatId, UserId user, List<Message> messages, String chatName) {
         this.chatId = chatId;
@@ -29,7 +31,9 @@ public class Chat {
     }
 
     public static Chat create(UserId user, String messageContent) {
-        return new Chat(user, new Message(false,messageContent));
+        var chat = new Chat(user, new Message(false,messageContent));
+//        events.add(new )
+        return
     }
 
     public static Chat rehydrate(ChatId chatId, UserId user, List<Message> messages, String chatName) {
