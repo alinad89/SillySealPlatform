@@ -71,6 +71,9 @@ Save a user from Keycloak as a developer.
 
 Create a new game.
 
+Option 1 - no url (we host the game) + backendFiles
+Option 2 - url (the game is hosted externally) + no backendFiles
+
 - **Auth:** JWT required  
 - **Content type:** `multipart/form-data`  
 - **Request body:**
@@ -86,8 +89,7 @@ Create a new game.
   "shortDescription": "String",
   "tags": ["String"],
   "version": "String",
-  "backendFiles": "MultipartFile",
-  "frontendFiles": "MultipartFile"
+  "backendFiles": "MultipartFile"
 }
 ```
 
@@ -95,8 +97,7 @@ Create a new game.
 
 ```json
 {
-  "id": "String",
-  "key": "String"
+  "id": "String"
 }
 ```
 
@@ -154,9 +155,9 @@ Change the status of a game, e.g. mark it as ready for publishing. Admin can put
 
 Actions:
 
-- MARK-READY-FOR-PUBLISHING
-- MARK-ONLINE (admin only)
-- MARK-REJECTED (admin only)
+- MARK_READY_FOR_PUBLISHING
+- MARK_ONLINE (admin only)
+- MARK_REJECTED (admin only) TODO: still to be implemented 
 
 - **Response:** `204 No Content`  
 - **Possible error codes:** `400`, `401`, `403`, `404`, `409`, `422`, `500`
