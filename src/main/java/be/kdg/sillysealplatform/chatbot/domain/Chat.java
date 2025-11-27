@@ -3,6 +3,8 @@ package be.kdg.sillysealplatform.chatbot.domain;
 import be.kdg.sillysealplatform.chatbot.domain.value.Message;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
+import be.kdg.sillysealplatform.common.events.DomainEvent;
+import be.kdg.sillysealplatform.common.events.chatbot.MessageToChatbotSentEvent;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -15,6 +17,7 @@ public class Chat {
     private UserId user;
     private List<Message> messages;
     private String chatName;
+    private List<DomainEvent> events = new ArrayList<>();
 
     private Chat(ChatId chatId, UserId user, List<Message> messages, String chatName) {
         this.chatId = chatId;
@@ -28,7 +31,9 @@ public class Chat {
     }
 
     public static Chat create(UserId user, String messageContent) {
-        return new Chat(user, new Message(false,messageContent));
+        var chat = new Chat(user, new Message(false,messageContent));
+        chat.addSentEvent();
+        return chat;
     }
 
     public static Chat rehydrate(ChatId chatId, UserId user, List<Message> messages, String chatName) {
@@ -57,5 +62,10 @@ public class Chat {
         if (!this.user.equals(user)) {
             throw new ChatOwnershipException(this.getChatId().id().toString(), user.toString());
         }
+    }
+
+    private void addSentEvent() {
+        this.getEvents().add(new MessageToChatbotSentEvent(this.getChatId().id(), this.getUser().id(), this.getChatName(),
+                this.getMessages().getLast().content()));
     }
 }
