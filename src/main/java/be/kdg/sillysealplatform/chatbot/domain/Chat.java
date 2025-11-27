@@ -44,6 +44,7 @@ public class Chat {
         var list = new ArrayList<Message>(this.getMessages());
         list.add(new Message(false, messageContent));
         this.messages = list;
+        this.addSentEvent();
     }
 
     public void postAnswer(String messageContent) {
