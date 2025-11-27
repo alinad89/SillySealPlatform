@@ -2,7 +2,6 @@ package be.kdg.sillysealplatform.chatbot.domain;
 
 import be.kdg.sillysealplatform.chatbot.domain.value.Message;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
-import be.kdg.sillysealplatform.chatbot.domain.value.User;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
 import lombok.Getter;
 
@@ -40,5 +39,23 @@ public class Chat {
         var list = new ArrayList<Message>(this.getMessages());
         list.add(new Message(false, messageContent));
         this.messages = list;
+    }
+
+    public void postAnswer(String messageContent) {
+        var list = new ArrayList<Message>(this.getMessages());
+        list.add(new Message(true, messageContent));
+        this.messages = list;
+    }
+
+    public void updateChatNameIfEmpty(String chatName) {
+        if (this.chatName == null || this.chatName.isBlank()) {
+            this.chatName = chatName;
+        }
+    }
+
+    public void ensureOwnership(UserId user) {
+        if (!this.user.equals(user)) {
+            throw new ChatOwnershipException(this.getChatId().id().toString(), user.toString());
+        }
     }
 }
