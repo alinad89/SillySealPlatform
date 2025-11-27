@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.chatbot.adapter.in.listener;
 
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
-import be.kdg.sillysealplatform.chatbot.port.in.ProjectChatbotMessageUseCase;
+import be.kdg.sillysealplatform.chatbot.port.in.ChatbotMessageProjector;
 import be.kdg.sillysealplatform.chatbot.port.in.command.ProjectChatbotMessageCommand;
 import be.kdg.sillysealplatform.common.events.chatbot.MessageFromChatbotSentEvent;
 import lombok.RequiredArgsConstructor;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class MessageFromChatbotEventListener {
 
-    private final ProjectChatbotMessageUseCase projectChatbotMessageUseCase;
+    private final ChatbotMessageProjector chatbotMessageProjector;
 
     @EventListener
     public void onMessageFromChatbotSent(MessageFromChatbotSentEvent event) {
@@ -22,6 +22,6 @@ public class MessageFromChatbotEventListener {
                 event.text()
         );
 
-        projectChatbotMessageUseCase.project(command);
+        chatbotMessageProjector.project(command);
     }
 }
