@@ -3,6 +3,7 @@ package be.kdg.sillysealplatform.developer.config;
 
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.ErrorResponseDto;
 import be.kdg.sillysealplatform.developer.domain.exception.DeveloperNotFoundException;
+import be.kdg.sillysealplatform.developer.domain.exception.GameAccessNotAllowedException;
 import be.kdg.sillysealplatform.developer.domain.exception.GameNotFoundException;
 import be.kdg.sillysealplatform.developer.domain.exception.GameRemovalNotAllowedException;
 import org.springframework.http.HttpStatus;
@@ -78,6 +79,14 @@ public class GlobalExceptionHandler {
         };
 
         return buildErrorResponse(ex.getMessage(), status, request);
+    }
+
+    @ExceptionHandler(GameAccessNotAllowedException.class)
+    public ResponseEntity<ErrorResponseDto> handleAccessDenied(
+            GameAccessNotAllowedException ex,
+            WebRequest request
+    ) {
+        return buildErrorResponse(ex.getMessage(), HttpStatus.FORBIDDEN, request);
     }
 
 
