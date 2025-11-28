@@ -19,7 +19,7 @@ cache:
 
 build:
   stage: build
-  image: gradle:8.5-jdk17
+  image: gradle:8.11-jdk21-alpine
   script:
     - echo "Building application..."
     - ./gradlew clean build -x test --build-cache --info
@@ -38,12 +38,42 @@ build:
 
 test:
   stage: test
-  image: gradle:8.5-jdk17
+  image: gradle:8.11-jdk21-alpine
   needs:
     - build
+
+  services:
+    - name: postgres:16-alpine
+      alias: test-db
+    - name: rabbitmq:3.13.7-management-alpine
+      alias: test-rabbit
+
+  variables:
+    SPRING_DATASOURCE_URL: jdbc:postgresql://test-db:5432/platform_db_ci
+    SPRING_DATASOURCE_USERNAME: postgres
+    SPRING_DATASOURCE_PASSWORD: postgres
+    SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
+
+    RABBITMQ_HOST: test-rabbit
+    RABBITMQ_PORT: "5672"
+    RABBITMQ_USERNAME: guest
+    RABBITMQ_PASSWORD: guest
+
+    POSTGRES_DB: platform_db_ci
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: postgres
+
+    SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://dummy/jwks
+
+  before_script:
+    - apk add --no-cache postgresql-client
+    - echo "Waiting for Postgres..."
+    - until pg_isready -h test-db -p 5432 -U postgres; do sleep 1; done
+
   script:
     - echo "Running unit and integration tests..."
     - ./gradlew test --build-cache --info
+
   artifacts:
     when: always
     reports:
@@ -52,42 +82,48 @@ test:
       - build/test-results/test/
       - build/reports/tests/
     expire_in: 1 week
+
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
 
 code_quality:
   stage: test
   image: gradle:8.5-jdk21
   needs:
-      - build
+    - build
   before_script:
-    - apt-get update && apt-get install -y python3 python3-pip jq
-    - pip3 install checkstyle-to-gitlab --break-system-packages || echo "Warning: conversion tool not installed"
+    - |
+      #!/bin/bash
+      apt-get update && apt-get install -y python3 python3-pip jq
+      pip3 install checkstyle-to-gitlab --break-system-packages || echo "Warning: conversion tool not installed"
   script:
     - echo "Running code quality checks..."
     - ./gradlew checkstyleMain checkstyleTest spotbugsMain --build-cache || true
     - |
       if command -v checkstyle-to-gitlab &> /dev/null; then
-        find build/reports/checkstyle -name "*.xml" -exec checkstyle-to-gitlab {} \; > gl-code-quality-report.json 2>/dev/null || echo "[]" > gl-code-quality-report.json
+        find build/reports/checkstyle -name "*.xml" \
+          -exec checkstyle-to-gitlab {} \; > gl-code-quality-report.json 2>/dev/null \
+          || echo "[]" > gl-code-quality-report.json
       else
-         # fallback: create empty report
         echo "[]" > gl-code-quality-report.json
-        echo "Warning: Code quality report conversion not available. Using Checkstyle/SpotBugs native reports."
+        echo "Warning: Code quality report conversion not available."
       fi
   artifacts:
-      when: always
-      reports:
-        codequality: gl-code-quality-report.json
-      paths:
-        - build/reports/checkstyle/
-        - build/reports/spotbugs/
-        - gl-code-quality-report.json
-      expire_in: 1 week
+    when: always
+    reports:
+      codequality: gl-code-quality-report.json
+    paths:
+      - build/reports/checkstyle/
+      - build/reports/spotbugs/
+      - gl-code-quality-report.json
+    expire_in: 1 week
   allow_failure: true
   rules:
-      - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
 
 ###################
 # PACKAGE STAGE
@@ -116,8 +152,11 @@ package:
     after_script:
       - docker logout "$CI_REGISTRY"
     rules:
-      # only runs on default branch (main) and NOT on merge request pipelines
-      - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE != "merge_request_event"
+      - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH'
+
+      - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+
 
 trigger_integration:
     stage: package
