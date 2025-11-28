@@ -41,6 +41,7 @@ public class GameController {
     private final RemoveAchievementUseCase removeAchievementUseCase;
     private final UpdateAchievementUseCase updateAchievementUseCase;
     private final ListGameAchievementsQuery listGameAchievementsQuery;
+    private final RejectGameUseCase rejectGameUseCase;
 
 
 
@@ -195,7 +196,7 @@ public class GameController {
     }
 
 
-    @PatchMapping(path = "/{id}/status", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PatchMapping( "/{id}/status")
     public ResponseEntity<Void> changeStatus(
             @PathVariable("id") String id,
             @RequestBody ChangeGameStatusRequest request
@@ -203,26 +204,34 @@ public class GameController {
         GameId gameId = new GameId(UUID.fromString(id));
 
         if (request.action() == ChangeGameStatusAction.MARK_ONLINE) {
-            // Admin marking game online
             AdministratorId adminId =
                     new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
             MarkGameOnlineCommand command = new MarkGameOnlineCommand(gameId, adminId);
             markGameOnlineUseCase.markGameOnline(command);
-            return ResponseEntity.noContent().build(); // 204
+            return ResponseEntity.noContent().build();
         }
 
         if (request.action() == ChangeGameStatusAction.MARK_READY_FOR_PUBLISHING) {
-            // Developer marking game ready for publishing
-            // TODO: later get this from the authenticated user
             DeveloperId developerId =
-                    new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
-            MarkGameReadyForPublishingCommand command = new MarkGameReadyForPublishingCommand(gameId, developerId);
+                    new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+            MarkGameReadyForPublishingCommand command =
+                    new MarkGameReadyForPublishingCommand(gameId, developerId);
             markGameReadyForPublishingUseCase.markGameReadyForPublishing(command);
-            return ResponseEntity.noContent().build(); // 204
+            return ResponseEntity.noContent().build();
+        }
+
+        if (request.action() == ChangeGameStatusAction.MARK_REJECTED) {
+            // Admin rejecting the game
+            AdministratorId adminId =
+                    new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
+            RejectGameCommand command = new RejectGameCommand(gameId, adminId);
+            rejectGameUseCase.reject(command);
+            return ResponseEntity.noContent().build();
         }
 
         throw new UnsupportedGameStatusChangeException(request.action());
     }
+
 
 
     @GetMapping
@@ -443,6 +452,8 @@ public class GameController {
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.ok(response);
     }
+
+
 
 
 
