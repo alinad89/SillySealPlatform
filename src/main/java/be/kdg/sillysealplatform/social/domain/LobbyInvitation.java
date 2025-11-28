@@ -3,10 +3,12 @@ package be.kdg.sillysealplatform.social.domain;
 import be.kdg.sillysealplatform.social.domain.exception.LobbyInvitationException;
 import be.kdg.sillysealplatform.social.domain.ids.LobbyInvitationId;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
+import lombok.Getter;
 
 import java.time.Instant;
 import java.util.UUID;
 
+@Getter
 public class LobbyInvitation {
 
     private final LobbyInvitationId id;
@@ -59,10 +61,5 @@ public class LobbyInvitation {
         accepted = true;
     }
 
-    public LobbyInvitationId id() { return id; }
-    public PlayerId sender() { return sender; }
-    public PlayerId receiver() { return receiver; }
-    public UUID lobbyId() { return lobbyId; }
-    public boolean isAccepted() { return accepted; }
-    public Instant issuedAt() { return issuedAt; }
+
 }

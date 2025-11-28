@@ -31,11 +31,11 @@ public class LobbyInvitationJpaMapper {
         }
 
         return new LobbyInvitationJpaEntity(
-                invitation.id().value(),
-                invitation.sender().value(),
-                invitation.receiver().value(),
-                invitation.lobbyId(),
-                invitation.issuedAt(),
+                invitation.getId().value(),
+                invitation.getSender().value(),
+                invitation.getReceiver().value(),
+                invitation.getLobbyId(),
+                invitation.getIssuedAt(),
                 invitation.isAccepted()
         );
     }
