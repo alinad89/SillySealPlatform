@@ -1,5 +1,5 @@
 ### Create Achievement
-POST http://localhost:8080/api/games/8e59213c-c3b2-4a3a-8eab-1b9762992bbd/achievements
+POST http://localhost:8080/api/games/77eadc92-1820-4de6-b78d-220db38d0236/achievements
 Content-Type: multipart/form-data; boundary=----BOUNDARY
 
 ------BOUNDARY
@@ -11,8 +11,8 @@ Content-Type: application/json
   "instructions": "Win your first game."
 }
 ------BOUNDARY
-Content-Disposition: form-data; name="icon"; filename="cover.png"
+Content-Disposition: form-data; name="icon"; filename="meow.png"
 Content-Type: image/png
 
-< cover.png
+< meow.png
 ------BOUNDARY--

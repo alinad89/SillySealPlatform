@@ -20,12 +20,11 @@ public class UpdateAchievementUseCaseImpl implements UpdateAchievementUseCase {
     private final List<SaveGamePort> saveGamePorts;
 
     @Override
-    public Achievement update(UpdateAchievementCommand command) {
-
+    public void update(UpdateAchievementCommand command) {
         Game game = loadGamePort.load(command.gameId())
                 .orElseThrow(() -> new GameNotFoundException(command.gameId()));
 
-        Achievement updated = game.updateAchievement(
+        game.updateAchievement(
                 command.developerId(),
                 command.achievementId(),
                 command.name(),
@@ -34,7 +33,6 @@ public class UpdateAchievementUseCaseImpl implements UpdateAchievementUseCase {
         );
 
         saveGamePorts.forEach(port -> port.save(game));
-
-        return updated;
     }
+
 }

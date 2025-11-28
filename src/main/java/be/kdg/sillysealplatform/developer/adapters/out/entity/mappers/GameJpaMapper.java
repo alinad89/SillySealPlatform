@@ -1,7 +1,8 @@
 package be.kdg.sillysealplatform.developer.adapters.out.entity.mappers;
 
 import be.kdg.sillysealplatform.developer.adapters.out.entity.GameJpaEntity;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.embeddable.AchievementEmbeddable;
+import be.kdg.sillysealplatform.developer.adapters.out.entity.embeddable.AchievementJpaEntity;
+import be.kdg.sillysealplatform.developer.domain.Achievement;
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;
 import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.domain.GameId;
@@ -11,8 +12,7 @@ import java.util.List;
 
 public final class GameJpaMapper {
 
-    private GameJpaMapper() {
-    }
+    private GameJpaMapper() {}
 
     /* ---------- JPA → Domain ---------- */
     public static Game fromJpa(GameJpaEntity entity) {
@@ -30,7 +30,7 @@ public final class GameJpaMapper {
                 entity.getShortDescription(),
                 entity.getRules(),
                 entity.getVersion(),
-                entity.getTags(),
+                new ArrayList<>(entity.getTags()),
                 entity.getUrl(),
                 entity.getThumbnailUrl(),
                 entity.getCoverImageUrl(),
@@ -42,7 +42,6 @@ public final class GameJpaMapper {
         );
     }
 
-
     /* ---------- Domain → JPA ---------- */
     public static GameJpaEntity toJpa(Game game) {
         if (game == null) return null;
@@ -50,14 +49,8 @@ public final class GameJpaMapper {
         var gameId = game.getId() != null ? game.getId().id() : null;
         var developerId = game.getDeveloperId() != null ? game.getDeveloperId().id() : null;
 
-        var achievementEmbeddables =
-                game.getAchievements() == null
-                        ? List.<AchievementEmbeddable>of()
-                        : game.getAchievements().stream()
-                        .map(AchievementJpaMapper::toJpa)
-                        .toList();
-
-        return new GameJpaEntity(
+        // 1) Construct GameJpaEntity without children first
+        GameJpaEntity entity = new GameJpaEntity(
                 gameId,
                 developerId,
                 game.getName(),
@@ -67,16 +60,23 @@ public final class GameJpaMapper {
                 game.getVersion(),
                 new ArrayList<>(game.getTags()),
                 game.getUrl(),
-                achievementEmbeddables,
+                new ArrayList<>(),
                 game.getThumbnailUrl(),
                 game.getCoverImageUrl(),
                 game.getStatus(),
-                game.getUpdatedAt(),
                 game.getCreatedAt(),
+                game.getUpdatedAt(),
                 game.getBackendBundleUrl()
-
-
-                   // ← Correct place for achievements
         );
+
+        if (game.getAchievements() != null) {
+            for (Achievement ach : game.getAchievements()) {
+                AchievementJpaEntity achEntity =
+                        AchievementJpaMapper.toJpa(ach, entity);
+                entity.getAchievements().add(achEntity);
+            }
+        }
+
+        return entity;
     }
 }
