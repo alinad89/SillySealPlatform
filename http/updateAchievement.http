@@ -1,0 +1,18 @@
+### Update Achievement
+PATCH http://localhost:8080/api/games/8e59213c-c3b2-4a3a-8eab-1b9762992bbd/achievements/be590178-f254-44ee-8031-0a15a14586d8
+Content-Type: multipart/form-data; boundary=----BOUNDARY
+
+------BOUNDARY
+Content-Disposition: form-data; name="metadata"
+Content-Type: application/json
+
+{
+  "name": "Veteran Winner",
+  "instructions": "Win 10 games."
+}
+------BOUNDARY
+Content-Disposition: form-data; name="icon"; filename="time.png"
+Content-Type: image/png
+
+< time.png
+------BOUNDARY--
