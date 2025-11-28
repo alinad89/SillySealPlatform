@@ -8,6 +8,7 @@ import be.kdg.sillysealplatform.developer.ports.in.*;
 import be.kdg.sillysealplatform.developer.ports.in.command.*;
 import be.kdg.sillysealplatform.developer.ports.in.query.GameQueryPort;
 import be.kdg.sillysealplatform.developer.ports.in.query.ListDeveloperGamesQuery;
+import be.kdg.sillysealplatform.developer.ports.in.query.ListGameAchievementsQuery;
 import be.kdg.sillysealplatform.developer.ports.out.media.FileStoragePort;
 import be.kdg.sillysealplatform.developer.ports.out.media.ImageStoragePort;
 import lombok.RequiredArgsConstructor;
@@ -39,6 +40,7 @@ public class GameController {
     private final CreateAchievementUseCase createAchievementUseCase;
     private final RemoveAchievementUseCase removeAchievementUseCase;
     private final UpdateAchievementUseCase updateAchievementUseCase;
+    private final ListGameAchievementsQuery listGameAchievementsQuery;
 
 
 
@@ -420,6 +422,32 @@ public class GameController {
                 )
         );
     }
+
+    @GetMapping("/{id}/achievements")
+    public ResponseEntity<List<AchievementListItemResponse>> listAchievements(
+            @PathVariable("id") String id
+    ) {
+        DeveloperId developerId =
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+
+        GameId gameId = new GameId(UUID.fromString(id));
+
+        var achievements = listGameAchievementsQuery.list(gameId, developerId);
+
+        var response = achievements.stream()
+                .map(a -> new AchievementListItemResponse(
+                        a.id().id().toString(),
+                        a.name(),
+                        a.instructions(),
+                        a.iconUrl()
+                ))
+                .toList();
+
+        return response.isEmpty()
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.ok(response);
+    }
+
 
 
 

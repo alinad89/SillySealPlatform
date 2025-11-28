@@ -1,0 +1,2 @@
+GET http://localhost:8080/api/games/8e59213c-c3b2-4a3a-8eab-1b9762992bbd/achievements
+

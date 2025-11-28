@@ -4,6 +4,7 @@ import be.kdg.sillysealplatform.common.events.*;
 
 import be.kdg.sillysealplatform.developer.domain.exception.AchievementModificationNotAllowedException;
 import be.kdg.sillysealplatform.developer.domain.exception.AchievementRemovalNotAllowedException;
+import be.kdg.sillysealplatform.developer.domain.exception.GameAccessNotAllowedException;
 import be.kdg.sillysealplatform.developer.domain.exception.GameRemovalNotAllowedException;
 import lombok.Getter;
 
@@ -240,9 +241,7 @@ public class Game {
     }
     public void ensureOwnedBy(DeveloperId developerId) {
         if (!this.developerId.equals(developerId)) {
-            throw new IllegalArgumentException(
-                    "Game " + id + " does not belong to developer " + developerId
-            );
+            throw new GameAccessNotAllowedException(this.id, developerId);
         }
     }
 
