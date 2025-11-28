@@ -1,0 +1,3 @@
+### Remove Achievement
+DELETE http://localhost:8080/api/games/8e59213c-c3b2-4a3a-8eab-1b9762992bbd/achievements/42992d57-9776-46af-8255-3d335d720611
+
