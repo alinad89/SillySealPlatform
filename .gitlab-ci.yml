@@ -19,7 +19,7 @@ cache:
 
 build:
   stage: build
-  image: gradle:8.5-jdk17
+  image: gradle:8.11-jdk21-alpine
   script:
     - echo "Building application..."
     - ./gradlew clean build -x test --build-cache --info
