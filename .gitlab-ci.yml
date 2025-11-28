@@ -60,34 +60,38 @@ code_quality:
   stage: test
   image: gradle:8.5-jdk21
   needs:
-      - build
+    - build
   before_script:
-    - apt-get update && apt-get install -y python3 python3-pip jq
-    - pip3 install checkstyle-to-gitlab --break-system-packages || echo "Warning: conversion tool not installed"
+    - |
+      #!/bin/bash
+      apt-get update && apt-get install -y python3 python3-pip jq
+      pip3 install checkstyle-to-gitlab --break-system-packages || echo "Warning: conversion tool not installed"
   script:
     - echo "Running code quality checks..."
     - ./gradlew checkstyleMain checkstyleTest spotbugsMain --build-cache || true
     - |
       if command -v checkstyle-to-gitlab &> /dev/null; then
-        find build/reports/checkstyle -name "*.xml" -exec checkstyle-to-gitlab {} \; > gl-code-quality-report.json 2>/dev/null || echo "[]" > gl-code-quality-report.json
+        find build/reports/checkstyle -name "*.xml" \
+          -exec checkstyle-to-gitlab {} \; > gl-code-quality-report.json 2>/dev/null \
+          || echo "[]" > gl-code-quality-report.json
       else
-         # fallback: create empty report
         echo "[]" > gl-code-quality-report.json
-        echo "Warning: Code quality report conversion not available. Using Checkstyle/SpotBugs native reports."
+        echo "Warning: Code quality report conversion not available."
       fi
   artifacts:
-      when: always
-      reports:
-        codequality: gl-code-quality-report.json
-      paths:
-        - build/reports/checkstyle/
-        - build/reports/spotbugs/
-        - gl-code-quality-report.json
-      expire_in: 1 week
+    when: always
+    reports:
+      codequality: gl-code-quality-report.json
+    paths:
+      - build/reports/checkstyle/
+      - build/reports/spotbugs/
+      - gl-code-quality-report.json
+    expire_in: 1 week
   allow_failure: true
   rules:
-      - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
 
 ###################
 # PACKAGE STAGE
