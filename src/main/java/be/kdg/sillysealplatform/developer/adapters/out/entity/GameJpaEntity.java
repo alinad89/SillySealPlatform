@@ -1,6 +1,6 @@
 package be.kdg.sillysealplatform.developer.adapters.out.entity;
 
-import be.kdg.sillysealplatform.developer.adapters.out.entity.embeddable.AchievementEmbeddable;
+import be.kdg.sillysealplatform.developer.adapters.out.entity.embeddable.AchievementJpaEntity;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.developer.domain.GameTags;
 import jakarta.persistence.*;
@@ -49,12 +49,12 @@ public class GameJpaEntity {
 
     private String url;
 
-    @ElementCollection
-    @CollectionTable(
-            name = "game_achievements",
-            joinColumns = @JoinColumn(name = "game_id")
+    @OneToMany(
+            mappedBy = "game",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
     )
-    private List<AchievementEmbeddable> achievements = new ArrayList<>();
+    private List<AchievementJpaEntity> achievements = new ArrayList<>();
 
     @Column(name = "thumbnail_url")
     private String thumbnailUrl;

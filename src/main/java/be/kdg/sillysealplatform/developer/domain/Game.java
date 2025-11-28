@@ -2,10 +2,7 @@ package be.kdg.sillysealplatform.developer.domain;
 
 import be.kdg.sillysealplatform.common.events.*;
 
-import be.kdg.sillysealplatform.developer.domain.exception.AchievementModificationNotAllowedException;
-import be.kdg.sillysealplatform.developer.domain.exception.AchievementRemovalNotAllowedException;
-import be.kdg.sillysealplatform.developer.domain.exception.GameAccessNotAllowedException;
-import be.kdg.sillysealplatform.developer.domain.exception.GameRemovalNotAllowedException;
+import be.kdg.sillysealplatform.developer.domain.exception.*;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
@@ -294,23 +291,22 @@ public class Game {
             throw new AchievementRemovalNotAllowedException(this.id, this.status);
         }
 
-        if (this.achievements == null || achievements.isEmpty()) {
-            throw new IllegalArgumentException("This game has no achievements to remove.");
+        if (this.achievements == null || this.achievements.isEmpty()) {
+            throw new AchievementNotFoundException(achievementId);
         }
 
-        boolean removed = this.achievements.removeIf(a -> a.id().equals(achievementId));
+        var target = this.achievements.stream()
+                .filter(a -> a.getId().equals(achievementId))
+                .findFirst()
+                .orElseThrow(() -> new AchievementNotFoundException(achievementId));
 
-        if (!removed) {
-            throw new IllegalArgumentException("Achievement with id %s not found."
-                    .formatted(achievementId.id()));
-        }
+        this.achievements.remove(target);
 
         touch();
     }
 
 
-
-    public Achievement updateAchievement(
+    public void updateAchievement(
             DeveloperId developerId,
             AchievementId achievementId,
             String name,
@@ -323,31 +319,14 @@ public class Game {
             throw new AchievementModificationNotAllowedException(this.id, this.status);
         }
 
-        if (this.achievements == null || achievements.isEmpty()) {
-            throw new IllegalArgumentException("No achievements exist for this game.");
-        }
-
-        Achievement old = this.achievements.stream()
-                .filter(a -> a.id().equals(achievementId))
+        Achievement target = this.achievements.stream()
+                .filter(a -> a.getId().equals(achievementId))
                 .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Achievement with ID %s not found".formatted(achievementId.id())
-                ));
+                .orElseThrow(() -> new AchievementNotFoundException(achievementId));
 
-        this.achievements.remove(old);
-
-        Achievement updated = new Achievement(
-                achievementId,
-                name,
-                instructions,
-                iconUrl
-        );
-
-        // 4. Add updated version
-        this.achievements.add(updated);
+        target.update(name, instructions, iconUrl);
 
         touch();
-        return updated;
     }
 
 

@@ -62,10 +62,10 @@ Content-Type: image/png
 < ./thumbnail.png
 
 --GameBoundary
-Content-Disposition: form-data; name="coverImage"; filename="cover.png"
+Content-Disposition: form-data; name="coverImage"; filename="thumbnail.png"
 Content-Type: image/png
 
-< ./cover.png
+< ./thumbnail.png
 
 --GameBoundary
 Content-Disposition: form-data; name="backendFiles"; filename="backend-bundle.zip"

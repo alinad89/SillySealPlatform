@@ -346,12 +346,13 @@ public class GameController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new AchievementResponse(
-                        achievement.id().id().toString(),
-                        achievement.name(),
-                        achievement.instructions(),
-                        achievement.iconUrl()
+                        achievement.getId().id().toString(),
+                        achievement.getName(),
+                        achievement.getInstructions(),
+                        achievement.getIconUrl()
                 ));
     }
+
 
 
     @DeleteMapping("/{id}/achievements/{achievementId}")
@@ -378,7 +379,7 @@ public class GameController {
             path = "/{id}/achievements/{achId}",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
-    public ResponseEntity<AchievementResponse> updateAchievement(
+    public ResponseEntity<Void> updateAchievement(
             @PathVariable("id") String id,
             @PathVariable("achId") String achId,
             @RequestPart("metadata") UpdateAchievementRequest metadata,
@@ -411,22 +412,17 @@ public class GameController {
                 iconUrl
         );
 
-        var updated = updateAchievementUseCase.update(command);
+        updateAchievementUseCase.update(command);
 
-        return ResponseEntity.ok(
-                new AchievementResponse(
-                        updated.id().id().toString(),
-                        updated.name(),
-                        updated.instructions(),
-                        updated.iconUrl()
-                )
-        );
+        return ResponseEntity.noContent().build();
     }
+
 
     @GetMapping("/{id}/achievements")
     public ResponseEntity<List<AchievementListItemResponse>> listAchievements(
             @PathVariable("id") String id
     ) {
+        // TODO: get from authenticated user
         DeveloperId developerId =
                 new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
 
@@ -436,10 +432,10 @@ public class GameController {
 
         var response = achievements.stream()
                 .map(a -> new AchievementListItemResponse(
-                        a.id().id().toString(),
-                        a.name(),
-                        a.instructions(),
-                        a.iconUrl()
+                        a.getId().id().toString(),
+                        a.getName(),
+                        a.getInstructions(),
+                        a.getIconUrl()
                 ))
                 .toList();
 
@@ -447,6 +443,7 @@ public class GameController {
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.ok(response);
     }
+
 
 
 
