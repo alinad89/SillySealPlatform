@@ -1,0 +1,9 @@
+### Reject game
+PATCH http://localhost:8080/api/games/77eadc92-1820-4de6-b78d-220db38d0236/status
+Content-Type: application/json
+
+
+{
+  "id": "77eadc92-1820-4de6-b78d-220db38d0236",
+  "action": "MARK_REJECTED"
+}
