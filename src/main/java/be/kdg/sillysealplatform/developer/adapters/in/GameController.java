@@ -37,6 +37,7 @@ public class GameController {
     private final RemoveGameUseCase removeGameUseCase;
     private final ListDeveloperGamesQuery listDeveloperGamesQuery;
     private final CreateAchievementUseCase createAchievementUseCase;
+    private final RemoveAchievementUseCase removeAchievementUseCase;
 
 
 
@@ -348,6 +349,27 @@ public class GameController {
                         achievement.iconUrl()
                 ));
     }
+
+
+    @DeleteMapping("/{id}/achievements/{achievementId}")
+    public ResponseEntity<Void> removeAchievement(
+            @PathVariable("id") String id,
+            @PathVariable("achievementId") String achievementId
+    ) {
+        DeveloperId developerId =
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+
+        RemoveAchievementCommand command = new RemoveAchievementCommand(
+                new GameId(UUID.fromString(id)),
+                new AchievementId(UUID.fromString(achievementId)),
+                developerId
+        );
+
+        removeAchievementUseCase.remove(command);
+
+        return ResponseEntity.noContent().build();
+    }
+
 
 
 }

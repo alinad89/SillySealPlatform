@@ -3,6 +3,7 @@ package be.kdg.sillysealplatform.developer.domain;
 import be.kdg.sillysealplatform.common.events.*;
 
 import be.kdg.sillysealplatform.developer.domain.exception.AchievementModificationNotAllowedException;
+import be.kdg.sillysealplatform.developer.domain.exception.AchievementRemovalNotAllowedException;
 import be.kdg.sillysealplatform.developer.domain.exception.GameRemovalNotAllowedException;
 import lombok.Getter;
 
@@ -282,6 +283,30 @@ public class Game {
 
         touch();
         return achievement;
+    }
+
+    public void removeAchievement(
+            DeveloperId developerId,
+            AchievementId achievementId
+    ) {
+        ensureOwnedBy(developerId);
+
+        if (this.status != GameStatus.IN_DEVELOPMENT) {
+            throw new AchievementRemovalNotAllowedException(this.id, this.status);
+        }
+
+        if (this.achievements == null || achievements.isEmpty()) {
+            throw new IllegalArgumentException("This game has no achievements to remove.");
+        }
+
+        boolean removed = this.achievements.removeIf(a -> a.id().equals(achievementId));
+
+        if (!removed) {
+            throw new IllegalArgumentException("Achievement with id %s not found."
+                    .formatted(achievementId.id()));
+        }
+
+        touch();
     }
 
 
