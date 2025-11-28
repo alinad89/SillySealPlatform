@@ -1,0 +1,11 @@
+### Setup Test Players
+### Note: You need to create player projections before testing friend requests.
+
+### SQL to insert test player projections directly into the database:
+# INSERT INTO player_projections (id, username, email)
+# VALUES
+#   ('123e4567-e89b-12d3-a456-426614174000', 'player1', 'player1@example.com'),
+#   ('987e6543-e21b-12d3-a456-426614174999', 'player2', 'player2@example.com'),
+#   ('550e8400-e29b-41d4-a716-446655440000', 'player3', 'player3@example.com');
+
+###
