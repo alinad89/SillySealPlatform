@@ -1,14 +1,7 @@
 package be.kdg.sillysealplatform.developer.adapters.in;
 
-import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStatusAction;
-import be.kdg.sillysealplatform.developer.adapters.in.dto.request.ChangeGameStatusRequest;
-import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequest;
-import be.kdg.sillysealplatform.developer.adapters.in.dto.request.EditGameRequest;
-import be.kdg.sillysealplatform.developer.adapters.in.dto.request.TriggerSelfPlayRequest;
-import be.kdg.sillysealplatform.developer.adapters.in.dto.response.CreateGameResponse;
-import be.kdg.sillysealplatform.developer.adapters.in.dto.response.DeveloperGameListItemResponse;
-import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameDetailsResponse;
-import be.kdg.sillysealplatform.developer.adapters.in.dto.response.GameListItemResponse;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.request.*;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.response.*;
 import be.kdg.sillysealplatform.developer.domain.*;
 import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatusChangeException;
 import be.kdg.sillysealplatform.developer.ports.in.*;
@@ -43,6 +36,7 @@ public class GameController {
     private final GameQueryPort gameQueryPort;
     private final RemoveGameUseCase removeGameUseCase;
     private final ListDeveloperGamesQuery listDeveloperGamesQuery;
+    private final CreateAchievementUseCase createAchievementUseCase;
 
 
 
@@ -56,7 +50,7 @@ public class GameController {
 
         // TODO: later get this from the authenticated user
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
 
         // --- upload images ---
         String thumbnailUrl = imageStoragePort.store(
@@ -312,6 +306,49 @@ public class GameController {
 
         return ResponseEntity.accepted().build(); // 202 Accepted
     }
+
+    @PostMapping(
+            path = "/{id}/achievements",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
+    public ResponseEntity<AchievementResponse> createAchievement(
+            @PathVariable("id") String id,
+            @RequestPart("metadata") CreateAchievementRequest metadata,
+            @RequestPart("icon") MultipartFile icon
+    ) throws IOException {
+
+        // TODO: authenticated developer
+        DeveloperId developerId =
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+
+        GameId gameId = new GameId(UUID.fromString(id));
+
+        String iconUrl = imageStoragePort.store(
+                icon.getInputStream(),
+                icon.getOriginalFilename(),
+                icon.getContentType(),
+                icon.getSize()
+        );
+
+        var command = new CreateAchievementCommand(
+                gameId,
+                developerId,
+                metadata.name(),
+                metadata.instructions(),
+                iconUrl
+        );
+
+        var achievement = createAchievementUseCase.createAchievement(command);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new AchievementResponse(
+                        achievement.id().id().toString(),
+                        achievement.name(),
+                        achievement.instructions(),
+                        achievement.iconUrl()
+                ));
+    }
+
 
 }
 
