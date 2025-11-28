@@ -38,7 +38,7 @@ build:
 
 test:
   stage: test
-  image: gradle:8.5-jdk17
+  image: gradle:8.11-jdk21-alpine
   needs:
     - build
   script:
