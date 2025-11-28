@@ -38,6 +38,7 @@ public class GameController {
     private final ListDeveloperGamesQuery listDeveloperGamesQuery;
     private final CreateAchievementUseCase createAchievementUseCase;
     private final RemoveAchievementUseCase removeAchievementUseCase;
+    private final UpdateAchievementUseCase updateAchievementUseCase;
 
 
 
@@ -368,6 +369,56 @@ public class GameController {
         removeAchievementUseCase.remove(command);
 
         return ResponseEntity.noContent().build();
+    }
+
+
+    @PatchMapping(
+            path = "/{id}/achievements/{achId}",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
+    public ResponseEntity<AchievementResponse> updateAchievement(
+            @PathVariable("id") String id,
+            @PathVariable("achId") String achId,
+            @RequestPart("metadata") UpdateAchievementRequest metadata,
+            @RequestPart(value = "icon", required = false) MultipartFile icon
+    ) throws IOException {
+
+        DeveloperId developerId =
+                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+
+        GameId gameId = new GameId(UUID.fromString(id));
+        AchievementId achievementId = new AchievementId(UUID.fromString(achId));
+
+        String iconUrl = null;
+
+        if (icon != null && !icon.isEmpty()) {
+            iconUrl = imageStoragePort.store(
+                    icon.getInputStream(),
+                    icon.getOriginalFilename(),
+                    icon.getContentType(),
+                    icon.getSize()
+            );
+        }
+
+        var command = new UpdateAchievementCommand(
+                gameId,
+                achievementId,
+                developerId,
+                metadata.name(),
+                metadata.instructions(),
+                iconUrl
+        );
+
+        var updated = updateAchievementUseCase.update(command);
+
+        return ResponseEntity.ok(
+                new AchievementResponse(
+                        updated.id().id().toString(),
+                        updated.name(),
+                        updated.instructions(),
+                        updated.iconUrl()
+                )
+        );
     }
 
 

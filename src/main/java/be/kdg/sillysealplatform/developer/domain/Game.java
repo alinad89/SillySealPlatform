@@ -311,48 +311,45 @@ public class Game {
 
 
 
+    public Achievement updateAchievement(
+            DeveloperId developerId,
+            AchievementId achievementId,
+            String name,
+            String instructions,
+            String iconUrl
+    ) {
+        ensureOwnedBy(developerId);
 
-//    public Achievement updateAchievement(
-//            DeveloperId developerId,
-//            AchievementId achievementId,
-//            String name,
-//            String instructions,
-//            String iconUrl
-//    ) {
-//        ensureOwnedBy(developerId);
-//
-//        if (this.status != GameStatus.IN_DEVELOPMENT) {
-//            throw new AchievementModificationNotAllowedException(this.id, this.status);
-//        }
-//
-//        Achievement existing = this.achievements.stream()
-//                .filter(a -> a.getId().equals(achievementId))
-//                .findFirst()
-//                .orElseThrow(() -> new AchievementNotFoundException(achievementId));
-//
-//        // remove
-//        this.achievements.remove(existing);
-//
-//        // create updated (immutable)
-//        Achievement updated = new Achievement(
-//                achievementId,
-//                name,
-//                instructions,
-//                iconUrl
-//        );
-//
-//        this.achievements.add(updated);
-//
-//        registerEvent(new AchievementUpdatedEvent(
-//                this.id.id(),
-//                achievementId.id()
-//        ));
-//
-//        touch();
-//        return updated;
-//    }
-//
+        if (this.status != GameStatus.IN_DEVELOPMENT) {
+            throw new AchievementModificationNotAllowedException(this.id, this.status);
+        }
 
+        if (this.achievements == null || achievements.isEmpty()) {
+            throw new IllegalArgumentException("No achievements exist for this game.");
+        }
+
+        Achievement old = this.achievements.stream()
+                .filter(a -> a.id().equals(achievementId))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Achievement with ID %s not found".formatted(achievementId.id())
+                ));
+
+        this.achievements.remove(old);
+
+        Achievement updated = new Achievement(
+                achievementId,
+                name,
+                instructions,
+                iconUrl
+        );
+
+        // 4. Add updated version
+        this.achievements.add(updated);
+
+        touch();
+        return updated;
+    }
 
 
 
