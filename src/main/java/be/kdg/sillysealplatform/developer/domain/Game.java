@@ -279,11 +279,6 @@ public class Game {
         }
         this.achievements.add(achievement);
 
-        registerEvent(new AchievementCreatedEvent(
-                this.id.id(),
-                achievement.id().id(),
-                name
-        ));
 
         touch();
         return achievement;
