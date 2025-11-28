@@ -2,6 +2,7 @@ package be.kdg.sillysealplatform.developer.domain;
 
 import be.kdg.sillysealplatform.common.events.*;
 
+import be.kdg.sillysealplatform.developer.domain.exception.AchievementModificationNotAllowedException;
 import be.kdg.sillysealplatform.developer.domain.exception.GameRemovalNotAllowedException;
 import lombok.Getter;
 
@@ -31,6 +32,7 @@ public class Game {
     private String backendBundleUrl;
 
     private DeveloperId developerId;
+    List<Achievement> achievements;
 
     private final List<DomainEvent> events = new ArrayList<>();
 
@@ -108,7 +110,8 @@ public class Game {
             String backendBundleUrl,
             GameStatus status,
             LocalDateTime createdAt,
-            LocalDateTime updatedAt
+            LocalDateTime updatedAt,
+            List<Achievement> achievements
     ) {
         Game game = new Game(
                 name,
@@ -128,6 +131,7 @@ public class Game {
         game.status = status;
         game.createdAt = createdAt;
         game.updatedAt = updatedAt;
+        game.achievements = achievements != null ? achievements : new ArrayList<>();
 
         return game;
     }
@@ -255,6 +259,77 @@ public class Game {
                 mctsConfig
         ));
     }
+
+    public Achievement addAchievement(
+            DeveloperId developerId,
+            String name,
+            String instructions,
+            String iconUrl
+    ) {
+        ensureOwnedBy(developerId);
+
+        if (this.status != GameStatus.IN_DEVELOPMENT) {
+            throw new AchievementModificationNotAllowedException(this.id, this.status);
+        }
+
+        Achievement achievement = Achievement.create(name, instructions, iconUrl);
+
+        if (this.achievements == null) {
+            this.achievements = new ArrayList<>();
+        }
+        this.achievements.add(achievement);
+
+
+        touch();
+        return achievement;
+    }
+
+
+
+
+//    public Achievement updateAchievement(
+//            DeveloperId developerId,
+//            AchievementId achievementId,
+//            String name,
+//            String instructions,
+//            String iconUrl
+//    ) {
+//        ensureOwnedBy(developerId);
+//
+//        if (this.status != GameStatus.IN_DEVELOPMENT) {
+//            throw new AchievementModificationNotAllowedException(this.id, this.status);
+//        }
+//
+//        Achievement existing = this.achievements.stream()
+//                .filter(a -> a.getId().equals(achievementId))
+//                .findFirst()
+//                .orElseThrow(() -> new AchievementNotFoundException(achievementId));
+//
+//        // remove
+//        this.achievements.remove(existing);
+//
+//        // create updated (immutable)
+//        Achievement updated = new Achievement(
+//                achievementId,
+//                name,
+//                instructions,
+//                iconUrl
+//        );
+//
+//        this.achievements.add(updated);
+//
+//        registerEvent(new AchievementUpdatedEvent(
+//                this.id.id(),
+//                achievementId.id()
+//        ));
+//
+//        touch();
+//        return updated;
+//    }
+//
+
+
+
 
     // events
 

@@ -1,0 +1,18 @@
+### Create Achievement
+POST http://localhost:8080/api/games/8e59213c-c3b2-4a3a-8eab-1b9762992bbd/achievements
+Content-Type: multipart/form-data; boundary=----BOUNDARY
+
+------BOUNDARY
+Content-Disposition: form-data; name="metadata"
+Content-Type: application/json
+
+{
+  "name": "First Win",
+  "instructions": "Win your first game."
+}
+------BOUNDARY
+Content-Disposition: form-data; name="icon"; filename="cover.png"
+Content-Type: image/png
+
+< cover.png
+------BOUNDARY--
