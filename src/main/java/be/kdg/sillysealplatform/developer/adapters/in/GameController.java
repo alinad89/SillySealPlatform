@@ -133,7 +133,6 @@ public class GameController {
             @RequestPart(required = false) MultipartFile frontendFiles
     ) throws IOException {
 
-        // TODO: later get from authenticated user (for now same approach as POST)
         DeveloperId developerId =
                 new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
         GameId gameId = new GameId(UUID.fromString(id));
@@ -198,7 +197,6 @@ public class GameController {
         return ResponseEntity.noContent().build(); // 204
     }
 
-    //TODO: select the best option for checking roles here
     @PatchMapping( "/{id}/status")
     public ResponseEntity<Void> changeStatus(
             @AuthenticationPrincipal CustomPrincipal customPrincipal,
@@ -207,7 +205,15 @@ public class GameController {
     ) {
         GameId gameId = new GameId(UUID.fromString(id));
         UUID userUuid = UUID.fromString(customPrincipal.subjectId());
+
+        boolean isAdmin = hasRole(customPrincipal, "ADMIN");
+        boolean isDeveloper = hasRole(customPrincipal, "DEVELOPER");
+
         if (request.action() == ChangeGameStatusAction.MARK_ONLINE) {
+            if (!isAdmin) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            }
+
             AdministratorId adminId =
                     new AdministratorId(userUuid);
             MarkGameOnlineCommand command = new MarkGameOnlineCommand(gameId, adminId);
@@ -216,6 +222,10 @@ public class GameController {
         }
 
         if (request.action() == ChangeGameStatusAction.MARK_READY_FOR_PUBLISHING) {
+            if (!isDeveloper) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            }
+
             DeveloperId developerId =
                     new DeveloperId(userUuid);
             MarkGameReadyForPublishingCommand command =
@@ -225,6 +235,10 @@ public class GameController {
         }
 
         if (request.action() == ChangeGameStatusAction.MARK_REJECTED) {
+            if (!isAdmin) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            }
+
             // Admin rejecting the game
             AdministratorId adminId =
                     new AdministratorId(userUuid);
@@ -463,6 +477,9 @@ public class GameController {
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.ok(response);
     }
-}
 
+    private boolean hasRole(CustomPrincipal principal, String role) {
+        return principal.roles() != null && principal.roles().contains(role);
+    }
+}
 
