@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.developer.adapters.in;
 
+import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.DeveloperResponse;
 import be.kdg.sillysealplatform.developer.domain.Developer;
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;
@@ -8,6 +9,8 @@ import be.kdg.sillysealplatform.developer.ports.in.CreateDeveloperUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -20,11 +23,12 @@ public class DeveloperController {
     private final CreateDeveloperUseCase createDeveloperUseCase;
 
     @PostMapping
-    public ResponseEntity<DeveloperResponse> createDeveloper() {
+    @PreAuthorize("hasAuthority('developer')")
+    public ResponseEntity<DeveloperResponse> createDeveloper(@AuthenticationPrincipal CustomPrincipal customPrincipal) {
 
-        DeveloperId developerId = new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
-        String name  = "Temp Developer";
-        String email = "temp.developer@example.com";
+        DeveloperId developerId = new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
+        String name  = customPrincipal.username();
+        String email = customPrincipal.email();
         CreateDeveloperCommand command = new CreateDeveloperCommand(developerId, name, email);
 
         Developer developer = createDeveloperUseCase.createDeveloper(command);
