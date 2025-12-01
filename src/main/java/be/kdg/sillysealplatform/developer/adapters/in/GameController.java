@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.developer.adapters.in;
 
+import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.*;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.*;
 import be.kdg.sillysealplatform.developer.domain.*;
@@ -15,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -41,20 +43,21 @@ public class GameController {
     private final RemoveAchievementUseCase removeAchievementUseCase;
     private final UpdateAchievementUseCase updateAchievementUseCase;
     private final ListGameAchievementsQuery listGameAchievementsQuery;
+    private final RejectGameUseCase rejectGameUseCase;
 
 
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<CreateGameResponse> registerGame(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @RequestPart("metadata") CreateGameRequest metadata,
             @RequestPart("thumbnail") MultipartFile thumbnail,
             @RequestPart("coverImage") MultipartFile coverImage,
             @RequestPart(value = "backendFiles", required = false) MultipartFile backendFiles
     ) throws IOException {
 
-        // TODO: later get this from the authenticated user
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
 
         // --- upload images ---
         String thumbnailUrl = imageStoragePort.store(
@@ -121,6 +124,7 @@ public class GameController {
 
     @PatchMapping(path = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Void> editGame(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @PathVariable("id") String id,
             @RequestPart("metadata") EditGameRequest metadata,
             @RequestPart(required = false) MultipartFile thumbnail,
@@ -129,9 +133,8 @@ public class GameController {
             @RequestPart(required = false) MultipartFile frontendFiles
     ) throws IOException {
 
-        // TODO: later get from authenticated user (for now same approach as POST)
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
         GameId gameId = new GameId(UUID.fromString(id));
 
         // Only generate URLs when new files are uploaded.
@@ -194,41 +197,67 @@ public class GameController {
         return ResponseEntity.noContent().build(); // 204
     }
 
-
-    @PatchMapping(path = "/{id}/status", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PatchMapping( "/{id}/status")
     public ResponseEntity<Void> changeStatus(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @PathVariable("id") String id,
             @RequestBody ChangeGameStatusRequest request
     ) {
         GameId gameId = new GameId(UUID.fromString(id));
+        UUID userUuid = UUID.fromString(customPrincipal.subjectId());
+
+        boolean isAdmin = hasRole(customPrincipal, "ADMIN");
+        boolean isDeveloper = hasRole(customPrincipal, "DEVELOPER");
 
         if (request.action() == ChangeGameStatusAction.MARK_ONLINE) {
-            // Admin marking game online
+            if (!isAdmin) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            }
+
             AdministratorId adminId =
-                    new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
+                    new AdministratorId(userUuid);
             MarkGameOnlineCommand command = new MarkGameOnlineCommand(gameId, adminId);
             markGameOnlineUseCase.markGameOnline(command);
-            return ResponseEntity.noContent().build(); // 204
+            return ResponseEntity.noContent().build();
         }
 
         if (request.action() == ChangeGameStatusAction.MARK_READY_FOR_PUBLISHING) {
-            // Developer marking game ready for publishing
-            // TODO: later get this from the authenticated user
+            if (!isDeveloper) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            }
+
             DeveloperId developerId =
-                    new DeveloperId(UUID.fromString("b5403a33-26fb-46f9-af9a-6881b528512a"));
-            MarkGameReadyForPublishingCommand command = new MarkGameReadyForPublishingCommand(gameId, developerId);
+                    new DeveloperId(userUuid);
+            MarkGameReadyForPublishingCommand command =
+                    new MarkGameReadyForPublishingCommand(gameId, developerId);
             markGameReadyForPublishingUseCase.markGameReadyForPublishing(command);
-            return ResponseEntity.noContent().build(); // 204
+            return ResponseEntity.noContent().build();
+        }
+
+        if (request.action() == ChangeGameStatusAction.MARK_REJECTED) {
+            if (!isAdmin) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            }
+
+            // Admin rejecting the game
+            AdministratorId adminId =
+                    new AdministratorId(userUuid);
+            RejectGameCommand command = new RejectGameCommand(gameId, adminId);
+            rejectGameUseCase.reject(command);
+            return ResponseEntity.noContent().build();
         }
 
         throw new UnsupportedGameStatusChangeException(request.action());
     }
 
 
+
     @GetMapping
     public ResponseEntity<List<GameListItemResponse>> getGames(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @RequestParam(value = "search", required = false) String search
     ) {
+        //TODO: make someone redo this one in order to return only relevant games based on user
         var games = (search == null || search.isBlank())
                 ? gameQueryPort.listGames()
                 : gameQueryPort.searchGames(search);
@@ -249,6 +278,7 @@ public class GameController {
     public ResponseEntity<GameDetailsResponse> getGameDetails(
             @PathVariable("id") String id
     ) {
+        // TODO: This also should be checking ownership
         GameId gameId = new GameId(UUID.fromString(id));
         var game = gameQueryPort.getGameDetails(gameId);
 
@@ -258,13 +288,13 @@ public class GameController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> removeGame(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @PathVariable("id") String id
     ) {
         GameId gameId = new GameId(UUID.fromString(id));
 
-        // TODO: later get developerId from authenticated user
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
 
         removeGameUseCase.removeGame(
                 new RemoveGameCommand(gameId, developerId)
@@ -274,10 +304,11 @@ public class GameController {
 
 
     @GetMapping("/me")
-    public ResponseEntity<List<DeveloperGameListItemResponse>> listMyGames() {
-        // TODO: later take from Keycloak token
+    public ResponseEntity<List<DeveloperGameListItemResponse>> listMyGames(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal
+    ) {
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
 
         var games = listDeveloperGamesQuery.listGamesForDeveloper(developerId);
         var body = games.stream()
@@ -291,13 +322,14 @@ public class GameController {
 
     @PostMapping(path = "/{id}/selfplay", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Void> triggerSelfPlay(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @PathVariable("id") String id,
             @RequestBody TriggerSelfPlayRequest request
     ) {
         GameId gameId = new GameId(UUID.fromString(id));
 
         AdministratorId adminId =
-                new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
+                new AdministratorId(UUID.fromString(customPrincipal.subjectId()));
 
         be.kdg.sillysealplatform.developer.domain.ports.in.command.TriggerSelfPlayCommand command = new be.kdg.sillysealplatform.developer.domain.ports.in.command.TriggerSelfPlayCommand(
                 gameId,
@@ -316,14 +348,14 @@ public class GameController {
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
     public ResponseEntity<AchievementResponse> createAchievement(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @PathVariable("id") String id,
             @RequestPart("metadata") CreateAchievementRequest metadata,
             @RequestPart("icon") MultipartFile icon
     ) throws IOException {
 
-        // TODO: authenticated developer
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
 
         GameId gameId = new GameId(UUID.fromString(id));
 
@@ -357,11 +389,12 @@ public class GameController {
 
     @DeleteMapping("/{id}/achievements/{achievementId}")
     public ResponseEntity<Void> removeAchievement(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @PathVariable("id") String id,
             @PathVariable("achievementId") String achievementId
     ) {
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
 
         RemoveAchievementCommand command = new RemoveAchievementCommand(
                 new GameId(UUID.fromString(id)),
@@ -380,6 +413,7 @@ public class GameController {
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
     public ResponseEntity<Void> updateAchievement(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @PathVariable("id") String id,
             @PathVariable("achId") String achId,
             @RequestPart("metadata") UpdateAchievementRequest metadata,
@@ -387,7 +421,7 @@ public class GameController {
     ) throws IOException {
 
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
 
         GameId gameId = new GameId(UUID.fromString(id));
         AchievementId achievementId = new AchievementId(UUID.fromString(achId));
@@ -420,11 +454,11 @@ public class GameController {
 
     @GetMapping("/{id}/achievements")
     public ResponseEntity<List<AchievementListItemResponse>> listAchievements(
+            @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @PathVariable("id") String id
     ) {
-        // TODO: get from authenticated user
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
 
         GameId gameId = new GameId(UUID.fromString(id));
 
@@ -444,10 +478,8 @@ public class GameController {
                 : ResponseEntity.ok(response);
     }
 
-
-
-
-
+    private boolean hasRole(CustomPrincipal principal, String role) {
+        return principal.roles() != null && principal.roles().contains(role);
+    }
 }
-
 

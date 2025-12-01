@@ -1,5 +1,5 @@
 ### Mark game as READY_FOR_PUBLISHING (developer submits for review)
-PATCH http://localhost:8080/api/games/b0769027-70af-4eb6-bdc7-85f8a6676027/status
+PATCH http://localhost:8080/api/games/77eadc92-1820-4de6-b78d-220db38d0236/status
 Content-Type: application/json
 
 {

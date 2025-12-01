@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.social.adapters.in;
 
+import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;
 import be.kdg.sillysealplatform.social.adapters.in.dto.request.SendFriendRequestDto;
 import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendRequestResponse;
@@ -9,6 +10,7 @@ import be.kdg.sillysealplatform.social.ports.in.command.FriendRequestCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -22,10 +24,10 @@ public class FriendRequestController {
 
     @PostMapping
     public ResponseEntity<FriendRequestResponse> sendFriendRequest(
+            @AuthenticationPrincipal CustomPrincipal principal,
             @RequestBody SendFriendRequestDto request
     ) {
-        // later on - the id from the jwt token
-        UUID senderId = (UUID.fromString("7a692af1-e43a-43ae-8a67-4c10f348e47e"));
+        UUID senderId = (UUID.fromString(principal.subjectId()));
 
         var command = new FriendRequestCommand(
                 senderId,
