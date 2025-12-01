@@ -11,6 +11,7 @@ import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -36,8 +37,6 @@ public class TestHelper {
     public static final String TEST_DEVELOPER_NAME = "Test Developer";
     public static final String TEST_ADMIN_NAME = "Test Admin";
 
-    // ---- Developer helpers ----
-
     public DeveloperJpaEntity createDeveloper() {
         return createDeveloper(TEST_DEVELOPER_NAME, TEST_DEVELOPER_EMAIL);
     }
@@ -51,22 +50,16 @@ public class TestHelper {
         return developerRepository.saveAndFlush(developer);
     }
 
-    // ---- Admin helpers (if needed) ----
-
     public AdministratorJpaEntity createAdmin() {
-        return createAdmin(TEST_ADMIN_NAME, TEST_ADMIN_EMAIL);
-    }
-
-    public AdministratorJpaEntity createAdmin(String name, String email) {
+        // ⚠ You *don't* have a name field in AdministratorJpaEntity,
+        // so just adapt to (UUID id, String email, String sub)
         AdministratorJpaEntity admin = new AdministratorJpaEntity(
                 UUID.randomUUID(),
-                name,
-                email
+                TEST_ADMIN_EMAIL,
+                "test-sub"
         );
         return adminRepository.saveAndFlush(admin);
     }
-
-    // ---- Game helpers ----
 
     public GameJpaEntity createGame(UUID developerId, String name) {
         return createGame(developerId, name, "Test game description", GameStatus.IN_DEVELOPMENT);
@@ -81,15 +74,15 @@ public class TestHelper {
                 "Game rules",
                 "Short description",
                 "1.0.0",
-                new ArrayList<>(),              // tags
-                null,                           // url
-                new ArrayList<>(),              // achievements
+                new ArrayList<>(),
+                null,
+                new ArrayList<>(),
                 "https://example.com/thumb.png",
                 "https://example.com/cover.png",
                 status,
                 LocalDateTime.now(),
                 LocalDateTime.now(),
-                null                            // backendBundleUrl
+                null
         );
         return gameRepository.saveAndFlush(game);
     }
@@ -102,8 +95,6 @@ public class TestHelper {
     public List<GameJpaEntity> findGamesByDeveloperId(UUID developerId) {
         return gameRepository.findByDeveloperId(developerId);
     }
-
-    // ---- Security helper for integration tests ----
 
     public UsernamePasswordAuthenticationToken createDeveloperAuthentication(DeveloperJpaEntity developer) {
         CustomPrincipal principal = new CustomPrincipal(
@@ -120,7 +111,20 @@ public class TestHelper {
         );
     }
 
-    // ---- Cleanup ----
+    public Authentication createAdminAuthentication(AdministratorJpaEntity admin) {
+        CustomPrincipal principal = new CustomPrincipal(
+                admin.getId().toString(),
+                Set.of("ADMIN"),
+                admin.getEmail(),
+                admin.getSub()
+        );
+
+        return new UsernamePasswordAuthenticationToken(
+                principal,
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
+        );
+    }
 
     public void cleanUp() {
         transactionTemplate.executeWithoutResult(status -> {
@@ -130,3 +134,5 @@ public class TestHelper {
         });
     }
 }
+
+
