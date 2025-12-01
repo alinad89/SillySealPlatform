@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.developer.adapters.in;
 
+import be.kdg.sillysealplatform.common.events.SelfPlayDifficulty;
 import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.request.*;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.*;
@@ -206,8 +207,8 @@ public class GameController {
         GameId gameId = new GameId(UUID.fromString(id));
         UUID userUuid = UUID.fromString(customPrincipal.subjectId());
 
-        boolean isAdmin = hasRole(customPrincipal, "ADMIN");
-        boolean isDeveloper = hasRole(customPrincipal, "DEVELOPER");
+        boolean isAdmin = hasRole(customPrincipal, "admin");
+        boolean isDeveloper = hasRole(customPrincipal, "developer");
 
         if (request.action() == ChangeGameStatusAction.MARK_ONLINE) {
             if (!isAdmin) {
@@ -327,21 +328,27 @@ public class GameController {
             @RequestBody TriggerSelfPlayRequest request
     ) {
         GameId gameId = new GameId(UUID.fromString(id));
-
         AdministratorId adminId =
                 new AdministratorId(UUID.fromString(customPrincipal.subjectId()));
 
-        be.kdg.sillysealplatform.developer.domain.ports.in.command.TriggerSelfPlayCommand command = new be.kdg.sillysealplatform.developer.domain.ports.in.command.TriggerSelfPlayCommand(
+        var command = new be.kdg.sillysealplatform.developer.ports.in.command.TriggerSelfPlayCommand(
                 gameId,
                 adminId,
                 request.episodes(),
-                request.mctsConfig()
+                SelfPlayDifficulty.valueOf(
+                        request.playerOneDifficulty().name()
+                ),
+                SelfPlayDifficulty.valueOf(
+                        request.playerTwoDifficulty().name()
+                ),
+                request.mctsConfig().toDomain()
         );
 
         triggerSelfPlayUseCase.trigger(command);
 
-        return ResponseEntity.accepted().build(); // 202 Accepted
+        return ResponseEntity.accepted().build();
     }
+
 
     @PostMapping(
             path = "/{id}/achievements",
