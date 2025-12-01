@@ -20,9 +20,9 @@ import static be.kdg.sillysealplatform.developer.domain.exception.GameRemovalNot
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ErrorResponseDto> handleIllegalArgumentException(
-            IllegalArgumentException ex,
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<ErrorResponseDto> handleIllegalStateException(
+            IllegalStateException ex,
             WebRequest request
     ) {
         return buildErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST, request);
