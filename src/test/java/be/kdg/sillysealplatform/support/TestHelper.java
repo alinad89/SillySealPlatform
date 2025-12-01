@@ -10,7 +10,6 @@ import be.kdg.sillysealplatform.developer.adapters.out.repository.GameJpaReposit
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.developer.domain.GameTags;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
