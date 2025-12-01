@@ -2,7 +2,9 @@ package be.kdg.sillysealplatform.platform.domain;
 
 import be.kdg.sillysealplatform.common.events.DomainEvent;
 import be.kdg.sillysealplatform.common.events.platform.PlayerRegisteredEvent;
+import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
+import be.kdg.sillysealplatform.platform.domain.value.PlayerWithGameLibrary;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -14,14 +16,14 @@ public class Player {
     private PlayerId id;
     private String username;
     private String email;
-    private UUID gameLibrary;
+    private GameLibraryId gameLibrary;
     private UUID history;
     private String sub;
 
     private final List<DomainEvent> events = new ArrayList<>();
 
 
-    private Player(PlayerId id, String username, String email, UUID gameLibrary, UUID history, String sub) {
+    private Player(PlayerId id, String username, String email, GameLibraryId gameLibrary, UUID history, String sub) {
         this.id = id;
         this.username = username;
         this.email = email;
@@ -30,19 +32,20 @@ public class Player {
         this.sub = sub;
     }
 
-    private Player(String username, String email, String sub) {
-        this(PlayerId.random(), username, email, UUID.randomUUID(), UUID.randomUUID(), sub);
+    private Player(String username, String email, String sub, GameLibraryId gameLibrary) {
+        this(PlayerId.random(), username, email, gameLibrary, UUID.randomUUID(), sub);
     }
 
-    public static Player create(String username, String email, String sub) {
-        var player = new Player(username, email, sub);
+    public static PlayerWithGameLibrary create(String username, String email, String sub) {
+        var gameLibrary = GameLibrary.create();
+        var player = new Player(username, email, sub,gameLibrary.getId());
         player.registerEvent(new PlayerRegisteredEvent(
                 player.getId().id(),
                 player.getSub(),
                 player.getUsername(),
                 player.getEmail()
         ));
-        return player;
+        return new PlayerWithGameLibrary(player, gameLibrary);
     }
 
     public static Player rehydrate(PlayerId id, String username, String email, UUID gameLibrary, UUID history, String sub) {
