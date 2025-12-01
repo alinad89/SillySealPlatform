@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.developer.adapters.in;
 
+import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.developer.adapters.in.dto.response.AdminResponse;
 import be.kdg.sillysealplatform.developer.domain.Administrator;
 import be.kdg.sillysealplatform.developer.domain.AdministratorId;
@@ -8,6 +9,8 @@ import be.kdg.sillysealplatform.developer.ports.in.command.CreateAdminCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -23,13 +26,13 @@ public class AdminController {
 
 
     @PostMapping
-    public ResponseEntity<AdminResponse> createAdministrator() {
+    @PreAuthorize("hasAuthority('admin')")
+    public ResponseEntity<AdminResponse> createAdministrator(@AuthenticationPrincipal CustomPrincipal customPrincipal) {
 
-        // TODO later: derive from Keycloak token
-        AdministratorId administratorId = new AdministratorId(UUID.fromString("eea29979-9a03-45a5-99ed-1b04b3e65996"));
+        AdministratorId administratorId = new AdministratorId(UUID.fromString(customPrincipal.subjectId()));
 
-        String email = "admin@sillyseal.dev";
-        String sub = "dummy-sub-for-now";
+        String email = customPrincipal.email();
+        String sub = customPrincipal.subjectId();
 
         CreateAdminCommand command =
                 new CreateAdminCommand(administratorId,email, sub);

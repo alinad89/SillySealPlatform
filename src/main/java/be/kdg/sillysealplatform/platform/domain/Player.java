@@ -1,12 +1,61 @@
 package be.kdg.sillysealplatform.platform.domain;
 
+import be.kdg.sillysealplatform.common.events.DomainEvent;
+import be.kdg.sillysealplatform.common.events.platform.PlayerRegisteredEvent;
+import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
+import lombok.Getter;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+@Getter
 public class Player {
-    private UUID id;
+    private PlayerId id;
     private String username;
     private String email;
     private UUID gameLibrary;
-    private List<UUID> achievementUnlocked;
+    private UUID history;
+    private String sub;
+
+    private final List<DomainEvent> events = new ArrayList<>();
+
+
+    private Player(PlayerId id, String username, String email, UUID gameLibrary, UUID history, String sub) {
+        this.id = id;
+        this.username = username;
+        this.email = email;
+        this.gameLibrary = gameLibrary;
+        this.history = history;
+        this.sub = sub;
+    }
+
+    private Player(String username, String email, String sub) {
+        this(PlayerId.random(), username, email, UUID.randomUUID(), UUID.randomUUID(), sub);
+    }
+
+    public static Player create(String username, String email, String sub) {
+        var player = new Player(username, email, sub);
+        player.registerEvent(new PlayerRegisteredEvent(
+                player.getId().id(),
+                player.getSub(),
+                player.getUsername(),
+                player.getEmail()
+        ));
+        return player;
+    }
+
+    public static Player rehydrate(PlayerId id, String username, String email, UUID gameLibrary, UUID history, String sub) {
+        return new Player(id, username, email, gameLibrary, history, sub);
+    }
+
+    private void registerEvent(DomainEvent event) {
+        events.add(event);
+    }
+
+    public List<DomainEvent> pullEvents() {
+        List<DomainEvent> copy = List.copyOf(events);
+        events.clear();
+        return copy;
+    }
 }
