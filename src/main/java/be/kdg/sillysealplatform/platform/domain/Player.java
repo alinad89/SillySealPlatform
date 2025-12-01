@@ -1,8 +1,12 @@
 package be.kdg.sillysealplatform.platform.domain;
 
+import be.kdg.sillysealplatform.common.events.DomainEvent;
+import be.kdg.sillysealplatform.common.events.platform.PlayerRegisteredEvent;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
 import lombok.Getter;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -13,6 +17,8 @@ public class Player {
     private UUID gameLibrary;
     private UUID history;
     private String sub;
+
+    private final List<DomainEvent> events = new ArrayList<>();
 
 
     private Player(PlayerId id, String username, String email, UUID gameLibrary, UUID history, String sub) {
@@ -25,14 +31,31 @@ public class Player {
     }
 
     private Player(String username, String email, String sub) {
-        this(PlayerId.random(), username, email, UUID.randomUUID(), UUID.randomUUID(),sub);
+        this(PlayerId.random(), username, email, UUID.randomUUID(), UUID.randomUUID(), sub);
     }
 
     public static Player create(String username, String email, String sub) {
-        return new Player(username, email, sub);
+        var player = new Player(username, email, sub);
+        player.registerEvent(new PlayerRegisteredEvent(
+                player.getId().id(),
+                player.getSub(),
+                player.getUsername(),
+                player.getEmail()
+        ));
+        return player;
     }
 
-    public static Player rehydrate(PlayerId id,String username, String email, UUID gameLibrary, UUID history, String sub) {
-        return new Player(id, username, email, gameLibrary, history,sub);
+    public static Player rehydrate(PlayerId id, String username, String email, UUID gameLibrary, UUID history, String sub) {
+        return new Player(id, username, email, gameLibrary, history, sub);
+    }
+
+    private void registerEvent(DomainEvent event) {
+        events.add(event);
+    }
+
+    public List<DomainEvent> pullEvents() {
+        List<DomainEvent> copy = List.copyOf(events);
+        events.clear();
+        return copy;
     }
 }
