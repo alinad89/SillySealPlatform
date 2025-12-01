@@ -31,8 +31,6 @@ public class MarkGameReadyForPublishingIntegrationTest {
     @Autowired
     MockMvc mockMvc;
     @Autowired
-    ObjectMapper objectMapper;
-    @Autowired
     TestHelper testHelper;
 
 
