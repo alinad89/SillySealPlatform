@@ -3,7 +3,7 @@ package be.kdg.sillysealplatform.social.adapters.in;
 import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendResponse;
 import be.kdg.sillysealplatform.social.domain.PlayerProjection;
-import be.kdg.sillysealplatform.social.ports.in.query.ListFriendsQuery;
+import be.kdg.sillysealplatform.social.ports.in.ListFriendsQuery;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

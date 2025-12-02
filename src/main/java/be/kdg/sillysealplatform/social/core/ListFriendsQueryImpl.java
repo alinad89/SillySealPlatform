@@ -2,7 +2,7 @@ package be.kdg.sillysealplatform.social.core;
 
 import be.kdg.sillysealplatform.social.domain.PlayerProjection;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
-import be.kdg.sillysealplatform.social.ports.in.query.ListFriendsQuery;
+import be.kdg.sillysealplatform.social.ports.in.ListFriendsQuery;
 import be.kdg.sillysealplatform.social.ports.out.friendList.LoadFriendListPort;
 import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;

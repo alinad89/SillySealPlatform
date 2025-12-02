@@ -850,7 +850,7 @@ accept a lobby invite
 - **Response body:** none
 
 
-#### GET `/api/lobby-invitations` - show all my lobby invites
+#### GET `/api/lobby-invitations/me` - show all my lobby invites
 - **Auth:** JWT required
 - **Request body:** none
 - **Response:** 200/204

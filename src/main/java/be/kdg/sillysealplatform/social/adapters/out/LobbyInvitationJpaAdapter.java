@@ -4,6 +4,7 @@ import be.kdg.sillysealplatform.social.adapters.out.entity.mappers.LobbyInvitati
 import be.kdg.sillysealplatform.social.adapters.out.repository.LobbyInvitationJpaRepository;
 import be.kdg.sillysealplatform.social.domain.LobbyInvitation;
 import be.kdg.sillysealplatform.social.domain.ids.LobbyInvitationId;
+import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
 import be.kdg.sillysealplatform.social.ports.out.lobbyInvitation.LoadLobbyInvitationPort;
 import be.kdg.sillysealplatform.social.ports.out.lobbyInvitation.SaveLobbyInvitationPort;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +28,13 @@ public class LobbyInvitationJpaAdapter implements LoadLobbyInvitationPort, SaveL
     @Override
     public List<LobbyInvitation> findAll() {
         return repository.findAll().stream()
+                .map(LobbyInvitationJpaMapper::fromJpa)
+                .toList();
+    }
+
+    @Override
+    public List<LobbyInvitation> findByReceiver(PlayerId receiverId) {
+        return repository.findByReceiverId(receiverId.value()).stream()
                 .map(LobbyInvitationJpaMapper::fromJpa)
                 .toList();
     }
