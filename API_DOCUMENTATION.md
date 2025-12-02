@@ -807,22 +807,6 @@ Join a lobby
 ```
 - **Possible error codes:** `401`, `403`, `500`
 # Social BC
-POST a friend
-#### POST `/api/friend-requests` - add a friend
-- **Auth:** JWT required
-- **Request body:** `userId` - id of the user who should receive it
-```json
-{
-	userId: String
-}
-```
-- **Response:** 201
-- **Response body:** `id` - invite id
-```json
-{
-	id: String
-}
-```
 
 Get all friends
 #### GET `/api/friend-lists/me` - get a friendlist for current user
@@ -890,8 +874,22 @@ accept a lobby invite
 	}
 ]
 ```
-
-
+POST a friend
+#### POST `/api/friend-requests` - add a friend
+- **Auth:** JWT required
+- **Request body:** `userId` - id of the user who should receive it
+```json
+{
+	userId: String
+}
+```
+- **Response:** 201
+- **Response body:** `id` - invite id
+```json
+{
+	id: String
+}
+```
 accept friendrequest
 #### PATCH `/api/friend-requests/{id}/accepted` - accept friend request
 - **Auth:** JWT required
@@ -900,7 +898,7 @@ accept friendrequest
 - **Response body:** none
 
 
-#### GET `/api/friend-requests` - get all friend requests
+#### GET `/api/friend-requests/me` - get all friend requests
 - **Auth:** JWT required
 - **Request body:** none
 - **Response:** 200/204
