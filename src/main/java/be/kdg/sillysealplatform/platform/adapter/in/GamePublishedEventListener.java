@@ -1,0 +1,37 @@
+package be.kdg.sillysealplatform.platform.adapter.in;
+
+import be.kdg.sillysealplatform.common.events.platform.GamePublishedEvent;
+import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
+import be.kdg.sillysealplatform.platform.domain.value.Achievement;
+import be.kdg.sillysealplatform.platform.domain.value.AchievementId;
+import be.kdg.sillysealplatform.platform.domain.value.GameId;
+import be.kdg.sillysealplatform.platform.port.in.GamePublishedProjector;
+import be.kdg.sillysealplatform.platform.port.in.command.RegisterGameCommand;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.event.EventListener;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class GamePublishedEventListener {
+    private final GamePublishedProjector projector;
+
+    @EventListener
+    public void on(GamePublishedEvent event) {
+        projector.project(new RegisterGameCommand(
+                new GameId(event.id()),
+                event.name(),
+                event.description(),
+                event.thumbnail(),
+                event.coverImageUrl(),
+                event.rules(),
+                event.shortDescription(),
+                event.tags().stream().map(GameTags::valueOf).toList(),
+                event.version(),
+                event.achievements().stream().map(a -> new Achievement(new AchievementId(a.id()),
+                        a.name(),a.iconUrl(),a.instructions())).toList(),
+                event.url(),
+                event.developerName()
+        ));
+    }
+}

@@ -2,7 +2,9 @@ package be.kdg.sillysealplatform.platform.adapter.out.entity.mappers;
 
 import be.kdg.sillysealplatform.platform.adapter.out.entity.GameProjectionJpaEntity;
 import be.kdg.sillysealplatform.platform.domain.value.Achievement;
+import be.kdg.sillysealplatform.platform.domain.value.AchievementId;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
+import be.kdg.sillysealplatform.platform.domain.value.GameId;
 
 import java.util.ArrayList;
 
@@ -18,16 +20,15 @@ public final class GameProjectionJpaMapper {
 
         var achievements = entity.getAchievements().stream()
                 .map(ach -> new Achievement(
-                        ach.getId(),
+                        new AchievementId(ach.getId()),
                         ach.getName(),
                         ach.getIconUrl(),
                         ach.getInstructions()
                 ))
                 .toList();
 
-        return new Game(
-                entity.getId(),
-                entity.getKey(),
+        return Game.project(
+                new GameId(entity.getId()),
                 entity.getName(),
                 entity.getDescription(),
                 entity.getThumbnailUrl(),
@@ -47,10 +48,14 @@ public final class GameProjectionJpaMapper {
             return null;
         }
 
+        var key = game.id() != null && game.id().id() != null
+                ? game.id().id().toString()
+                : null;
+
         var achievementEmbeddables = game.achievements() != null
                 ? game.achievements().stream()
                     .map(ach -> new GameProjectionJpaEntity.ProjectionAchievementEmbeddable(
-                            ach.id(),
+                            ach.id().id(),
                             ach.name(),
                             ach.iconUrl(),
                             ach.instructions()
@@ -59,8 +64,8 @@ public final class GameProjectionJpaMapper {
                 : new ArrayList<GameProjectionJpaEntity.ProjectionAchievementEmbeddable>();
 
         return new GameProjectionJpaEntity(
-                game.id(),
-                game.key(),
+                game.id() != null ? game.id().id() : null,
+                key,
                 game.name(),
                 game.description(),
                 game.rules(),
@@ -71,7 +76,7 @@ public final class GameProjectionJpaMapper {
                 game.thumbnailUrl(),
                 game.coverImageUrl(),
                 game.developerName(),
-                achievementEmbeddables
+                new ArrayList<>(achievementEmbeddables)
         );
     }
 }
