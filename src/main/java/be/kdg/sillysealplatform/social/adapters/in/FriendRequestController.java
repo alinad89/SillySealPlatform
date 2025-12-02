@@ -1,11 +1,11 @@
 package be.kdg.sillysealplatform.social.adapters.in;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
-import be.kdg.sillysealplatform.developer.domain.DeveloperId;
 import be.kdg.sillysealplatform.social.adapters.in.dto.request.SendFriendRequestDto;
 import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendRequestResponse;
-import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
+import be.kdg.sillysealplatform.social.ports.in.AcceptFriendRequestUseCase;
 import be.kdg.sillysealplatform.social.ports.in.SendFriendRequestUseCase;
+import be.kdg.sillysealplatform.social.ports.in.command.AcceptFriendRequestCommand;
 import be.kdg.sillysealplatform.social.ports.in.command.FriendRequestCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,6 +21,7 @@ import java.util.UUID;
 public class FriendRequestController {
 
     private final SendFriendRequestUseCase sendFriendRequestUseCase;
+    private final AcceptFriendRequestUseCase acceptFriendRequestUseCase;
 
     @PostMapping
     public ResponseEntity<FriendRequestResponse> sendFriendRequest(
@@ -41,5 +42,22 @@ public class FriendRequestController {
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PatchMapping("/{id}/accepted")
+    public ResponseEntity<Void> acceptFriendRequest(
+            @AuthenticationPrincipal CustomPrincipal principal,
+            @PathVariable("id") UUID friendRequestId
+    ) {
+        UUID receiverId = UUID.fromString(principal.subjectId());
+
+        var command = new AcceptFriendRequestCommand(
+                friendRequestId,
+                receiverId
+        );
+
+        acceptFriendRequestUseCase.handle(command);
+
+        return ResponseEntity.noContent().build();
     }
 }

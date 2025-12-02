@@ -21,5 +21,8 @@ public class PlayerProjectionJpaEntity {
     private String username;
 
     @Column(nullable = false, unique = true)
+    private String externalReference;
+
+    @Column(nullable = false, unique = true)
     private String email;
 }
