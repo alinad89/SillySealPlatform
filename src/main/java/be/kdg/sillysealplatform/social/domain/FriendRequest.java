@@ -48,6 +48,15 @@ public class FriendRequest {
         return friendRequest;
     }
 
+    public void acceptBy(PlayerId receiverAttemptingToAccept) {
+        if (!this.receiver.equals(receiverAttemptingToAccept)) {
+            throw new FriendRequestException("Friend request does not belong to this receiver.");
+        }
+        if (accepted) {
+            throw new FriendRequestException("Friend request is already accepted.");
+        }
+        this.accepted = true;
+    }
     public void accept() {
         if (accepted) throw new FriendRequestException("Friend request is already accepted.");
         this.accepted = true;
