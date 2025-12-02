@@ -2,17 +2,23 @@ package be.kdg.sillysealplatform.social.adapters.in;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.social.adapters.in.dto.request.SendFriendRequestDto;
+import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendRequestListItemResponse;
 import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendRequestResponse;
+import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendRequestUserResponse;
+import be.kdg.sillysealplatform.social.domain.FriendRequest;
 import be.kdg.sillysealplatform.social.ports.in.AcceptFriendRequestUseCase;
 import be.kdg.sillysealplatform.social.ports.in.SendFriendRequestUseCase;
 import be.kdg.sillysealplatform.social.ports.in.command.AcceptFriendRequestCommand;
 import be.kdg.sillysealplatform.social.ports.in.command.FriendRequestCommand;
+import be.kdg.sillysealplatform.social.ports.in.query.ListIncomingFriendRequestsQuery;
+import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -22,6 +28,8 @@ public class FriendRequestController {
 
     private final SendFriendRequestUseCase sendFriendRequestUseCase;
     private final AcceptFriendRequestUseCase acceptFriendRequestUseCase;
+    private final ListIncomingFriendRequestsQuery listIncomingFriendRequestsQuery;
+    private final LoadPlayerProjectionPort loadPlayerProjectionPort;
 
     @PostMapping
     public ResponseEntity<FriendRequestResponse> sendFriendRequest(
@@ -59,5 +67,49 @@ public class FriendRequestController {
         acceptFriendRequestUseCase.handle(command);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<List<FriendRequestListItemResponse>> listIncoming(
+            @AuthenticationPrincipal CustomPrincipal principal
+    ) {
+        UUID receiverId = UUID.fromString(principal.subjectId());
+
+        var requests = listIncomingFriendRequestsQuery.listForReceiver(receiverId).stream()
+                .map(this::toResponse)
+                .toList();
+
+        if (requests.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(requests);
+    }
+
+
+    private FriendRequestListItemResponse toResponse(FriendRequest request) {
+        var senderProjection = loadPlayerProjectionPort.findById(request.sender())
+                .orElseThrow(() -> new IllegalArgumentException("Sender not found"));
+        var receiverProjection = loadPlayerProjectionPort.findById(request.receiver())
+                .orElseThrow(() -> new IllegalArgumentException("Receiver not found"));
+
+        var sender = new FriendRequestUserResponse(
+                senderProjection.id().value(),
+                senderProjection.username(),
+                senderProjection.email()
+        );
+
+        var receiver = new FriendRequestUserResponse(
+                receiverProjection.id().value(),
+                receiverProjection.username(),
+                receiverProjection.email()
+        );
+
+        return new FriendRequestListItemResponse(
+                request.id().value(),
+                sender,
+                receiver,
+                request.issuedAt()
+        );
     }
 }
