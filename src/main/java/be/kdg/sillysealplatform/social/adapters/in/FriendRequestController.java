@@ -18,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -69,20 +70,18 @@ public class FriendRequestController {
     }
 
     @GetMapping
-    public ResponseEntity<?> listIncoming(
+    public ResponseEntity<List<FriendRequestListItemResponse>> listIncoming(
             @AuthenticationPrincipal CustomPrincipal principal
     ) {
         UUID receiverId = UUID.fromString(principal.subjectId());
+
         var requests = listIncomingFriendRequestsQuery.listForReceiver(receiverId).stream()
                 .map(this::toResponse)
                 .toList();
 
-        if (requests.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
-
         return ResponseEntity.ok(requests);
     }
+
 
     private FriendRequestListItemResponse toResponse(FriendRequest request) {
         var senderProjection = loadPlayerProjectionPort.findById(request.sender())
