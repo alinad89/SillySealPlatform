@@ -30,7 +30,7 @@ public class LobbyJpaEntity {
     @Id
     private UUID id;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "lobby_players", joinColumns = @JoinColumn(name = "lobby_id"))
     @Column(name = "player_id", nullable = false)
     private List<UUID> players = new ArrayList<>();
