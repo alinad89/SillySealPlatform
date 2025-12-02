@@ -48,7 +48,7 @@ public class Player {
         return new PlayerWithGameLibrary(player, gameLibrary);
     }
 
-    public static Player rehydrate(PlayerId id, String username, String email, UUID gameLibrary, UUID history, String sub) {
+    public static Player rehydrate(PlayerId id, String username, String email, GameLibraryId gameLibrary, UUID history, String sub) {
         return new Player(id, username, email, gameLibrary, history, sub);
     }
 

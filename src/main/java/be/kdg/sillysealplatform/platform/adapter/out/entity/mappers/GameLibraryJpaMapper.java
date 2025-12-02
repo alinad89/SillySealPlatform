@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.platform.adapter.out.entity.mappers;
 
 import be.kdg.sillysealplatform.platform.adapter.out.entity.GameLibraryJpaEntity;
+import be.kdg.sillysealplatform.platform.adapter.out.entity.OwnedGameJpaEntity;
 import be.kdg.sillysealplatform.platform.domain.GameLibrary;
 import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
 
@@ -35,7 +36,7 @@ public final class GameLibraryJpaMapper {
                 ? gameLibrary.getGames().stream()
                     .map(OwnedGameJpaMapper::toJpa)
                     .toList()
-                : new ArrayList<>();
+                : new ArrayList<OwnedGameJpaEntity>();
 
         var entity = new GameLibraryJpaEntity(
                 gameLibrary.getId() != null ? gameLibrary.getId().id() : null,

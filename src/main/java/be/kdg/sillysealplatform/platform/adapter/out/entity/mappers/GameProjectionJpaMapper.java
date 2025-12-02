@@ -56,7 +56,7 @@ public final class GameProjectionJpaMapper {
                             ach.instructions()
                     ))
                     .toList()
-                : new ArrayList<>();
+                : new ArrayList<GameProjectionJpaEntity.ProjectionAchievementEmbeddable>();
 
         return new GameProjectionJpaEntity(
                 game.id(),
@@ -71,7 +71,7 @@ public final class GameProjectionJpaMapper {
                 game.thumbnailUrl(),
                 game.coverImageUrl(),
                 game.developerName(),
-                new ArrayList<>(achievementEmbeddables)
+                achievementEmbeddables
         );
     }
 }
