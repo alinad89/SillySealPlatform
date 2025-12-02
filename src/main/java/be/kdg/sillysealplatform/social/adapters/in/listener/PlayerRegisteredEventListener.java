@@ -17,6 +17,7 @@ public class PlayerRegisteredEventListener {
     public void on(PlayerRegisteredEvent event) {
         var command = new ProjectPlayerProjectionCommand(
                 event.playerId(),
+                event.sub(),
                 event.username(),
                 event.email()
         );

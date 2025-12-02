@@ -12,5 +12,5 @@ Content-Type: application/json
 }
 
 ### Accept Friend Request (receiver)
-POST http://localhost:8080/api/friend-requests/{{friendRequestId}}/accept
+PATCH http://localhost:8080/api/friend-requests/{{friendRequestId}}/accepted
 Authorization: Bearer {{receiverToken}}

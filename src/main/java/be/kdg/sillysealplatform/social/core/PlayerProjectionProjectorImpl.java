@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.social.core;
 
 import be.kdg.sillysealplatform.social.domain.PlayerProjection;
+import be.kdg.sillysealplatform.social.domain.ExternalPlayerReference;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
 import be.kdg.sillysealplatform.social.ports.in.PlayerProjectionProjector;
 import be.kdg.sillysealplatform.social.ports.in.command.ProjectPlayerProjectionCommand;
@@ -22,6 +23,7 @@ public class PlayerProjectionProjectorImpl implements PlayerProjectionProjector 
     public PlayerProjection project(ProjectPlayerProjectionCommand command) {
         var playerProjection = new PlayerProjection(
                 PlayerId.of(command.playerId()),
+                ExternalPlayerReference.of(command.externalReference()),
                 command.username(),
                 command.email()
         );

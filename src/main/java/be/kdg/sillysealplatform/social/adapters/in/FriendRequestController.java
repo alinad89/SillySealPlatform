@@ -44,7 +44,7 @@ public class FriendRequestController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @PostMapping("/{id}/accept")
+    @PatchMapping("/{id}/accepted")
     public ResponseEntity<Void> acceptFriendRequest(
             @AuthenticationPrincipal CustomPrincipal principal,
             @PathVariable("id") UUID friendRequestId
