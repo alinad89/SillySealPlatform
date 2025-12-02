@@ -10,15 +10,20 @@ public record GameSelfPlayRequestedEvent(
         UUID eventId,
         UUID gameId,
         Integer episodes,
+        be.kdg.sillysealplatform.common.events.SelfPlayDifficulty playerOneDifficulty,
+        be.kdg.sillysealplatform.common.events.SelfPlayDifficulty playerTwoDifficulty,
         MctsConfig mctsConfig,
         LocalDateTime eventPit
 ) implements DomainEvent {
 
-    public GameSelfPlayRequestedEvent(UUID gameId, Integer episodes, MctsConfig mctsConfig) {
+    public GameSelfPlayRequestedEvent(UUID gameId, Integer episodes, SelfPlayDifficulty playerOneDifficulty,
+                                      SelfPlayDifficulty playerTwoDifficulty, MctsConfig mctsConfig) {
         this(
                 UUID.randomUUID(),
                 gameId,
                 episodes,
+                playerOneDifficulty,
+                playerTwoDifficulty,
                 mctsConfig,
                 LocalDateTime.now()
         );

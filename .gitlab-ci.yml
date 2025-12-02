@@ -47,7 +47,7 @@ test:
       alias: test-db
     - name: rabbitmq:3.13.7-management-alpine
       alias: test-rabbit
-
+  # TODO: use test containers
   variables:
     SPRING_DATASOURCE_URL: jdbc:postgresql://test-db:5432/platform_db_ci
     SPRING_DATASOURCE_USERNAME: postgres

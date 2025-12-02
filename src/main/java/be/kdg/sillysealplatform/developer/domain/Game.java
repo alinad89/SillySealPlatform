@@ -243,7 +243,8 @@ public class Game {
     }
 
 
-    public void requestSelfPlay(int episodes, MctsConfig mctsConfig) {
+    public void requestSelfPlay(int episodes, SelfPlayDifficulty playerOneDifficulty,
+                                SelfPlayDifficulty playerTwoDifficulty, MctsConfig mctsConfig) {
         if (this.status != GameStatus.ONLINE) {
             throw new IllegalStateException(
                     "Self-play can only be requested when the game is ONLINE. Current status: " + this.status
@@ -253,6 +254,8 @@ public class Game {
         registerEvent(new GameSelfPlayRequestedEvent(
                 this.id.id(),
                 episodes,
+                playerOneDifficulty,
+                playerTwoDifficulty,
                 mctsConfig
         ));
     }

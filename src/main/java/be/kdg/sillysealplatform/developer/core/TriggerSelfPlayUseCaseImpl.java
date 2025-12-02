@@ -1,14 +1,13 @@
 package be.kdg.sillysealplatform.developer.core;
 
-import be.kdg.sillysealplatform.common.events.GameSelfPlayRequestedEvent;
 import be.kdg.sillysealplatform.developer.domain.Administrator;
 import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.developer.domain.exception.AdminNotFoundException;
 import be.kdg.sillysealplatform.developer.domain.exception.GameNotFoundException;
 import be.kdg.sillysealplatform.developer.domain.exception.InvalidGameStatusException;
-import be.kdg.sillysealplatform.developer.domain.ports.in.command.TriggerSelfPlayCommand;
 import be.kdg.sillysealplatform.developer.ports.in.TriggerSelfPlayUseCase;
+import be.kdg.sillysealplatform.developer.ports.in.command.TriggerSelfPlayCommand;
 import be.kdg.sillysealplatform.developer.ports.out.LoadAdminPort;
 import be.kdg.sillysealplatform.developer.ports.out.LoadGamePort;
 import be.kdg.sillysealplatform.developer.ports.out.SaveAdminPort;
@@ -52,11 +51,14 @@ public class TriggerSelfPlayUseCaseImpl implements TriggerSelfPlayUseCase {
         Administrator admin = loadAdminPort.findById(command.adminId())
                 .orElseThrow(() -> new AdminNotFoundException(command.adminId()));
 
+        game.requestSelfPlay(
+                command.episodes(),
+                command.playerOneDifficulty(),
+                command.playerTwoDifficulty(),
+                command.mctsConfig()
+        );
 
-        var mctsConfigDomain = command.mctsConfig().toDomain();
-        game.requestSelfPlay(command.episodes(), mctsConfigDomain);
-
-        for(SaveGamePort saveGamePort: saveGamePorts){
+        for (SaveGamePort saveGamePort : saveGamePorts) {
             saveGamePort.save(game);
         }
 
@@ -64,4 +66,5 @@ public class TriggerSelfPlayUseCaseImpl implements TriggerSelfPlayUseCase {
             savePort.save(admin);
         }
     }
+
 }
