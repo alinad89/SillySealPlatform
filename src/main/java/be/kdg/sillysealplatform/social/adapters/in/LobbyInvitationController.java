@@ -4,7 +4,9 @@ import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.social.adapters.in.dto.request.SendLobbyInvitationDto;
 import be.kdg.sillysealplatform.social.adapters.in.dto.response.LobbyInvitationResponse;
 import be.kdg.sillysealplatform.social.domain.LobbyInvitation;
+import be.kdg.sillysealplatform.social.ports.in.AcceptLobbyInvitationUseCase;
 import be.kdg.sillysealplatform.social.ports.in.SendLobbyInvitationUseCase;
+import be.kdg.sillysealplatform.social.ports.in.command.AcceptLobbyInvitationCommand;
 import be.kdg.sillysealplatform.social.ports.in.command.SendLobbyInvitationCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -20,6 +22,7 @@ import java.util.UUID;
 public class LobbyInvitationController {
 
     private final SendLobbyInvitationUseCase sendLobbyInvitationUseCase;
+    private final AcceptLobbyInvitationUseCase acceptLobbyInvitationUseCase;
 
     @PostMapping
     public ResponseEntity<LobbyInvitationResponse> createLobbyInvitation(
@@ -41,5 +44,22 @@ public class LobbyInvitationController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+    @PatchMapping("/{id}/accepted")
+    public ResponseEntity<Void> acceptLobbyInvitation(
+            @AuthenticationPrincipal CustomPrincipal principal,
+            @PathVariable("id") UUID invitationId
+    ) {
+        UUID receiverId = UUID.fromString(principal.subjectId());
+
+        var command = new AcceptLobbyInvitationCommand(
+                invitationId,
+                receiverId
+        );
+
+        acceptLobbyInvitationUseCase.handle(command);
+
+        return ResponseEntity.noContent().build();
     }
 }
