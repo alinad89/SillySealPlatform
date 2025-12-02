@@ -69,7 +69,7 @@ public class FriendRequestController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping
+    @GetMapping("/me")
     public ResponseEntity<List<FriendRequestListItemResponse>> listIncoming(
             @AuthenticationPrincipal CustomPrincipal principal
     ) {
@@ -78,6 +78,10 @@ public class FriendRequestController {
         var requests = listIncomingFriendRequestsQuery.listForReceiver(receiverId).stream()
                 .map(this::toResponse)
                 .toList();
+
+        if (requests.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
 
         return ResponseEntity.ok(requests);
     }
