@@ -2,6 +2,7 @@ package be.kdg.sillysealplatform.platform.adapter.out.entity.mappers;
 
 import be.kdg.sillysealplatform.platform.adapter.out.entity.PlayerJpaEntity;
 import be.kdg.sillysealplatform.platform.domain.Player;
+import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
 
 public class PlayerJpaMapper {
@@ -18,7 +19,7 @@ public class PlayerJpaMapper {
                 new PlayerId(entity.getId()),
                 entity.getUsername(),
                 entity.getEmail(),
-                entity.getGameLibrary(),
+                new GameLibraryId(entity.getGameLibrary()),
                 entity.getHistory(),
                 entity.getSub()
         );
@@ -34,7 +35,7 @@ public class PlayerJpaMapper {
                 player.getSub(),
                 player.getUsername(),
                 player.getEmail(),
-                player.getGameLibrary(),
+                player.getGameLibrary().id(),
                 player.getHistory()
         );
     }

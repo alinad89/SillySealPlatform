@@ -3,6 +3,7 @@ package be.kdg.sillysealplatform.platform.core;
 import be.kdg.sillysealplatform.platform.domain.Player;
 import be.kdg.sillysealplatform.platform.port.in.RegisterPlayerUseCase;
 import be.kdg.sillysealplatform.platform.port.in.command.RegisterPlayerCommand;
+import be.kdg.sillysealplatform.platform.port.out.SaveGameLibraryPort;
 import be.kdg.sillysealplatform.platform.port.out.SavePlayerPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,13 +16,19 @@ import java.util.List;
 @RequiredArgsConstructor
 public class RegisterPlayerUseCaseImpl implements RegisterPlayerUseCase {
     private final List<SavePlayerPort> savePlayerPorts;
+    private final SaveGameLibraryPort saveGameLibraryPort;
 
     @Override
     public Player registerPlayer(RegisterPlayerCommand command) {
-        var createdPlayer = Player.create(command.username(), command.email(), command.sub());
+        var createdPlayerWithGameLibrary = Player.create(command.username(), command.email(), command.sub());
+        var createdPlayer = createdPlayerWithGameLibrary.player();
+
         for (SavePlayerPort savePlayerPort : savePlayerPorts) {
             createdPlayer = savePlayerPort.save(createdPlayer);
         }
+
+        saveGameLibraryPort.save(createdPlayerWithGameLibrary.gameLibrary());
+
         return createdPlayer;
     }
 }
