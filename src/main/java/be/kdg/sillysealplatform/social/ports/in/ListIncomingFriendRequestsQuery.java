@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.social.ports.in.query;
+package be.kdg.sillysealplatform.social.ports.in;
 
 import be.kdg.sillysealplatform.social.domain.FriendRequest;
 

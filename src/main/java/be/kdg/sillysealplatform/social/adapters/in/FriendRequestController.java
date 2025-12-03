@@ -10,7 +10,7 @@ import be.kdg.sillysealplatform.social.ports.in.AcceptFriendRequestUseCase;
 import be.kdg.sillysealplatform.social.ports.in.SendFriendRequestUseCase;
 import be.kdg.sillysealplatform.social.ports.in.command.AcceptFriendRequestCommand;
 import be.kdg.sillysealplatform.social.ports.in.command.FriendRequestCommand;
-import be.kdg.sillysealplatform.social.ports.in.query.ListIncomingFriendRequestsQuery;
+import be.kdg.sillysealplatform.social.ports.in.ListIncomingFriendRequestsQuery;
 import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

@@ -2,7 +2,7 @@ package be.kdg.sillysealplatform.social.core;
 
 import be.kdg.sillysealplatform.social.domain.FriendRequest;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
-import be.kdg.sillysealplatform.social.ports.in.query.ListIncomingFriendRequestsQuery;
+import be.kdg.sillysealplatform.social.ports.in.ListIncomingFriendRequestsQuery;
 import be.kdg.sillysealplatform.social.ports.out.friendRequest.LoadFriendRequestPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
