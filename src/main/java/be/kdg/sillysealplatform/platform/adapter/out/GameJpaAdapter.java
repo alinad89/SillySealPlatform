@@ -5,12 +5,13 @@ import be.kdg.sillysealplatform.platform.adapter.out.repository.GameProjectionJp
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.port.out.LoadGamePort;
+import be.kdg.sillysealplatform.platform.port.out.SaveGamePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component("platformGameJpaAdapter")
 @RequiredArgsConstructor
-public class GameJpaAdapter implements LoadGamePort {
+public class GameJpaAdapter implements LoadGamePort, SaveGamePort {
 
     private final GameProjectionJpaRepository repository;
 
@@ -19,5 +20,11 @@ public class GameJpaAdapter implements LoadGamePort {
         return repository.findById(gameId.id())
                 .map(GameProjectionJpaMapper::fromJpa)
                 .orElseThrow();
+    }
+
+    @Override
+    public Game save(Game game) {
+        var saved = repository.save(GameProjectionJpaMapper.toJpa(game));
+        return GameProjectionJpaMapper.fromJpa(saved);
     }
 }
