@@ -6,8 +6,10 @@ import be.kdg.sillysealplatform.social.adapters.in.dto.response.LobbyInvitationL
 import be.kdg.sillysealplatform.social.adapters.in.dto.response.LobbyInvitationResponse;
 import be.kdg.sillysealplatform.social.adapters.in.dto.response.LobbyInvitationUserResponse;
 import be.kdg.sillysealplatform.social.domain.LobbyInvitation;
+import be.kdg.sillysealplatform.social.ports.in.AcceptLobbyInvitationUseCase;
 import be.kdg.sillysealplatform.social.ports.in.ListIncomingLobbyInvitationsQuery;
 import be.kdg.sillysealplatform.social.ports.in.SendLobbyInvitationUseCase;
+import be.kdg.sillysealplatform.social.ports.in.command.AcceptLobbyInvitationCommand;
 import be.kdg.sillysealplatform.social.ports.in.command.SendLobbyInvitationCommand;
 import be.kdg.sillysealplatform.social.ports.in.view.LobbyInvitationView;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +27,7 @@ import java.util.UUID;
 public class LobbyInvitationController {
 
     private final SendLobbyInvitationUseCase sendLobbyInvitationUseCase;
+    private final AcceptLobbyInvitationUseCase acceptLobbyInvitationUseCase;
     private final ListIncomingLobbyInvitationsQuery listIncomingLobbyInvitationsQuery;
 
     @PostMapping
@@ -89,4 +92,21 @@ public class LobbyInvitationController {
         );
     }
 
+
+    @PatchMapping("/{id}/accepted")
+    public ResponseEntity<Void> acceptLobbyInvitation(
+            @AuthenticationPrincipal CustomPrincipal principal,
+            @PathVariable("id") UUID invitationId
+    ) {
+        UUID receiverId = UUID.fromString(principal.subjectId());
+
+        var command = new AcceptLobbyInvitationCommand(
+                invitationId,
+                receiverId
+        );
+
+        acceptLobbyInvitationUseCase.handle(command);
+
+        return ResponseEntity.noContent().build();
+    }
 }

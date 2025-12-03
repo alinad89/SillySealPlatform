@@ -56,6 +56,17 @@ public class LobbyInvitation {
         return invitation;
     }
 
+    public void acceptBy(PlayerId receiverAttemptingToAccept) {
+        if (!this.receiver.equals(receiverAttemptingToAccept)) {
+            throw new LobbyInvitationException("Invitation does not belong to this receiver.");
+        }
+        if (accepted) {
+            throw new LobbyInvitationException("Invitation already accepted.");
+        }
+        accepted = true;
+    }
+
+    @Deprecated
     public void accept() {
         if (accepted) throw new LobbyInvitationException("Invitation already accepted.");
         accepted = true;
