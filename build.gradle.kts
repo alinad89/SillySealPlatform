@@ -58,6 +58,9 @@ dependencies {
     testImplementation("io.rest-assured:json-path:5.5.0")
     testImplementation("io.rest-assured:xml-path:5.5.0")
 
+    //keycloak admin
+    implementation("org.keycloak:keycloak-admin-client:26.0.3")
+
 }
 
 dependencyManagement {

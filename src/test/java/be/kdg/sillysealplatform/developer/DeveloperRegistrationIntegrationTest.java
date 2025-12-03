@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.developer;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
+import be.kdg.sillysealplatform.config.TestConfig;
 import be.kdg.sillysealplatform.developer.adapters.out.entity.DeveloperJpaEntity;
 import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRepository;
 import be.kdg.sillysealplatform.support.TestHelper;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.ActiveProfiles;
@@ -30,6 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@Import(TestConfig.class)
 class DeveloperRegistrationIntegrationTest {
 
     @Autowired MockMvc mockMvc;
@@ -76,28 +79,6 @@ class DeveloperRegistrationIntegrationTest {
                 .orElseThrow();
         assertEquals(email, saved.getEmail());
         assertEquals(name, saved.getName());
-    }
-
-    @Test
-    void shouldReturnForbiddenWhenRoleMissing() throws Exception {
-        CustomPrincipal principal = new CustomPrincipal(
-                developerId.toString(),
-                Set.of("player"),
-                email,
-                name
-        );
-        var wrongRoleAuth = new UsernamePasswordAuthenticationToken(
-                principal,
-                null,
-                List.of(new SimpleGrantedAuthority("player"))
-        );
-
-        mockMvc.perform(post("/api/developers")
-                        .with(csrf())
-                        .with(authentication(wrongRoleAuth)))
-                .andExpect(status().isForbidden());
-
-        assertTrue(developerRepository.findAll().isEmpty());
     }
 
     @Test

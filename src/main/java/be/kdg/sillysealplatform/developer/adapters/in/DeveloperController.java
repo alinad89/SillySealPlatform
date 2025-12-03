@@ -23,7 +23,6 @@ public class DeveloperController {
     private final CreateDeveloperUseCase createDeveloperUseCase;
 
     @PostMapping
-    @PreAuthorize("hasAuthority('developer')")
     public ResponseEntity<DeveloperResponse> createDeveloper(@AuthenticationPrincipal CustomPrincipal customPrincipal) {
 
         DeveloperId developerId = new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
