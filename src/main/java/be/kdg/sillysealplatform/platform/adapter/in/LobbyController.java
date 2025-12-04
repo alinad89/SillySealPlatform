@@ -3,11 +3,14 @@ package be.kdg.sillysealplatform.platform.adapter.in;
 import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeLobbyStatusRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.CreateLobbyRequest;
+import be.kdg.sillysealplatform.platform.adapter.in.request.dto.LobbyStatusChangeAction;
 import be.kdg.sillysealplatform.platform.adapter.in.response.NewLobbyResponse;
 import be.kdg.sillysealplatform.platform.domain.Lobby;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;
+import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
 import be.kdg.sillysealplatform.platform.port.in.command.CreateLobbyCommand;
+import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,6 +37,9 @@ public class LobbyController {
     @PatchMapping("/me/status")
     public ResponseEntity<Void> changeLobbyStatus(@AuthenticationPrincipal CustomPrincipal user,
                                                   @RequestBody ChangeLobbyStatusRequest request) {
-
+        if (request.action() == LobbyStatusChangeAction.START_GAME) {
+            startGameUseCase.handle(new StartGameCommand(user.subjectId()));
+        }
+        return ResponseEntity.accepted().build();
     }
 }

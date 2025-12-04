@@ -592,7 +592,7 @@ Change status of lobby
 	action: String
 }
 ```
-- **Response:** 204
+- **Response:** 202
 - **Possible action values:** `START_GAME`
 - **Possible error codes:** `401`, `403`, `500`
 

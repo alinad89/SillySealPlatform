@@ -14,31 +14,33 @@ import java.util.UUID;
 @Getter
 public class Lobby {
     private LobbyId id;
-    private List<PlayerId> players;
     private Game game;
     private LobbyStatus status;
     private boolean withAi;
     private LobbyKey key;
 
-    private Lobby(LobbyId id, List<PlayerId> players, Game game, LobbyStatus status, boolean withAi, LobbyKey key) {
+    private Lobby(LobbyId id, Game game, LobbyStatus status, boolean withAi, LobbyKey key) {
         this.id = id;
-        this.players = players;
         this.game = game;
         this.status = status;
         this.withAi = withAi;
         this.key = key;
     }
 
-    private Lobby(PlayerId player, Game game, LobbyStatus status, boolean withAi, LobbyKey key) {
-        this(LobbyId.random(), List.of(player), game, status, withAi, key);
+    private Lobby(Game game, LobbyStatus status, boolean withAi, LobbyKey key) {
+        this(LobbyId.random(), game, status, withAi, key);
     }
 
-    public static Lobby create(PlayerId playerId, Game game) {
-        return new Lobby(playerId, game, LobbyStatus.WAITING, false, LobbyKey.random6());
+    protected static Lobby create(Game game) {
+        return new Lobby(game, LobbyStatus.WAITING, false, LobbyKey.random6());
     }
 
-    public static Lobby rehydrate(LobbyId lobbyId, List<PlayerId> players, Game game, LobbyStatus status, boolean withAi,
+    protected static Lobby rehydrate(LobbyId lobbyId, Game game, LobbyStatus status, boolean withAi,
                            LobbyKey key) {
-        return new Lobby(lobbyId,players, game, status, withAi, key);
+        return new Lobby(lobbyId, game, status, withAi, key);
+    }
+
+    protected void startGame() {
+        this.status = LobbyStatus.READY;
     }
 }

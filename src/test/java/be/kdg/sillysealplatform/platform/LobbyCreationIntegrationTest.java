@@ -4,7 +4,7 @@ import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.platform.adapter.out.entity.GameProjectionJpaEntity;
 import be.kdg.sillysealplatform.platform.adapter.out.entity.LobbyJpaEntity;
 import be.kdg.sillysealplatform.platform.adapter.out.repository.GameProjectionJpaRepository;
-import be.kdg.sillysealplatform.platform.adapter.out.repository.LobbyJpaRepository;
+import be.kdg.sillysealplatform.platform.adapter.out.repository.LobbyMembershipJpaRepository;
 import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 import be.kdg.sillysealplatform.support.TestHelper;
@@ -44,7 +44,7 @@ class LobbyCreationIntegrationTest {
     @Autowired MockMvc mockMvc;
     @Autowired ObjectMapper objectMapper;
     @Autowired TestHelper testHelper;
-    @Autowired LobbyJpaRepository lobbyJpaRepository;
+    @Autowired LobbyMembershipJpaRepository lobbyMembershipJpaRepository;
     @Autowired GameProjectionJpaRepository gameProjectionJpaRepository;
     @Autowired TransactionTemplate transactionTemplate;
 
@@ -64,7 +64,7 @@ class LobbyCreationIntegrationTest {
     @AfterEach
     void tearDown() {
         transactionTemplate.executeWithoutResult(status -> {
-            lobbyJpaRepository.deleteAll();
+            lobbyMembershipJpaRepository.deleteAll();
             gameProjectionJpaRepository.deleteAll();
         });
         testHelper.cleanUp();
@@ -87,14 +87,17 @@ class LobbyCreationIntegrationTest {
         String lobbyId = objectMapper.readTree(result.getResponse().getContentAsString())
                 .get("lobbyId").asText();
 
-        LobbyJpaEntity savedLobby = lobbyJpaRepository.findById(UUID.fromString(lobbyId))
+        var savedMembership = lobbyMembershipJpaRepository.findByMember(UUID.fromString(playerId))
                 .orElseThrow();
+        LobbyJpaEntity savedLobby = savedMembership.getLobby();
 
         assertEquals(LobbyStatus.WAITING, savedLobby.getStatus());
         assertFalse(savedLobby.isWithAi());
         assertEquals(gameId, savedLobby.getGame().getId());
-        assertTrue(savedLobby.getPlayers().contains(UUID.fromString(playerId)));
         assertEquals(6, savedLobby.getKey().length());
+        assertEquals(UUID.fromString(lobbyId), savedLobby.getId());
+        assertEquals(UUID.fromString(playerId), savedMembership.getMember().getId());
+        assertTrue(savedMembership.getOtherParticipants().isEmpty());
     }
 
     @Test
@@ -108,7 +111,7 @@ class LobbyCreationIntegrationTest {
                         .content(objectMapper.writeValueAsString(new CreateLobbyPayload(missingGameId.toString()))))
                 .andExpect(status().isInternalServerError());
 
-        assertEquals(0, lobbyJpaRepository.count());
+        assertEquals(0, lobbyMembershipJpaRepository.count());
     }
 
     @Test
@@ -120,7 +123,7 @@ class LobbyCreationIntegrationTest {
                         .content(objectMapper.writeValueAsString(new CreateLobbyPayload(gameId.toString()))))
                 .andExpect(status().isUnauthorized());
 
-        assertEquals(0, lobbyJpaRepository.count());
+        assertEquals(0, lobbyMembershipJpaRepository.count());
     }
 
     private UUID seedGameProjection() {
