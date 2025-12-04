@@ -1,15 +1,11 @@
-package be.kdg.sillysealplatform.platform.domain;
+package be.kdg.sillysealplatform.platform.domain.lobby;
 
 import be.kdg.sillysealplatform.common.events.DomainEvent;
-import be.kdg.sillysealplatform.common.events.platform.LobbyOfOnePlayerIsReadyToPlayPveEvent;
-import be.kdg.sillysealplatform.common.events.platform.LobbyOfTwoPlayersIsReadyToPlayPvPEvent;
-import be.kdg.sillysealplatform.platform.domain.exceptions.InvalidLobbyPlayerAmountForTwoPlayerGameException;
+import be.kdg.sillysealplatform.platform.domain.Player;
 import be.kdg.sillysealplatform.platform.domain.exceptions.PlayerAlreadyInLobbyException;
-import be.kdg.sillysealplatform.platform.domain.exceptions.PlayerIsNotInLobbyException;
 import be.kdg.sillysealplatform.platform.domain.exceptions.SessionIsNotReadyException;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyMembershipId;
-import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -22,6 +18,7 @@ public class LobbyMembership {
     private Player member;
     private List<Player> otherParticipants;
     private String link;
+    private String sessionId;
 
     private List<DomainEvent> events = new ArrayList<>();
     private static final String GAME_GATEWAY_DEFAULT_PATH =
@@ -55,17 +52,9 @@ public class LobbyMembership {
     }
 
     public void startGame() {
-        this.startingGameChecks();
-        this.lobby.startGame();
-        if (this.lobby.isWithAi()) {
-            this.registerEvent(new LobbyOfOnePlayerIsReadyToPlayPveEvent(this.member.getSub(), this.lobby.getId().id()));
-        } else {
-            this.registerEvent(new LobbyOfTwoPlayersIsReadyToPlayPvPEvent(
-                    this.lobby.getId().id(),
-                    this.member.getSub(),
-                    this.otherParticipants.getFirst().getSub()
-            ));
-        }
+        var strategy = this.lobby.getGame().external() ? GameStartStrategyFactory.external() :
+                GameStartStrategyFactory.selfHosted();
+        strategy.lobbyIsReady(this,this::registerEvent);
     }
 
     public void createSession(String sessionId) {
@@ -88,17 +77,7 @@ public class LobbyMembership {
         this.otherParticipants = new ArrayList<>();
     }
 
-    private void startingGameChecks() {
-        if (this.lobby == null) {
-            throw new PlayerIsNotInLobbyException("This player is not in a lobby");
-        }
-        if (otherParticipants.size() != 1 && !this.lobby.isWithAi()) {
-            throw new InvalidLobbyPlayerAmountForTwoPlayerGameException("There are not enough or more than one player in a lobby");
-        }
-        if (this.lobby.isWithAi() && !otherParticipants.isEmpty()) {
-            throw new InvalidLobbyPlayerAmountForTwoPlayerGameException("To play with ai, lobby must be empty");
-        }
-    }
+
 
 
     private void registerEvent(DomainEvent event) {

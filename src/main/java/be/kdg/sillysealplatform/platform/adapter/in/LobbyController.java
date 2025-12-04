@@ -5,7 +5,7 @@ import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeLobbyStatusReq
 import be.kdg.sillysealplatform.platform.adapter.in.request.CreateLobbyRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.dto.LobbyStatusChangeAction;
 import be.kdg.sillysealplatform.platform.adapter.in.response.NewLobbyResponse;
-import be.kdg.sillysealplatform.platform.domain.Lobby;
+import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;
 import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;

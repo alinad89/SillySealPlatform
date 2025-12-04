@@ -18,20 +18,17 @@ import java.util.List;
 public class GameEventProjectorImpl implements GameEventProjector {
     private final LoadLobbyMembershipPort loadLobbyMembershipPort;
     private final List<SaveLobbyMembershipPort> saveLobbyMembershipPorts;
-    private final SendSessionLinkPort sendSessionLinkPort;
 
     @Override
     public void project(ProjectGameStartedCommand command) {
         var membership = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
         membership.createSession(command.sessionId());
         saveLobbyMembershipPorts.forEach(p -> p.save(membership));
-        sendSessionLinkPort.sendSessionLink(membership);
     }
 
     @Override
     public void project(ProjectGameEndedCommand command) {
         var membership = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
         membership.finishSession();
-        sendSessionLinkPort.sendFinishSessionSignal(membership);
     }
 }

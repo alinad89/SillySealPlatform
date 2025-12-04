@@ -1,11 +1,13 @@
 package be.kdg.sillysealplatform.platform.adapter.out.entity.mappers;
 
 import be.kdg.sillysealplatform.platform.adapter.out.entity.LobbyMembershipJpaEntity;
-import be.kdg.sillysealplatform.platform.domain.LobbyMembership;
+import be.kdg.sillysealplatform.platform.adapter.out.entity.PlayerJpaEntity;
+import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyMembershipId;
 import be.kdg.sillysealplatform.platform.domain.Player;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public final class LobbyMembershipJpaMapper {
 
@@ -37,7 +39,7 @@ public final class LobbyMembershipJpaMapper {
             return null;
         }
 
-        var participants = membership.getOtherParticipants() != null
+        List<PlayerJpaEntity> participants = membership.getOtherParticipants() != null
                 ? membership.getOtherParticipants().stream()
                     .map(PlayerJpaMapper::toJpa)
                     .toList()
@@ -47,7 +49,7 @@ public final class LobbyMembershipJpaMapper {
                 membership.getId() != null ? membership.getId().id() : null,
                 PlayerJpaMapper.toJpa(membership.getMember()),
                 LobbyJpaMapper.toJpa(membership.getLobby()),
-                new ArrayList<>(participants),
+                participants,
                 membership.getLink() != null ? membership.getLink() : ""
         );
     }

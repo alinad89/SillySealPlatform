@@ -2,6 +2,7 @@ package be.kdg.sillysealplatform.platform.domain;
 
 import be.kdg.sillysealplatform.common.events.DomainEvent;
 import be.kdg.sillysealplatform.common.events.platform.PlayerRegisteredEvent;
+import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerWithSupportingEntities;

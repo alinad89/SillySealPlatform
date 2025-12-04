@@ -1,6 +1,6 @@
 package be.kdg.sillysealplatform.platform.adapter.out;
 
-import be.kdg.sillysealplatform.platform.domain.LobbyMembership;
+import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;

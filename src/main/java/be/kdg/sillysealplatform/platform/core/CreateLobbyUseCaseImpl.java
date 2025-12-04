@@ -1,6 +1,6 @@
 package be.kdg.sillysealplatform.platform.core;
 
-import be.kdg.sillysealplatform.platform.domain.Lobby;
+import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
 import be.kdg.sillysealplatform.platform.domain.Player;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;

@@ -1,15 +1,10 @@
-package be.kdg.sillysealplatform.platform.domain;
+package be.kdg.sillysealplatform.platform.domain.lobby;
 
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyId;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyKey;
-import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
 import lombok.Getter;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
 
 @Getter
 public class Lobby {
@@ -35,7 +30,7 @@ public class Lobby {
         return new Lobby(game, LobbyStatus.WAITING, false, LobbyKey.random6());
     }
 
-    protected static Lobby rehydrate(LobbyId lobbyId, Game game, LobbyStatus status, boolean withAi,
+    public static Lobby rehydrate(LobbyId lobbyId, Game game, LobbyStatus status, boolean withAi,
                            LobbyKey key) {
         return new Lobby(lobbyId, game, status, withAi, key);
     }

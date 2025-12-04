@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.platform.adapter.out.entity.mappers;
 
 import be.kdg.sillysealplatform.platform.adapter.out.entity.LobbyJpaEntity;
-import be.kdg.sillysealplatform.platform.domain.Lobby;
+import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyId;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyKey;
 

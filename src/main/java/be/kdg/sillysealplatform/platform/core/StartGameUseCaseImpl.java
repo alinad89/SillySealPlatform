@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.Player;
+import be.kdg.sillysealplatform.platform.domain.lobby.GameStartStrategyFactory;
 import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
 import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadLobbyMembershipPort;
