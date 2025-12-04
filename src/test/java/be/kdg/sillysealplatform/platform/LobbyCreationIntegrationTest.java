@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.ActiveProfiles;
@@ -47,6 +48,7 @@ class LobbyCreationIntegrationTest {
     @Autowired LobbyMembershipJpaRepository lobbyMembershipJpaRepository;
     @Autowired GameProjectionJpaRepository gameProjectionJpaRepository;
     @Autowired TransactionTemplate transactionTemplate;
+    @Autowired JdbcTemplate jdbcTemplate;
 
     private static final String DEFAULT_PLAYER_SUB = "player-subject";
     private static final String DEFAULT_PLAYER_EMAIL = "player@test.com";
@@ -87,7 +89,7 @@ class LobbyCreationIntegrationTest {
         String lobbyId = objectMapper.readTree(result.getResponse().getContentAsString())
                 .get("lobbyId").asText();
 
-        var savedMembership = lobbyMembershipJpaRepository.findByMember(UUID.fromString(playerId))
+        var savedMembership = lobbyMembershipJpaRepository.findByMember_Id(UUID.fromString(playerId))
                 .orElseThrow();
         LobbyJpaEntity savedLobby = savedMembership.getLobby();
 
@@ -111,7 +113,8 @@ class LobbyCreationIntegrationTest {
                         .content(objectMapper.writeValueAsString(new CreateLobbyPayload(missingGameId.toString()))))
                 .andExpect(status().isInternalServerError());
 
-        assertEquals(0, lobbyMembershipJpaRepository.count());
+        Long lobbyCount = jdbcTemplate.queryForObject("select count(*) from lobbies", Long.class);
+        assertEquals(0L, lobbyCount != null ? lobbyCount : 0L);
     }
 
     @Test
@@ -139,7 +142,7 @@ class LobbyCreationIntegrationTest {
                 "https://example.com",
                 "https://example.com/thumb.png",
                 "https://example.com/cover.png",
-                "Demo Dev",
+                false,
                 new ArrayList<>()
         );
         return gameProjectionJpaRepository.saveAndFlush(entity).getId();
