@@ -1,0 +1,20 @@
+package be.kdg.sillysealplatform.platform.adapter.out;
+
+import be.kdg.sillysealplatform.platform.domain.LobbyMembership;
+import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class LobbyMembershipEventPublisher implements SaveLobbyMembershipPort {
+
+    private final ApplicationEventPublisher eventPublisher;
+
+    @Override
+    public LobbyMembership save(LobbyMembership lobbyMembership) {
+        lobbyMembership.pullEvents().forEach(eventPublisher::publishEvent);
+        return lobbyMembership;
+    }
+}
