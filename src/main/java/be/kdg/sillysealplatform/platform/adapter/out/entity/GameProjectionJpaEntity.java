@@ -60,8 +60,6 @@ public class GameProjectionJpaEntity {
     @Column(name = "cover_image_url")
     private String coverImageUrl;
 
-    @Column(name = "developer_name")
-    private String developerName;
 
     @ElementCollection
     @CollectionTable(name = "game_projection_achievements", joinColumns = @JoinColumn(name = "game_id"))

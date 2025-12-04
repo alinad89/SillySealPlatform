@@ -31,7 +31,8 @@ public final class GameFactory {
                 thumbnailUrl,
                 coverImageUrl,
                 backendBundleUrl,
-                developerId
+                developerId,
+                false
         );
     }
     public static Game registerWithAchievements(
@@ -93,23 +94,24 @@ public final class GameFactory {
     ) {
         return new Game(
                 id,
-                developerId,
                 name,
                 description,
-                shortDescription,
                 rules,
+                shortDescription,
                 version,
                 tags,
                 url,
                 thumbnailUrl,
                 coverImageUrl,
-                backendBundleUrl,
                 status,
                 createdAt,
                 updatedAt,
+                backendBundleUrl,
+                developerId,
                 achievements
         );
     }
+
 
 
 }

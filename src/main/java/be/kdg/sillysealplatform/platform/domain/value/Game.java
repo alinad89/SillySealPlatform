@@ -16,8 +16,7 @@ public record Game(
         String version,
         List<GameTags> tags,
         List<Achievement> achievements,
-        String url,
-        String developerName
+        String url
 ) {
     public static Game project(GameId id,
                               String name,
@@ -29,8 +28,7 @@ public record Game(
                               String version,
                               List<GameTags> tags,
                               List<Achievement> achievements,
-                              String url,
-                              String developerName) {
+                              String url) {
         return new Game(
                 id,
                 name,description,
@@ -41,8 +39,7 @@ public record Game(
                 version,
                 tags,
                 achievements,
-                url,
-                developerName
+                url
         );
     }
 }

@@ -2,7 +2,7 @@ package be.kdg.sillysealplatform.chessanticorruption.core;
 
 import be.kdg.sillysealplatform.chessanticorruption.domain.messages.GameRegisteredMessage;
 import be.kdg.sillysealplatform.chessanticorruption.domain.policy.GameRegisteredPolicy;
-import be.kdg.sillysealplatform.common.events.ChessGameRegisteredEvent;
+import be.kdg.sillysealplatform.common.events.ExternalGameSubmittedEvent;
 import be.kdg.sillysealplatform.chessanticorruption.port.in.GameRegisteredIngestionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
@@ -16,7 +16,7 @@ public class GameRegisteredProcessor implements GameRegisteredIngestionPort {
     private final ApplicationEventPublisher eventPublisher;
 
     public void process(GameRegisteredMessage message) {
-        ChessGameRegisteredEvent event = policy.translate(message);
+        ExternalGameSubmittedEvent event = policy.translate(message);
         eventPublisher.publishEvent(event);
     }
 }

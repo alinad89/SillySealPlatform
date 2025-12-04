@@ -38,8 +38,7 @@ public final class GameProjectionJpaMapper {
                 entity.getVersion(),
                 new ArrayList<>(entity.getTags()),
                 new ArrayList<>(achievements),
-                entity.getUrl(),
-                entity.getDeveloperName()
+                entity.getUrl()
         );
     }
 
@@ -75,7 +74,6 @@ public final class GameProjectionJpaMapper {
                 game.url(),
                 game.thumbnailUrl(),
                 game.coverImageUrl(),
-                game.developerName(),
                 new ArrayList<>(achievementEmbeddables)
         );
     }

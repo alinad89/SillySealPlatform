@@ -54,10 +54,18 @@ test:
     SPRING_DATASOURCE_PASSWORD: postgres
     SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
 
+    # our own queue
     RABBITMQ_HOST: test-rabbit
     RABBITMQ_PORT: "5672"
     RABBITMQ_USERNAME: guest
     RABBITMQ_PASSWORD: guest
+
+    # chess RabbitMQ (ACL) – reuse same service for CI
+    CHESS_RABBITMQ_HOST: test-rabbit
+    CHESS_RABBITMQ_PORT: "5672"
+    CHESS_RABBITMQ_USERNAME: guest
+    CHESS_RABBITMQ_PASSWORD: guest
+
 
     POSTGRES_DB: platform_db_ci
     POSTGRES_USER: postgres

@@ -18,7 +18,6 @@ public record RegisterGameCommand(
         List<GameTags> tags,
         String version,
         List<Achievement> achievements,
-        String url,
-        String developerName
+        String url
 ) {
 }

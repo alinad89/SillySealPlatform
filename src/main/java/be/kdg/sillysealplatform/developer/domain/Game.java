@@ -1,12 +1,15 @@
 package be.kdg.sillysealplatform.developer.domain;
 
 import be.kdg.sillysealplatform.common.events.*;
+import be.kdg.sillysealplatform.common.events.platform.AchievementEventPayload;
+import be.kdg.sillysealplatform.common.events.platform.GamePublishedEvent;
 import be.kdg.sillysealplatform.developer.domain.exception.*;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 @Getter
@@ -37,70 +40,105 @@ public class Game {
     protected Game(
             String name,
             String description,
-            String shortDescription,
             String rules,
+            String shortDescription,
             String version,
             List<GameTags> tags,
             String url,
             String thumbnailUrl,
             String coverImageUrl,
             String backendBundleUrl,
-            DeveloperId developerId
-    ) {
-        this.name = name;
-        this.description = description;
-        this.shortDescription = shortDescription;
-        this.rules = rules;
-        this.version = version;
-        this.tags = tags;
-        this.url = url;
-        this.thumbnailUrl = thumbnailUrl;
-        this.coverImageUrl = coverImageUrl;
-        this.backendBundleUrl = backendBundleUrl;
-        this.developerId = developerId;
-        this.id = new GameId(UUID.randomUUID());
-        this.status = GameStatus.IN_DEVELOPMENT;
-        this.createdAt = LocalDateTime.now();
-        this.updatedAt = this.createdAt;
-    }
-    protected Game(
-            GameId id,
             DeveloperId developerId,
-            String name,
-            String description,
-            String shortDescription,
-            String rules,
-            String version,
-            List<GameTags> tags,
-            String url,
-            String thumbnailUrl,
-            String coverImageUrl,
-            String backendBundleUrl,
-            GameStatus status,
-            LocalDateTime createdAt,
-            LocalDateTime updatedAt,
-            List<Achievement> achievements
+            boolean isExternal
     ) {
         this(
+                new GameId(UUID.randomUUID()),
                 name,
                 description,
-                shortDescription,
                 rules,
+                shortDescription,
                 version,
-                tags != null ? tags : new ArrayList<>(),
+                tags,
                 url,
                 thumbnailUrl,
                 coverImageUrl,
+                isExternal ? GameStatus.ONLINE : GameStatus.IN_DEVELOPMENT,
+                LocalDateTime.now(),
+                LocalDateTime.now(),
                 backendBundleUrl,
-                developerId
+                developerId,
+                new ArrayList<>()
         );
+        if (isExternal) {
+            List<String> tagStrings = this.tags.stream()
+                    .map(GameTags::name)
+                    .toList();
 
+            List<AchievementEventPayload> achievementPayloads = this.achievements.stream()
+                    .map(a -> new AchievementEventPayload(
+                            a.getId().id(),
+                            a.getName(),
+                            a.getInstructions(),
+                            a.getIconUrl()
+                    ))
+                    .toList();
+
+            registerEvent(new GamePublishedEvent(
+                    this.id.id(),
+                    this.name,
+                    this.description,
+                    this.thumbnailUrl,
+                    this.coverImageUrl,
+                    this.rules,
+                    this.shortDescription,
+                    tagStrings,
+                    this.version,
+                    achievementPayloads,
+                    this.url
+            ));
+        }
+    }
+
+
+
+    protected Game(
+            GameId id,
+            String name,
+            String description,
+            String rules,
+            String shortDescription,
+            String version,
+            List<GameTags> tags,
+            String url,
+            String thumbnailUrl,
+            String coverImageUrl,
+            GameStatus status,
+            LocalDateTime createdAt,
+            LocalDateTime updatedAt,
+            String backendBundleUrl,
+            DeveloperId developerId,
+            List<Achievement> achievements
+    ) {
         this.id = id;
+        this.name = name;
+        this.description = description;
+        this.rules = rules;
+        this.shortDescription = shortDescription;
+        this.version = version;
+        this.tags = tags != null ? new ArrayList<>(tags) : new ArrayList<>();
+        this.url = url;
+        this.thumbnailUrl = thumbnailUrl;
+        this.coverImageUrl = coverImageUrl;
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
-        this.achievements = achievements != null ? achievements : new ArrayList<>();
+        this.backendBundleUrl = backendBundleUrl;
+        this.developerId = developerId;
+        this.achievements = achievements != null ? new ArrayList<>(achievements) : new ArrayList<>();
     }
+
+
+
 
 
     private void touch() {

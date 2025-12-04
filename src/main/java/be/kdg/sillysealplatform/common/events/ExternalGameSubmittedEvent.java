@@ -1,15 +1,12 @@
 package be.kdg.sillysealplatform.common.events;
 
-import be.kdg.sillysealplatform.chessanticorruption.domain.value.ExternalAchievement;
 import org.springframework.modulith.events.Externalized;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Objects;
 import java.util.UUID;
 
-@Externalized("sillyseal.events::chess.acl.game.registered.v1")
-public record ChessGameRegisteredEvent(
+public record ExternalGameSubmittedEvent(
         UUID registrationId,
         String name,
         String description,

@@ -1,6 +1,6 @@
 package be.kdg.sillysealplatform.developer.adapters.in;
 
-import be.kdg.sillysealplatform.common.events.ChessGameRegisteredEvent;
+import be.kdg.sillysealplatform.common.events.ExternalGameSubmittedEvent;
 import be.kdg.sillysealplatform.developer.ports.in.GameRegisteredProjector;
 import be.kdg.sillysealplatform.developer.ports.in.command.RegisteredGameCommand;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,8 @@ public class GameRegisteredListener {
     private final GameRegisteredProjector projector;
 
     @EventListener
-    public void on(ChessGameRegisteredEvent event) {
+    public void on(ExternalGameSubmittedEvent event) {
+
         List<RegisteredGameCommand.AchievementData> achievements =
                 event.availableAchievements().stream()
                         .map(a -> new RegisteredGameCommand.AchievementData(

@@ -24,7 +24,7 @@ public class GameRegisteredListener {
 
     @RabbitListener(
             queues = "${CHESS_GAME_REGISTERED_QUEUE:" + ChessAclRabbitConfig.DEFAULT_GAME_REGISTERED_QUEUE + "}",
-            containerFactory = "simpleRabbitListenerContainerFactory"
+            containerFactory = "chessListenerContainerFactory"
     )
     public void onMessage(GameRegisteredPayload payload) {
         GameRegisteredMessage domainMessage = toDomainMessage(payload);
@@ -33,11 +33,16 @@ public class GameRegisteredListener {
 
     private GameRegisteredMessage toDomainMessage(GameRegisteredPayload payload) {
         UUID registrationId = UUID.fromString(payload.registrationId());
+
         List<ExternalAchievement> achievements = payload.availableAchievements() == null
                 ? List.of()
                 : payload.availableAchievements()
                 .stream()
-                .map(a -> new ExternalAchievement(ExternalAchievementCode.of(a.code()), a.description(),payload.pictureUrl()))
+                .map(a -> new ExternalAchievement(
+                        ExternalAchievementCode.of(a.code()),
+                        a.description(),
+                        payload.pictureUrl()
+                ))
                 .toList();
 
         return new GameRegisteredMessage(

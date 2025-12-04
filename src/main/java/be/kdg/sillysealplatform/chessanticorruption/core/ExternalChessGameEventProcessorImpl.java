@@ -1,0 +1,81 @@
+package be.kdg.sillysealplatform.chessanticorruption.core;
+
+import be.kdg.sillysealplatform.chessanticorruption.domain.LobbyProjection;
+import be.kdg.sillysealplatform.chessanticorruption.domain.messages.GameCreatedMessage;
+import be.kdg.sillysealplatform.chessanticorruption.domain.messages.GameUpdateType;
+import be.kdg.sillysealplatform.chessanticorruption.domain.messages.GameUpdatedMessage;
+import be.kdg.sillysealplatform.chessanticorruption.port.in.ExternalChessGameEventProcessor;
+import be.kdg.sillysealplatform.chessanticorruption.port.out.LoadLobbyProjectionPort;
+import be.kdg.sillysealplatform.chessanticorruption.port.out.SaveLobbyProjectionPort;
+import be.kdg.sillysealplatform.common.events.GameStartedEvent;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class ExternalChessGameEventProcessorImpl implements ExternalChessGameEventProcessor {
+
+    private final LoadLobbyProjectionPort loadLobbyProjectionPort;
+    private final List<SaveLobbyProjectionPort> saveLobbyProjectionPorts;
+
+    @Override
+    @Transactional
+    public void processGameCreated(GameCreatedMessage message) {
+        log.info("Processing GameCreated for external game: {}", message.gameId().value());
+
+        UUID whitePlayerId = parsePlayerId(message.snapshot().whitePlayer().value());
+        UUID blackPlayerId = parsePlayerId(message.snapshot().blackPlayer().value());
+
+        handleGameStart(message.gameId().value(), whitePlayerId, blackPlayerId);
+    }
+
+    @Override
+    @Transactional
+    public void processGameUpdated(GameUpdatedMessage message) {
+        log.info("Processing GameUpdated for external game: {}", message.gameId().value());
+
+        UUID whitePlayerId = parsePlayerId(message.snapshot().whitePlayer().value());
+        UUID blackPlayerId = parsePlayerId(message.snapshot().blackPlayer().value());
+
+        handleGameStart(message.gameId().value(), whitePlayerId, blackPlayerId);
+    }
+
+    private void handleGameStart(UUID sessionId, UUID whitePlayerId, UUID blackPlayerId) {
+        loadLobbyProjectionPort.findByPlayerIds(whitePlayerId, blackPlayerId).ifPresentOrElse(
+                lobby -> {
+                    log.info("Found lobby {} for external game session {}, starting game",
+                            lobby.getLobbyId(), sessionId);
+
+                    // sessionId = external game's gameId, lobbyId = our internal lobby ID
+                    GameStartedEvent event = new GameStartedEvent(
+                            sessionId.toString(),
+                            lobby.getLobbyId()
+                    );
+                    lobby.addDomainEvent(event);
+
+                    saveLobbyProjectionPorts.forEach(port -> port.save(lobby));
+                    log.info("Published GameStartedEvent for lobby {}", lobby.getLobbyId());
+
+                    saveLobbyProjectionPorts.forEach(port -> port.deleteByLobbyId(lobby.getLobbyId()));
+                    log.info("Deleted lobby projection for lobby {}", lobby.getLobbyId());
+                },
+                () -> log.info("No lobby projection found for players {} and {} - already processed, ignoring",
+                        whitePlayerId, blackPlayerId)
+        );
+    }
+
+    private UUID parsePlayerId(String playerName) {
+        try {
+            return UUID.fromString(playerName);
+        } catch (IllegalArgumentException e) {
+            log.error("Failed to parse player ID from: {}", playerName);
+            throw new IllegalArgumentException("Player name must be a valid UUID", e);
+        }
+    }
+}

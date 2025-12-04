@@ -569,8 +569,8 @@ Get my lobby
 		id: String,
 		name: String,
 		thumbnail: String,
-		url: String,
-		developerName: String
+		url: String
+	
 	},
 	withAi: boolean,
 	status: String,
@@ -632,8 +632,7 @@ Retrieve all games for the platform
     "shortDescription": "String",
     "tags": ["String"],
     "version": "String",
-    "url": "String",
-    "developerName": "String"
+    "url": "String"
   }
 ]
 ```
@@ -670,8 +669,8 @@ Retrieve all games for the platform
 		  instructions: String,
 	  }
   ],
-  "url": "String",
-  "developerName": "String"
+  "url": "String"
+
 }
 ```
 
@@ -711,8 +710,7 @@ Get my game library
 						  achievementsObtained:boolean
 					  }
 				  ],
-				  "url": "String",
-				  "developerName": "String"
+				  "url": "String"
 				},
 			favourite: boolean
 		}

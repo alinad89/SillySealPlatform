@@ -30,8 +30,7 @@ public class GamePublishedEventListener {
                 event.version(),
                 event.achievements().stream().map(a -> new Achievement(new AchievementId(a.id()),
                         a.name(),a.iconUrl(),a.instructions())).toList(),
-                event.url(),
-                event.developerName()
+                event.url()
         ));
     }
 }
