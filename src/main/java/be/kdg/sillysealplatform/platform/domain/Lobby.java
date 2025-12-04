@@ -43,4 +43,7 @@ public class Lobby {
     protected void startGame() {
         this.status = LobbyStatus.READY;
     }
+    protected void markAsInGame() {
+        this.status = LobbyStatus.IN_GAME;
+    }
 }

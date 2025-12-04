@@ -6,6 +6,7 @@ import be.kdg.sillysealplatform.common.events.platform.LobbyOfTwoPlayersIsReadyT
 import be.kdg.sillysealplatform.platform.domain.exceptions.InvalidLobbyPlayerAmountForTwoPlayerGameException;
 import be.kdg.sillysealplatform.platform.domain.exceptions.PlayerAlreadyInLobbyException;
 import be.kdg.sillysealplatform.platform.domain.exceptions.PlayerIsNotInLobbyException;
+import be.kdg.sillysealplatform.platform.domain.exceptions.SessionIsNotReadyException;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyMembershipId;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
@@ -23,6 +24,8 @@ public class LobbyMembership {
     private String link;
 
     private List<DomainEvent> events = new ArrayList<>();
+    private static final String GAME_GATEWAY_DEFAULT_PATH =
+            "http://localhost:8081/games/";
 
     private LobbyMembership(Player member) {
         this(LobbyMembershipId.random(), null, member, new ArrayList<>(), "");
@@ -63,6 +66,26 @@ public class LobbyMembership {
                     this.otherParticipants.getFirst().getSub()
             ));
         }
+    }
+
+    public void createSession(String sessionId) {
+        this.lobby.markAsInGame();
+        this.link = GAME_GATEWAY_DEFAULT_PATH +
+                this.lobby.getGame().id().id().toString() + "/sessions/" + sessionId;
+    }
+
+    public String getSession() {
+        if (this.link.isEmpty()) {
+            throw new SessionIsNotReadyException("Session is not ready");
+        }
+        return this.link;
+    }
+
+    public void finishSession() {
+        //TODO: Add to game history
+        this.lobby = null;
+        this.link = null;
+        this.otherParticipants = new ArrayList<>();
     }
 
     private void startingGameChecks() {

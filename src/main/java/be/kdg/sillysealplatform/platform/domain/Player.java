@@ -45,7 +45,7 @@ public class Player {
                 player.getUsername(),
                 player.getEmail()
         ));
-        LobbyMembership lobbyMembership = LobbyMembership.create(player.getId());
+        LobbyMembership lobbyMembership = LobbyMembership.create(player);
         return new PlayerWithSupportingEntities(player, gameLibrary, lobbyMembership);
     }
 

@@ -8,4 +8,7 @@ public record LobbyId(
     public static LobbyId random() {
         return new LobbyId(UUID.randomUUID());
     }
+    public static LobbyId of(UUID id) {
+        return new LobbyId(id);
+    }
 }
