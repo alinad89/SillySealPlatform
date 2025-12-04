@@ -16,7 +16,7 @@ public class Developer {
         this.name = name;
         this.email = email;
     }
-
+    // TODO: refactor and add external reference
     public static Developer create(DeveloperId id, String name, String email) {
         Developer developer = new Developer(name, email);
         developer.id = (id != null)
@@ -24,6 +24,7 @@ public class Developer {
                 : new DeveloperId(UUID.randomUUID());
         return developer;
     }
+
 
     public static Developer rehydrate(DeveloperId id, String name, String email) {
         Developer developer = new Developer(name, email);

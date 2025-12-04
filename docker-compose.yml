@@ -18,7 +18,7 @@ services:
       RABBITMQ_DEFAULT_PASS: 'password'
     ports:
       - "6000:5672" #AMQP
-      - "15672:15672" #MGMT
+      - "15000:15672" #MGMT
     volumes:
       - ./rabbitmq/data/:/var/lib/rabbitmq/
       - ./rabbitmq/log/:/var/log/rabbitmq/

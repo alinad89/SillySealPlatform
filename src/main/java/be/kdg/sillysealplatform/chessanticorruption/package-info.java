@@ -1,4 +1,3 @@
-@ApplicationModule(type = ApplicationModule.Type.OPEN)
+@ApplicationModule
 package be.kdg.sillysealplatform.chessanticorruption;
-
 import org.springframework.modulith.ApplicationModule;

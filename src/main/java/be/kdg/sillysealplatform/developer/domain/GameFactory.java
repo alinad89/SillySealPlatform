@@ -1,0 +1,115 @@
+package be.kdg.sillysealplatform.developer.domain;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+public final class GameFactory {
+    private GameFactory() {
+    }
+
+    public static Game register(
+            String name,
+            String description,
+            String shortDescription,
+            String rules,
+            String version,
+            List<GameTags> tags,
+            String url,
+            String thumbnailUrl,
+            String coverImageUrl,
+            String backendBundleUrl,
+            DeveloperId developerId
+    ) {
+        return new Game(
+                name,
+                description,
+                shortDescription,
+                rules,
+                version,
+                tags,
+                url,
+                thumbnailUrl,
+                coverImageUrl,
+                backendBundleUrl,
+                developerId
+        );
+    }
+    public static Game registerWithAchievements(
+            String name,
+            String description,
+            String shortDescription,
+            String rules,
+            String version,
+            List<GameTags> tags,
+            String url,
+            String thumbnailUrl,
+            String coverImageUrl,
+            String backendBundleUrl,
+            DeveloperId developerId,
+            List<Achievement> achievementsToAdd
+    ) {
+        Game game = register(
+                name,
+                description,
+                shortDescription,
+                rules,
+                version,
+                tags,
+                url,
+                thumbnailUrl,
+                coverImageUrl,
+                backendBundleUrl,
+                developerId
+        );
+
+        for (Achievement ach : achievementsToAdd) {
+            game.addAchievement(
+                    developerId,
+                    ach.getName(),
+                    ach.getInstructions(),
+                    ach.getIconUrl()
+            );
+        }
+
+        return game;
+    }
+    public static Game rehydrate(
+            GameId id,
+            DeveloperId developerId,
+            String name,
+            String description,
+            String shortDescription,
+            String rules,
+            String version,
+            List<GameTags> tags,
+            String url,
+            String thumbnailUrl,
+            String coverImageUrl,
+            String backendBundleUrl,
+            GameStatus status,
+            LocalDateTime createdAt,
+            LocalDateTime updatedAt,
+            List<Achievement> achievements
+    ) {
+        return new Game(
+                id,
+                developerId,
+                name,
+                description,
+                shortDescription,
+                rules,
+                version,
+                tags,
+                url,
+                thumbnailUrl,
+                coverImageUrl,
+                backendBundleUrl,
+                status,
+                createdAt,
+                updatedAt,
+                achievements
+        );
+    }
+
+
+}

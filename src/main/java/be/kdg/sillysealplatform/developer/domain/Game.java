@@ -1,7 +1,6 @@
 package be.kdg.sillysealplatform.developer.domain;
 
 import be.kdg.sillysealplatform.common.events.*;
-
 import be.kdg.sillysealplatform.developer.domain.exception.*;
 import lombok.Getter;
 
@@ -19,7 +18,7 @@ public class Game {
     private String rules;
     private String shortDescription;
     private String version;
-    private List<GameTags> tags;
+    private List<GameTags> tags = new ArrayList<>();
     private String url;
 
     private String thumbnailUrl;
@@ -31,11 +30,11 @@ public class Game {
     private String backendBundleUrl;
 
     private DeveloperId developerId;
-    List<Achievement> achievements;
+    List<Achievement> achievements = new ArrayList<>();
 
     private final List<DomainEvent> events = new ArrayList<>();
 
-    private Game(
+    protected Game(
             String name,
             String description,
             String shortDescription,
@@ -59,42 +58,12 @@ public class Game {
         this.coverImageUrl = coverImageUrl;
         this.backendBundleUrl = backendBundleUrl;
         this.developerId = developerId;
+        this.id = new GameId(UUID.randomUUID());
+        this.status = GameStatus.IN_DEVELOPMENT;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = this.createdAt;
     }
-
-    public static Game create(
-            String name,
-            String description,
-            String shortDescription,
-            String rules,
-            String version,
-            List<GameTags> tags,
-            String url,
-            String thumbnailUrl,
-            String coverImageUrl,
-            String backendBundleUrl,
-            DeveloperId developerId
-    ) {
-        Game game = new Game(
-                name,
-                description,
-                shortDescription,
-                rules,
-                version,
-                tags,
-                url,
-                thumbnailUrl,
-                coverImageUrl,
-                backendBundleUrl,
-                developerId
-        );
-        game.id = new GameId(UUID.randomUUID());
-        game.status = GameStatus.IN_DEVELOPMENT;
-        game.createdAt = LocalDateTime.now();
-        game.updatedAt = game.createdAt;
-        return game;
-    }
-
-    public static Game rehydrate(
+    protected Game(
             GameId id,
             DeveloperId developerId,
             String name,
@@ -112,7 +81,7 @@ public class Game {
             LocalDateTime updatedAt,
             List<Achievement> achievements
     ) {
-        Game game = new Game(
+        this(
                 name,
                 description,
                 shortDescription,
@@ -126,13 +95,11 @@ public class Game {
                 developerId
         );
 
-        game.id = id;
-        game.status = status;
-        game.createdAt = createdAt;
-        game.updatedAt = updatedAt;
-        game.achievements = achievements != null ? achievements : new ArrayList<>();
-
-        return game;
+        this.id = id;
+        this.status = status;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.achievements = achievements != null ? achievements : new ArrayList<>();
     }
 
 
@@ -236,6 +203,7 @@ public class Game {
                 devId
         ));
     }
+
     public void ensureOwnedBy(DeveloperId developerId) {
         if (!this.developerId.equals(developerId)) {
             throw new GameAccessNotAllowedException(this.id, developerId);
@@ -274,9 +242,6 @@ public class Game {
 
         Achievement achievement = Achievement.create(name, instructions, iconUrl);
 
-        if (this.achievements == null) {
-            this.achievements = new ArrayList<>();
-        }
         this.achievements.add(achievement);
 
 
@@ -331,7 +296,6 @@ public class Game {
 
         touch();
     }
-
 
 
     // events
