@@ -1,10 +1,12 @@
 package be.kdg.sillysealplatform.common.events.platform;
 
 import be.kdg.sillysealplatform.common.events.DomainEvent;
+import org.springframework.modulith.events.Externalized;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Externalized("sillyseal.events::platform.lobby.ready.pvp.v1")
 public record LobbyOfTwoPlayersIsReadyToPlayPvPEvent(
         LocalDateTime eventPit,
         UUID lobbyId,

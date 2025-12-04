@@ -15,7 +15,6 @@ public record GamePublishedEvent(
         String version,
         List<AchievementEventPayload> achievements,
         String url,
-        boolean external,
-        String developerName
+        boolean external
 ) {
 }

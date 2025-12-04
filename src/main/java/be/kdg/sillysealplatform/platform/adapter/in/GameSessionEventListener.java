@@ -6,8 +6,9 @@ import be.kdg.sillysealplatform.platform.domain.value.LobbyId;
 import be.kdg.sillysealplatform.platform.port.in.GameEventProjector;
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameEndedCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameStartedCommand;
+import be.kdg.sillysealplatform.config.RabbitMQSetup;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.event.EventListener;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -15,14 +16,14 @@ import org.springframework.stereotype.Component;
 public class GameSessionEventListener {
     private final GameEventProjector projector;
 
-    @EventListener
+    @RabbitListener(queues = RabbitMQSetup.GAME_STARTED_QUEUE)
     public void on(GameStartedEvent event) {
         projector.project(new ProjectGameStartedCommand(
                 event.sessionId(), LobbyId.of(event.lobbyId())
         ));
     }
 
-    @EventListener
+    @RabbitListener(queues = RabbitMQSetup.GAME_ENDED_QUEUE)
     public void on(GameEndedEvent event) {
         projector.project(new ProjectGameEndedCommand(
                 event.sessionId(), LobbyId.of(event.lobbyId())
