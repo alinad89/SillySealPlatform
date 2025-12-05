@@ -1,6 +1,6 @@
-
-
 # Message content 
+
+## INCOMING MESSAGES
 
 #### GameCreatedMessage
 ```json
@@ -119,4 +119,84 @@
   "timestamp": "2023-..."
 }
 ```
+
+## TRANSLATED MESSAGES
+
+#### GameRegisteredMessage
+```json
+{
+  "registrationId": "uuid",
+  "name": "Chess", 
+  "description": "The best chess game to exist",
+  "rules": "If you play well - you get to survive, otherwise...",
+  "version": "1.0",
+  "tags": [
+    "BRAIN_TEASER"
+  ],
+  "frontendUrl": "http://localhost:3333/game/abc123",
+  "thumbnailUrl": "https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg", 
+  "coverImageUrl": "https://images.pexels.com/photos/163427/chess-figure-game-play-163427.jpeg",
+  "availableAchievements": [
+    {
+      "code": "FIRST_BLOOD",
+      "description": "Capture your opponent's first piece"
+    },
+    {
+      "code": "PAWN_POWER",
+      "description": "Promoted a pawn"
+    },
+    {
+      "code": "SPEEDY_VICTORY",
+      "description": "Win in under 20 moves"
+    },
+    {
+      "code": "SPEED_DEMON",
+      "description": "Make a move in under 5 second"
+    },
+    {
+      "code": "WINNER_WINNER_CHICKEN_DINNER",
+      "description": "Winner winner chicken dinner"
+    },
+    {
+      "code": "CASTLE_TIME",
+      "description": "Castle kingside or queenside"
+    },
+    {
+      "code": "ROOKIE_MOVE",
+      "description": "Move your rook for the first time"
+    },
+    {
+      "code": "PAWN_STORM",
+      "description": "Make 3 pawn moves in a row"
+    }
+  ],
+  "eventPit": "2023-10-01T12:34:56"
+}
+```
+##### FIELD MAPPING SUMMARY
+1. Fields copied directly from the incoming message
+   These come untouched from the “dirty” GameRegisteredMessage:
+   registrationId → registrationId
+   frontendUrl → frontendUrl
+   pictureUrl → thumbnailUrl
+   pictureUrl → coverImageUrl
+   availableAchievements[].code → availableAchievements[].code
+   availableAchievements[].description → availableAchievements[].description
+2. Fields derived from the incoming message
+   timestamp → eventPit
+   (Converted to a LocalDateTime using
+   LocalDateTime.ofInstant(message.occurredAt(), ZoneOffset.UTC))
+3. Fields hardcoded inside the ACL translation (GameRegisteredPolicy)
+   These values do not arrive from chess.
+   They are inserted to normalize the external data into our internal event schema:
+   name = "Chess"
+   description = "The best chess game to exist"
+   rules = "If you play well - you get to survive, otherwise..."
+   version = "1.0"
+   tags = ["BRAIN_TEASER"]
+   Also, the same pictureUrl is used for both thumbnailUrl and coverImageUrl
+
+# Sources
+A kotlin project with the hexagonal architecture and acl
+https://github.com/dustinsand/hex-arch-kotlin-spring-boot/blob/master/adapter-output/rpc/eligibility/src/main/java/com/hexarchbootdemo/adapter/output/rpc/eligibility/internal/VoterEligibilityRepository.kt
 

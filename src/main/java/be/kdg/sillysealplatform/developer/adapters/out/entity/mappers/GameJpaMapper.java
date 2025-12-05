@@ -2,10 +2,7 @@ package be.kdg.sillysealplatform.developer.adapters.out.entity.mappers;
 
 import be.kdg.sillysealplatform.developer.adapters.out.entity.GameJpaEntity;
 import be.kdg.sillysealplatform.developer.adapters.out.entity.embeddable.AchievementJpaEntity;
-import be.kdg.sillysealplatform.developer.domain.Achievement;
-import be.kdg.sillysealplatform.developer.domain.DeveloperId;
-import be.kdg.sillysealplatform.developer.domain.Game;
-import be.kdg.sillysealplatform.developer.domain.GameId;
+import be.kdg.sillysealplatform.developer.domain.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +19,7 @@ public final class GameJpaMapper {
                 .map(AchievementJpaMapper::fromJpa)
                 .toList();
 
-        return Game.rehydrate(
+        return GameFactory.rehydrate(
                 new GameId(entity.getId()),
                 entity.getDeveloperId() != null ? new DeveloperId(entity.getDeveloperId()) : null,
                 entity.getName(),

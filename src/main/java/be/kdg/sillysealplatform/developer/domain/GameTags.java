@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.developer.domain;
 
+// TODO: change the name to the singular
 public enum GameTags {
     STRATEGY,
     MULTIPLAYER,

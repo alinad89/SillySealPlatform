@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.developer.core;
 
+import be.kdg.sillysealplatform.developer.domain.GameFactory;
 import be.kdg.sillysealplatform.developer.domain.exception.DeveloperNotFoundException;
 import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.ports.in.command.CreateGameCommand;
@@ -26,7 +27,7 @@ public class RegisterGameUseCaseImpl implements RegisterGameUseCase {
                 .orElseThrow(() -> new DeveloperNotFoundException(command.developerId()));
 
 
-        Game game = Game.create(
+        Game game = GameFactory.register(
                 command.name(),
                 command.description(),
                 command.shortDescription(),
@@ -37,7 +38,7 @@ public class RegisterGameUseCaseImpl implements RegisterGameUseCase {
                 command.thumbnailUrl(),
                 command.coverImageUrl(),
                 command.backendBundleUrl(),
-                command.developerId() // important: ownership
+                command.developerId()
         );
         for (SaveGamePort port : saveGamePorts) {
             game = port.save(game);

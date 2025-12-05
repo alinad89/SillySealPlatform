@@ -16,9 +16,20 @@ public class GamePublisherProjectorImpl implements GamePublishedProjector {
 
     @Override
     public void project(RegisterGameCommand command) {
-        var game = Game.project(command.id(),command.name(),command.description(),command.thumbnail(),
-                command.coverImageUrl(),command.rules(),command.shortDescription(),command.version(),
-                command.tags(),command.achievements(),command.url(),command.external());
+        var game = Game.project(
+                command.id(),
+                command.name(),
+                command.description(),
+                command.thumbnail(),
+                command.coverImageUrl(),
+                command.rules(),
+                command.shortDescription(),
+                command.version(),
+                command.tags(),
+                command.achievements(),
+                command.url(),
+                command.external()
+        );
         saveGamePort.save(game);
     }
 }
