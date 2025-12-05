@@ -49,19 +49,19 @@ test:
     DOCKER_TLS_CERTDIR: ""
     DOCKER_DRIVER: overlay2
 
-    SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:55432/platform_db_ci
+    SPRING_DATASOURCE_URL: jdbc:postgresql://docker:55432/platform_db_ci
     SPRING_DATASOURCE_USERNAME: postgres
     SPRING_DATASOURCE_PASSWORD: postgres
     SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
 
     # our own queue
-    RABBITMQ_HOST: localhost
+    RABBITMQ_HOST: docker
     RABBITMQ_PORT: "5673"
     RABBITMQ_USERNAME: guest
     RABBITMQ_PASSWORD: guest
 
     # chess RabbitMQ (ACL) – reuse same service for CI
-    CHESS_RABBITMQ_HOST: localhost
+    CHESS_RABBITMQ_HOST: docker
     CHESS_RABBITMQ_PORT: "5673"
     CHESS_RABBITMQ_USERNAME: guest
     CHESS_RABBITMQ_PASSWORD: guest
