@@ -38,31 +38,31 @@ build:
 
 test:
   stage: test
-  image: gradle:8.11-jdk21-alpine
+  image: docker:24
+  services:
+    - docker:24-dind
   needs:
     - build
 
-  services:
-    - name: postgres:16-alpine
-      alias: test-db
-    - name: rabbitmq:3.13.7-management-alpine
-      alias: test-rabbit
-  # TODO: use test containers
   variables:
-    SPRING_DATASOURCE_URL: jdbc:postgresql://test-db:5432/platform_db_ci
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_DRIVER: overlay2
+
+    SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:55432/platform_db_ci
     SPRING_DATASOURCE_USERNAME: postgres
     SPRING_DATASOURCE_PASSWORD: postgres
     SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
 
     # our own queue
-    RABBITMQ_HOST: test-rabbit
-    RABBITMQ_PORT: "5672"
+    RABBITMQ_HOST: localhost
+    RABBITMQ_PORT: "5673"
     RABBITMQ_USERNAME: guest
     RABBITMQ_PASSWORD: guest
 
     # chess RabbitMQ (ACL) – reuse same service for CI
-    CHESS_RABBITMQ_HOST: test-rabbit
-    CHESS_RABBITMQ_PORT: "5672"
+    CHESS_RABBITMQ_HOST: localhost
+    CHESS_RABBITMQ_PORT: "5673"
     CHESS_RABBITMQ_USERNAME: guest
     CHESS_RABBITMQ_PASSWORD: guest
 
@@ -74,13 +74,19 @@ test:
     SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://dummy/jwks
 
   before_script:
-    - apk add --no-cache postgresql-client
+    - apk add --no-cache openjdk21-jdk git curl docker-cli-compose postgresql-client
+    - echo "Starting test containers with docker compose..."
+    - docker compose -f docker-compose.test.yml up -d
     - echo "Waiting for Postgres..."
-    - until pg_isready -h test-db -p 5432 -U postgres; do sleep 1; done
+    - until docker compose -f docker-compose.test.yml exec -T test-db pg_isready -U postgres; do sleep 1; done
+    - echo "Containers ready. Java version:" && java -version
 
   script:
     - echo "Running unit and integration tests..."
     - ./gradlew test --build-cache --info
+
+  after_script:
+    - docker compose -f docker-compose.test.yml down -v
 
   artifacts:
     when: always

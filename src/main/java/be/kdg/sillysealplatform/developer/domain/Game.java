@@ -94,7 +94,8 @@ public class Game {
                     tagStrings,
                     this.version,
                     achievementPayloads,
-                    this.url
+                    this.url,
+                    isExternal
             ));
         }
     }

@@ -142,6 +142,7 @@ class LobbyCreationIntegrationTest {
                 "https://example.com",
                 "https://example.com/thumb.png",
                 "https://example.com/cover.png",
+                false,
                 new ArrayList<>()
         );
         return gameProjectionJpaRepository.saveAndFlush(entity).getId();

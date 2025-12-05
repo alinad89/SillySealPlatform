@@ -18,6 +18,7 @@ public record RegisterGameCommand(
         List<GameTags> tags,
         String version,
         List<Achievement> achievements,
-        String url
+        String url,
+        boolean external
 ) {
 }

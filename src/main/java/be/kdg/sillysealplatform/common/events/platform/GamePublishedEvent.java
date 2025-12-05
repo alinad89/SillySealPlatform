@@ -1,7 +1,6 @@
 package be.kdg.sillysealplatform.common.events.platform;
 
 import be.kdg.sillysealplatform.common.events.DomainEvent;
-import org.springframework.modulith.events.Externalized;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -19,6 +18,7 @@ public record GamePublishedEvent(
         String version,
         List<AchievementEventPayload> achievements,
         String url,
+        boolean external,
         LocalDateTime eventPit
 ) implements DomainEvent {
 
@@ -33,7 +33,8 @@ public record GamePublishedEvent(
             List<String> tags,
             String version,
             List<AchievementEventPayload> achievements,
-            String url
+            String url,
+            boolean external
     ) {
         this(
                 id,
@@ -47,6 +48,7 @@ public record GamePublishedEvent(
                 version,
                 achievements,
                 url,
+                external,
                 LocalDateTime.now()
         );
     }
