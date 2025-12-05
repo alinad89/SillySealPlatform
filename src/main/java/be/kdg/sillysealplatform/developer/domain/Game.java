@@ -166,6 +166,35 @@ public class Game {
         this.status = GameStatus.ONLINE;
         touch();
 
+        // Publish GamePublishedEvent for projection
+        List<String> tagStrings = this.tags.stream()
+                .map(GameTags::name)
+                .toList();
+
+        List<AchievementEventPayload> achievementPayloads = this.achievements.stream()
+                .map(a -> new AchievementEventPayload(
+                        a.getId().id(),
+                        a.getName(),
+                        a.getInstructions(),
+                        a.getIconUrl()
+                ))
+                .toList();
+
+        registerEvent(new GamePublishedEvent(
+                this.id.id(),
+                this.name,
+                this.description,
+                this.thumbnailUrl,
+                this.coverImageUrl,
+                this.rules,
+                this.shortDescription,
+                tagStrings,
+                this.version,
+                achievementPayloads,
+                this.url,
+                false  // not external since it's an internally developed game
+        ));
+
         if (this.backendBundleUrl != null && !this.backendBundleUrl.isBlank()) {
             registerEvent(new GameMarkedOnlineWithBackendBundle(
                     this.id.id(),
