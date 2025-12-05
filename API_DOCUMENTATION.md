@@ -592,8 +592,8 @@ Change status of lobby
 	action: String
 }
 ```
-- **Response:** 204
-- **Possible action values:** `START_GAME`, `SEARCH_FOR_OPPONENT`
+- **Response:** 202
+- **Possible action values:** `START_GAME`
 - **Possible error codes:** `401`, `403`, `500`
 
 #### PATCH `/api/lobbies/me/with-ai` - change my current lobby mode (e.g. PvP, PvE)

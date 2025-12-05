@@ -11,9 +11,9 @@ INSERT INTO game_projections (
     short_description,
     version,
     url,
+    external,
     thumbnail_url,
-    cover_image_url,
-    developer_name
+    cover_image_url
 ) VALUES (
     '11111111-1111-1111-1111-111111111111',
     'demo-lobby-game',
@@ -23,9 +23,9 @@ INSERT INTO game_projections (
     'Short blurb',
     '1.0.0',
     'https://example.com/game',
+    false,
     'https://example.com/thumb.png',
-    'https://example.com/cover.png',
-    'Test Developer'
+    'https://example.com/cover.png'
 ) ON CONFLICT (id) DO NOTHING;
 
 -- Optional tag entry
