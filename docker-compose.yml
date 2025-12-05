@@ -1,4 +1,34 @@
 services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sillyseal-backend
+    depends_on:
+      - dev-postgres
+      - app_rabbitmq
+      - idp_keycloak
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://dev-postgres:5432/platform_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      RABBITMQ_HOST: app_rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: user
+      RABBITMQ_PASSWORD: password
+      KEYCLOAK_SERVER_URL: http://idp_keycloak:8080
+      KEYCLOAK_REALM: sillyseal
+      KEYCLOAK_CLIENT_ID: spring-admin
+      KEYCLOAK_CLIENT_SECRET: change-me
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://idp_keycloak:8080/realms/sillyseal
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://idp_keycloak:8080/realms/sillyseal/protocol/openid-connect/certs
+    ports:
+      - "8080:8080"
+    networks:
+      - default
+      - sillyseal-kc
+
   dev-postgres:
     image: postgres:16-alpine
     container_name: sillyseal-postgres
