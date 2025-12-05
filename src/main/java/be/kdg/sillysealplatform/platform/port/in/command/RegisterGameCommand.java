@@ -19,6 +19,6 @@ public record RegisterGameCommand(
         String version,
         List<Achievement> achievements,
         String url,
-        String developerName
+        boolean external
 ) {
 }

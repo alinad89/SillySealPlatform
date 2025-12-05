@@ -1,9 +1,7 @@
 package be.kdg.sillysealplatform.platform.adapter.out.entity;
 
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
-import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
-import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -16,8 +14,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -29,11 +25,6 @@ public class LobbyJpaEntity {
 
     @Id
     private UUID id;
-
-    @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "lobby_players", joinColumns = @JoinColumn(name = "lobby_id"))
-    @Column(name = "player_id", nullable = false)
-    private List<UUID> players = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "game_id", nullable = false)
