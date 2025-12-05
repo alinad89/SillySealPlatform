@@ -40,6 +40,7 @@ services:
 
   idp_keycloak:
     image: quay.io/keycloak/keycloak:26.3
+    container_name: sillyseal-keycloak
     environment:
       KEYCLOAK_ADMIN: 'admin'
       KEYCLOAK_ADMIN_PASSWORD: 'admin'
@@ -51,10 +52,18 @@ services:
     command: start-dev
     ports:
       - "8180:8080"
+    volumes:
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
     depends_on:
       - idp_mysql
     networks:
       - sillyseal-kc
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
 
 networks:
   sillyseal-kc:
