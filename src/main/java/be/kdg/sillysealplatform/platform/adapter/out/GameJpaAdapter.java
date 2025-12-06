@@ -2,6 +2,7 @@ package be.kdg.sillysealplatform.platform.adapter.out;
 
 import be.kdg.sillysealplatform.platform.adapter.out.entity.mappers.GameProjectionJpaMapper;
 import be.kdg.sillysealplatform.platform.adapter.out.repository.GameProjectionJpaRepository;
+import be.kdg.sillysealplatform.platform.domain.exceptions.GameNotFoundException;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.port.out.LoadGamePort;
@@ -19,7 +20,7 @@ public class GameJpaAdapter implements LoadGamePort, SaveGamePort {
     public Game loadById(GameId gameId) {
         return repository.findById(gameId.id())
                 .map(GameProjectionJpaMapper::fromJpa)
-                .orElseThrow();
+                .orElseThrow(() -> new GameNotFoundException(gameId));
     }
 
     @Override

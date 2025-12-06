@@ -4,10 +4,12 @@ import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeLobbyStatusRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.CreateLobbyRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.dto.LobbyStatusChangeAction;
+import be.kdg.sillysealplatform.platform.adapter.in.response.MyLobbyResponse;
 import be.kdg.sillysealplatform.platform.adapter.in.response.NewLobbyResponse;
 import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;
+import be.kdg.sillysealplatform.platform.port.in.GetMyLobbyQuery;
 import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
 import be.kdg.sillysealplatform.platform.port.in.command.CreateLobbyCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
@@ -25,6 +27,7 @@ import java.util.UUID;
 public class LobbyController {
     private final CreateLobbyUseCase createLobbyUseCase;
     private final StartGameUseCase startGameUseCase;
+    private final GetMyLobbyQuery getMyLobbyQuery;
 
     @PostMapping
     public ResponseEntity<NewLobbyResponse> createNewLobby(@AuthenticationPrincipal CustomPrincipal user,
@@ -32,6 +35,17 @@ public class LobbyController {
         Lobby l =createLobbyUseCase.handle(new CreateLobbyCommand(user.subjectId(), new GameId(UUID.fromString(request.gameId()))));
         return ResponseEntity.status(HttpStatus.CREATED).body(new NewLobbyResponse(l.getId().id().toString(),
                 l.getKey().value()));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<MyLobbyResponse> getMyLobby(@AuthenticationPrincipal CustomPrincipal user) {
+        var lobbyView = getMyLobbyQuery.getMyLobby(user.subjectId());
+
+        if (lobbyView == null) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(MyLobbyResponse.fromView(lobbyView));
     }
 
     @PatchMapping("/me/status")
