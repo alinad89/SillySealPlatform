@@ -1,30 +1,29 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.Player;
-import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
-import be.kdg.sillysealplatform.platform.port.in.JoinLobbyUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.JoinLobbyCommand;
+import be.kdg.sillysealplatform.platform.port.in.LobbyMembershipProjector;
+import be.kdg.sillysealplatform.platform.port.in.command.ProjectPlayerJoinedLobbyCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadLobbyMembershipPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-@Service
+@Component
 @RequiredArgsConstructor
 @Transactional
-public class JoinLobbyUseCaseImpl implements JoinLobbyUseCase {
+public class LobbyMembershipProjectorImpl implements LobbyMembershipProjector {
 
     private final LoadPlayerPort loadPlayerPort;
     private final LoadLobbyMembershipPort loadLobbyMembershipPort;
     private final List<SaveLobbyMembershipPort> saveLobbyMembershipPorts;
 
     @Override
-    public void handle(JoinLobbyCommand command) {
+    public void project(ProjectPlayerJoinedLobbyCommand command) {
         // Load the lobby owner's membership
         var ownerMembership = loadLobbyMembershipPort.loadByPlayerId(new PlayerId(command.lobbyOwnerId()));
 

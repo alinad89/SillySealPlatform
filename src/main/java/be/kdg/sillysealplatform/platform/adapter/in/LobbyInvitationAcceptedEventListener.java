@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.platform.adapter.in;
 
 import be.kdg.sillysealplatform.common.events.social.LobbyInvitationAcceptedEvent;
-import be.kdg.sillysealplatform.platform.port.in.JoinLobbyUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.JoinLobbyCommand;
+import be.kdg.sillysealplatform.platform.port.in.LobbyMembershipProjector;
+import be.kdg.sillysealplatform.platform.port.in.command.ProjectPlayerJoinedLobbyCommand;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.event.EventListener;
@@ -12,14 +12,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 @Slf4j
 public class LobbyInvitationAcceptedEventListener {
-    private final JoinLobbyUseCase joinLobbyUseCase;
+    private final LobbyMembershipProjector lobbyMembershipProjector;
 
     @EventListener
     public void on(LobbyInvitationAcceptedEvent event) {
         log.info("Lobby invitation accepted: receiver {} joining lobby {} created by sender {}",
                 event.receiverId(), event.lobbyId(), event.senderId());
 
-        joinLobbyUseCase.handle(new JoinLobbyCommand(
+        lobbyMembershipProjector.project(new ProjectPlayerJoinedLobbyCommand(
                 event.receiverId(),
                 event.lobbyId(),
                 event.senderId()
