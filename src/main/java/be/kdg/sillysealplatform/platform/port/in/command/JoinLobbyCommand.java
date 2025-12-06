@@ -1,0 +1,10 @@
+package be.kdg.sillysealplatform.platform.port.in.command;
+
+import java.util.UUID;
+
+public record JoinLobbyCommand(
+        UUID playerId,
+        UUID lobbyId,
+        UUID lobbyOwnerId
+) {
+}
