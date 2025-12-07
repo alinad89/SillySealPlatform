@@ -19,29 +19,31 @@ public class LobbyMembership {
     private List<Player> otherParticipants;
     private String link;
     private String sessionId;
+    private boolean isOwner;
 
     private List<DomainEvent> events = new ArrayList<>();
     private static final String GAME_GATEWAY_DEFAULT_PATH =
             "http://localhost:8081/games/";
 
     private LobbyMembership(Player member) {
-        this(LobbyMembershipId.random(), null, member, new ArrayList<>(), "");
+        this(LobbyMembershipId.random(), null, member, new ArrayList<>(), "", false);
     }
 
-    private LobbyMembership(LobbyMembershipId id, Lobby lobby, Player member, List<Player> otherParticipants, String link) {
+    private LobbyMembership(LobbyMembershipId id, Lobby lobby, Player member, List<Player> otherParticipants, String link, boolean isOwner) {
         this.id = id;
         this.lobby = lobby;
         this.member = member;
         this.otherParticipants = otherParticipants;
         this.link = link;
+        this.isOwner = isOwner;
     }
 
     public static LobbyMembership create(Player member) {
         return new LobbyMembership(member);
     }
 
-    public static LobbyMembership rehydrate(LobbyMembershipId id, Player member, List<Player> otherParticipants, Lobby lobby, String link) {
-        return new LobbyMembership(id, lobby, member, otherParticipants, link);
+    public static LobbyMembership rehydrate(LobbyMembershipId id, Player member, List<Player> otherParticipants, Lobby lobby, String link, boolean isOwner) {
+        return new LobbyMembership(id, lobby, member, otherParticipants, link, isOwner);
     }
 
     public void createLobby(Game game) {
@@ -49,6 +51,22 @@ public class LobbyMembership {
             throw new PlayerAlreadyInLobbyException("This player already has a lobby");
         }
         this.lobby = Lobby.create(game);
+        this.isOwner = true;
+    }
+
+    public void joinLobby(Lobby existingLobby, Player otherPlayer) {
+        if (this.lobby != null) {
+            throw new PlayerAlreadyInLobbyException("This player already has a lobby");
+        }
+        this.lobby = existingLobby;
+        this.otherParticipants.add(otherPlayer);
+        this.isOwner = false;
+    }
+
+    public void addParticipant(Player participant) {
+        if (!this.otherParticipants.contains(participant)) {
+            this.otherParticipants.add(participant);
+        }
     }
 
     public void startGame() {

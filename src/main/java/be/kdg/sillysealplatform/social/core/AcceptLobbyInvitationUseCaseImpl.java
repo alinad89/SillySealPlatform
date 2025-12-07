@@ -7,27 +7,38 @@ import be.kdg.sillysealplatform.social.ports.in.command.AcceptLobbyInvitationCom
 import be.kdg.sillysealplatform.social.ports.out.lobbyInvitation.LoadLobbyInvitationPort;
 import be.kdg.sillysealplatform.social.ports.out.lobbyInvitation.SaveLobbyInvitationPort;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 @Transactional
+@Slf4j
 public class AcceptLobbyInvitationUseCaseImpl implements AcceptLobbyInvitationUseCase {
 
     private final LoadLobbyInvitationPort loadLobbyInvitationPort;
-    private final SaveLobbyInvitationPort saveLobbyInvitationPort;
+    private final List<SaveLobbyInvitationPort> saveLobbyInvitationPorts;
 
     @Override
     public void handle(AcceptLobbyInvitationCommand command) {
         var invitationId = new LobbyInvitationId(command.invitationId());
         var receiverId = PlayerId.of(command.receiverId());
 
+        log.info("Accepting invitation {} by receiver {}", invitationId.value(), receiverId.value());
+
         var invitation = loadLobbyInvitationPort.findById(invitationId)
                 .orElseThrow(() -> new IllegalArgumentException("Lobby invitation not found"));
 
+        log.info("Found invitation - sender: {}, receiver: {}, attempting to accept with: {}",
+                invitation.getSender().value(), invitation.getReceiver().value(), receiverId.value());
+
         invitation.acceptBy(receiverId);
 
-        saveLobbyInvitationPort.save(invitation);
+        saveLobbyInvitationPorts.forEach(port -> port.save(invitation));
+
+        log.info("Invitation {} accepted successfully", invitationId.value());
     }
 }

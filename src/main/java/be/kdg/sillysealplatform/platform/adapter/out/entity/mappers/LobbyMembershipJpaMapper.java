@@ -30,7 +30,8 @@ public final class LobbyMembershipJpaMapper {
                 PlayerJpaMapper.fromJpa(entity.getMember()),
                 new ArrayList<>(participants),
                 LobbyJpaMapper.fromJpa(entity.getLobby()),
-                entity.getLink()
+                entity.getLink(),
+                entity.isOwner()
         );
     }
 
@@ -50,7 +51,8 @@ public final class LobbyMembershipJpaMapper {
                 PlayerJpaMapper.toJpa(membership.getMember()),
                 LobbyJpaMapper.toJpa(membership.getLobby()),
                 participants,
-                membership.getLink() != null ? membership.getLink() : ""
+                membership.getLink() != null ? membership.getLink() : "",
+                membership.isOwner()
         );
     }
 }
