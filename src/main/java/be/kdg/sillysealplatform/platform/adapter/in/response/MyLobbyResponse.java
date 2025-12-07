@@ -11,7 +11,10 @@ public record MyLobbyResponse(
         String lobbyKey,
         LobbyStatus status,
         GameResponse game,
-        List<PlayerResponse> otherParticipants
+        List<PlayerResponse> otherParticipants,
+        boolean isOwner,
+        String gameSessionLink,
+        List<UUID> playerIds
 ) {
     public record GameResponse(
             UUID id,
@@ -44,7 +47,10 @@ public record MyLobbyResponse(
                 view.lobbyKey(),
                 view.status(),
                 game,
-                participants
+                participants,
+                view.isOwner(),
+                view.gameSessionLink(),
+                view.playerIds()
         );
     }
 }

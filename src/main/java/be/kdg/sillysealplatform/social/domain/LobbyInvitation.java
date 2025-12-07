@@ -22,7 +22,6 @@ public class LobbyInvitation {
     private final Instant issuedAt;
 
     private boolean accepted;
-
     private final List<DomainEvent> events = new ArrayList<>();
 
     private LobbyInvitation(LobbyInvitationId id,

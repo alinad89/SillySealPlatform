@@ -6,7 +6,9 @@ import be.kdg.sillysealplatform.platform.adapter.in.request.CreateLobbyRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.dto.LobbyStatusChangeAction;
 import be.kdg.sillysealplatform.platform.adapter.in.response.MyLobbyResponse;
 import be.kdg.sillysealplatform.platform.adapter.in.response.NewLobbyResponse;
+import be.kdg.sillysealplatform.platform.adapter.in.response.ParticipantDto;
 import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
+import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;
 import be.kdg.sillysealplatform.platform.port.in.GetMyLobbyQuery;
@@ -14,6 +16,7 @@ import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
 import be.kdg.sillysealplatform.platform.port.in.command.CreateLobbyCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -24,6 +27,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/lobbies")
 @RequiredArgsConstructor
+@Slf4j
 public class LobbyController {
     private final CreateLobbyUseCase createLobbyUseCase;
     private final StartGameUseCase startGameUseCase;

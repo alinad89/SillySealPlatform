@@ -1,8 +1,6 @@
 package be.kdg.sillysealplatform.chessanticorruption.core;
 
-import be.kdg.sillysealplatform.chessanticorruption.domain.LobbyProjection;
 import be.kdg.sillysealplatform.chessanticorruption.domain.messages.GameCreatedMessage;
-import be.kdg.sillysealplatform.chessanticorruption.domain.messages.GameUpdateType;
 import be.kdg.sillysealplatform.chessanticorruption.domain.messages.GameUpdatedMessage;
 import be.kdg.sillysealplatform.chessanticorruption.port.in.ExternalChessGameEventProcessor;
 import be.kdg.sillysealplatform.chessanticorruption.port.out.LoadLobbyProjectionPort;

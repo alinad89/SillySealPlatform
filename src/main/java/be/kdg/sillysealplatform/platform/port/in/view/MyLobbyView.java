@@ -10,7 +10,10 @@ public record MyLobbyView(
         String lobbyKey,
         LobbyStatus status,
         GameView game,
-        List<PlayerView> otherParticipants
+        List<PlayerView> otherParticipants,
+        boolean isOwner,
+        String gameSessionLink,
+        List<UUID> playerIds
 ) {
     public record GameView(
             UUID id,

@@ -8,15 +8,18 @@ import be.kdg.sillysealplatform.social.ports.in.view.LobbyInvitationView;
 import be.kdg.sillysealplatform.social.ports.out.lobbyInvitation.LoadLobbyInvitationPort;
 import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
+@Slf4j
 public class ListIncomingLobbyInvitationsQueryImpl implements ListIncomingLobbyInvitationsQuery {
 
     private final LoadLobbyInvitationPort loadLobbyInvitationPort;
@@ -28,34 +31,53 @@ public class ListIncomingLobbyInvitationsQueryImpl implements ListIncomingLobbyI
 
         return loadLobbyInvitationPort.findByReceiver(receiverPid).stream()
                 .map(this::toView)
+                .filter(Optional::isPresent)
+                .map(Optional::get)
                 .toList();
     }
 
-    private LobbyInvitationView toView(LobbyInvitation invitation) {
-        var senderProjection = loadPlayerProjectionPort.findById(invitation.getSender())
-                .orElseThrow(() -> new IllegalArgumentException("Sender not found"));
+    private Optional<LobbyInvitationView> toView(LobbyInvitation invitation) {
+        try {
+            var senderProjectionOpt = loadPlayerProjectionPort.findById(invitation.getSender());
+            var receiverProjectionOpt = loadPlayerProjectionPort.findById(invitation.getReceiver());
 
-        var receiverProjection = loadPlayerProjectionPort.findById(invitation.getReceiver())
-                .orElseThrow(() -> new IllegalArgumentException("Receiver not found"));
+            if (senderProjectionOpt.isEmpty()) {
+                log.warn("Skipping invitation {} - sender {} not found",
+                        invitation.getId().value(), invitation.getSender().value());
+                return Optional.empty();
+            }
 
-        var sender = new LobbyInvitationUserView(
-                senderProjection.id().value(),
-                senderProjection.username(),
-                senderProjection.email()
-        );
+            if (receiverProjectionOpt.isEmpty()) {
+                log.warn("Skipping invitation {} - receiver {} not found",
+                        invitation.getId().value(), invitation.getReceiver().value());
+                return Optional.empty();
+            }
 
-        var receiver = new LobbyInvitationUserView(
-                receiverProjection.id().value(),
-                receiverProjection.username(),
-                receiverProjection.email()
-        );
+            var senderProjection = senderProjectionOpt.get();
+            var receiverProjection = receiverProjectionOpt.get();
 
-        return new LobbyInvitationView(
-                invitation.getId().value(),
-                sender,
-                receiver,
-                invitation.getLobbyId(),
-                invitation.getIssuedAt()
-        );
+            var sender = new LobbyInvitationUserView(
+                    senderProjection.id().value(),
+                    senderProjection.username(),
+                    senderProjection.email()
+            );
+
+            var receiver = new LobbyInvitationUserView(
+                    receiverProjection.id().value(),
+                    receiverProjection.username(),
+                    receiverProjection.email()
+            );
+
+            return Optional.of(new LobbyInvitationView(
+                    invitation.getId().value(),
+                    sender,
+                    receiver,
+                    invitation.getLobbyId(),
+                    invitation.getIssuedAt()
+            ));
+        } catch (Exception e) {
+            log.error("Error processing invitation {}: {}", invitation.getId().value(), e.getMessage(), e);
+            return Optional.empty();
+        }
     }
 }

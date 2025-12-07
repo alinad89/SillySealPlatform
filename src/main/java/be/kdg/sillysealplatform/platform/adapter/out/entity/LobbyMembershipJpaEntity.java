@@ -37,4 +37,7 @@ public class LobbyMembershipJpaEntity {
 
     @Column(nullable = false)
     private String link;
+
+    @Column(nullable = false)
+    private boolean isOwner;
 }

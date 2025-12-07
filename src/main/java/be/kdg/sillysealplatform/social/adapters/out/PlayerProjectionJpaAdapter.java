@@ -2,6 +2,7 @@ package be.kdg.sillysealplatform.social.adapters.out;
 
 import be.kdg.sillysealplatform.social.adapters.out.entity.mappers.PlayerProjectionJpaMapper;
 import be.kdg.sillysealplatform.social.adapters.out.repository.PlayerProjectionJpaRepository;
+import be.kdg.sillysealplatform.social.domain.ExternalPlayerReference;
 import be.kdg.sillysealplatform.social.domain.PlayerProjection;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
 import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
@@ -21,6 +22,12 @@ public class PlayerProjectionJpaAdapter implements LoadPlayerProjectionPort, Sav
     @Override
     public Optional<PlayerProjection> findById(PlayerId id) {
         return repository.findById(id.value())
+                .map(PlayerProjectionJpaMapper::fromJpa);
+    }
+
+    @Override
+    public Optional<PlayerProjection> findByExternalReference(ExternalPlayerReference externalReference) {
+        return repository.findByExternalReference(externalReference.value())
                 .map(PlayerProjectionJpaMapper::fromJpa);
     }
 
