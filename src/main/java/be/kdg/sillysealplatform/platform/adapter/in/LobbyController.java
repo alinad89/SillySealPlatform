@@ -12,6 +12,7 @@ import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;
 import be.kdg.sillysealplatform.platform.port.in.GetMyLobbyQuery;
+import be.kdg.sillysealplatform.platform.port.in.LeaveLobbyUseCase;
 import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
 import be.kdg.sillysealplatform.platform.port.in.command.CreateLobbyCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
@@ -32,6 +33,7 @@ public class LobbyController {
     private final CreateLobbyUseCase createLobbyUseCase;
     private final StartGameUseCase startGameUseCase;
     private final GetMyLobbyQuery getMyLobbyQuery;
+    private final LeaveLobbyUseCase leaveLobbyUseCase;
 
     @PostMapping
     public ResponseEntity<NewLobbyResponse> createNewLobby(@AuthenticationPrincipal CustomPrincipal user,
@@ -50,6 +52,12 @@ public class LobbyController {
         }
 
         return ResponseEntity.ok(MyLobbyResponse.fromView(lobbyView));
+    }
+
+    @DeleteMapping("/me")
+    public ResponseEntity<Void> leaveLobby(@AuthenticationPrincipal CustomPrincipal user) {
+        leaveLobbyUseCase.leaveLobby(user.subjectId());
+        return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/me/status")
