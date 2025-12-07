@@ -24,6 +24,8 @@ public class LobbyInvitation {
     private boolean accepted;
     private final List<DomainEvent> events = new ArrayList<>();
 
+    private final List<DomainEvent> events = new ArrayList<>();
+
     private LobbyInvitation(LobbyInvitationId id,
                             PlayerId sender,
                             PlayerId receiver,
@@ -70,12 +72,12 @@ public class LobbyInvitation {
         }
         accepted = true;
 
-        // Publish domain event for cross-bounded-context communication
-        events.add(new LobbyInvitationAcceptedEvent(
-                id.value(),
-                lobbyId,
-                sender.value(),
-                receiver.value()
+        // Publish event for Platform BC to handle joining the lobby
+        registerEvent(new LobbyInvitationAcceptedEvent(
+                this.id.value(),
+                this.sender.value(),
+                this.receiver.value(),
+                this.lobbyId
         ));
     }
 
@@ -85,10 +87,13 @@ public class LobbyInvitation {
         accepted = true;
     }
 
+    private void registerEvent(DomainEvent event) {
+        events.add(event);
+    }
+
     public List<DomainEvent> pullEvents() {
         List<DomainEvent> copy = List.copyOf(events);
         events.clear();
         return copy;
     }
-
 }

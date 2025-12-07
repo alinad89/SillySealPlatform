@@ -7,13 +7,24 @@ import java.util.UUID;
 
 public record LobbyInvitationAcceptedEvent(
         UUID invitationId,
-        UUID lobbyId,
         UUID senderId,
         UUID receiverId,
+        UUID lobbyId,
         LocalDateTime eventPit
 ) implements DomainEvent {
 
-    public LobbyInvitationAcceptedEvent(UUID invitationId, UUID lobbyId, UUID senderId, UUID receiverId) {
-        this(invitationId, lobbyId, senderId, receiverId, LocalDateTime.now());
+    public LobbyInvitationAcceptedEvent(
+            UUID invitationId,
+            UUID senderId,
+            UUID receiverId,
+            UUID lobbyId
+    ) {
+        this(
+                invitationId,
+                senderId,
+                receiverId,
+                lobbyId,
+                LocalDateTime.now()
+        );
     }
 }

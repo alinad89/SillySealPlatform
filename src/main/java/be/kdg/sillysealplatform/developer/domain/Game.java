@@ -166,7 +166,7 @@ public class Game {
         this.status = GameStatus.ONLINE;
         touch();
 
-        // Publish GamePublishedEvent for projection
+        // Publish GamePublishedEvent for Platform BC to create game projection
         List<String> tagStrings = this.tags.stream()
                 .map(GameTags::name)
                 .toList();
@@ -192,7 +192,7 @@ public class Game {
                 this.version,
                 achievementPayloads,
                 this.url,
-                false  // not external since it's an internally developed game
+                false // Not external
         ));
 
         if (this.backendBundleUrl != null && !this.backendBundleUrl.isBlank()) {

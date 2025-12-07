@@ -69,6 +69,14 @@ public class LobbyMembership {
         }
     }
 
+    public void joinLobby(Lobby existingLobby, Player otherPlayer) {
+        if (this.lobby != null) {
+            throw new PlayerAlreadyInLobbyException("This player already has a lobby");
+        }
+        this.lobby = existingLobby;
+        this.otherParticipants = List.of(otherPlayer);
+    }
+
     public void startGame() {
         var strategy = this.lobby.getGame().external() ? GameStartStrategyFactory.external() :
                 GameStartStrategyFactory.selfHosted();

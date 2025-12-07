@@ -9,12 +9,11 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class LobbyInvitationEventPublisher implements SaveLobbyInvitationPort {
-
-    private final ApplicationEventPublisher eventPublisher;
+    private final ApplicationEventPublisher applicationEventPublisher;
 
     @Override
     public LobbyInvitation save(LobbyInvitation lobbyInvitation) {
-        lobbyInvitation.pullEvents().forEach(eventPublisher::publishEvent);
+        lobbyInvitation.pullEvents().forEach(applicationEventPublisher::publishEvent);
         return lobbyInvitation;
     }
 }

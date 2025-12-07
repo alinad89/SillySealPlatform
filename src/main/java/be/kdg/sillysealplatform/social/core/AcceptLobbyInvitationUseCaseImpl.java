@@ -38,7 +38,5 @@ public class AcceptLobbyInvitationUseCaseImpl implements AcceptLobbyInvitationUs
         invitation.acceptBy(receiverId);
 
         saveLobbyInvitationPorts.forEach(port -> port.save(invitation));
-
-        log.info("Invitation {} accepted successfully", invitationId.value());
     }
 }

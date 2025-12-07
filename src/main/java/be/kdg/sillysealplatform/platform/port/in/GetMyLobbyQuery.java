@@ -1,9 +1,7 @@
 package be.kdg.sillysealplatform.platform.port.in;
 
-import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
-
-import java.util.Optional;
+import be.kdg.sillysealplatform.platform.port.in.view.MyLobbyView;
 
 public interface GetMyLobbyQuery {
-    Optional<LobbyMembership> getMyLobby(String subjectId);
+    MyLobbyView getMyLobby(String playerSub);
 }

@@ -25,8 +25,10 @@ public class SendLobbyInvitationUseCaseImpl implements SendLobbyInvitationUseCas
 
         var invitation = LobbyInvitation.issue(sender, receiver, command.lobbyId());
 
-        saveLobbyInvitationPorts.forEach(port -> port.save(invitation));
-
-        return invitation;
+        LobbyInvitation saved = invitation;
+        for (SaveLobbyInvitationPort port : saveLobbyInvitationPorts) {
+            saved = port.save(invitation);
+        }
+        return saved;
     }
 }
