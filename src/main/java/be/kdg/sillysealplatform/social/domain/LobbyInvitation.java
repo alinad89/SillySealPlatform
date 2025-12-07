@@ -1,11 +1,15 @@
 package be.kdg.sillysealplatform.social.domain;
 
+import be.kdg.sillysealplatform.common.events.DomainEvent;
+import be.kdg.sillysealplatform.common.events.social.LobbyInvitationAcceptedEvent;
 import be.kdg.sillysealplatform.social.domain.exception.LobbyInvitationException;
 import be.kdg.sillysealplatform.social.domain.ids.LobbyInvitationId;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
 import lombok.Getter;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -18,6 +22,8 @@ public class LobbyInvitation {
     private final Instant issuedAt;
 
     private boolean accepted;
+
+    private final List<DomainEvent> events = new ArrayList<>();
 
     private LobbyInvitation(LobbyInvitationId id,
                             PlayerId sender,
@@ -64,6 +70,14 @@ public class LobbyInvitation {
             throw new LobbyInvitationException("Invitation already accepted.");
         }
         accepted = true;
+
+        // Publish event for Platform BC to handle joining the lobby
+        registerEvent(new LobbyInvitationAcceptedEvent(
+                this.id.value(),
+                this.sender.value(),
+                this.receiver.value(),
+                this.lobbyId
+        ));
     }
 
     @Deprecated
@@ -72,5 +86,13 @@ public class LobbyInvitation {
         accepted = true;
     }
 
+    private void registerEvent(DomainEvent event) {
+        events.add(event);
+    }
 
+    public List<DomainEvent> pullEvents() {
+        List<DomainEvent> copy = List.copyOf(events);
+        events.clear();
+        return copy;
+    }
 }

@@ -1,0 +1,25 @@
+package be.kdg.sillysealplatform.platform.port.in.view;
+
+import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
+
+import java.util.List;
+import java.util.UUID;
+
+public record MyLobbyView(
+        UUID lobbyId,
+        String lobbyKey,
+        LobbyStatus status,
+        GameView game,
+        List<PlayerView> otherParticipants
+) {
+    public record GameView(
+            UUID id,
+            String name,
+            String thumbnailUrl
+    ) {}
+
+    public record PlayerView(
+            UUID id,
+            String username
+    ) {}
+}

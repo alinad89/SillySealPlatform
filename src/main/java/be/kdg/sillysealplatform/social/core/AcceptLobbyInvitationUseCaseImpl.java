@@ -10,13 +10,15 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
 public class AcceptLobbyInvitationUseCaseImpl implements AcceptLobbyInvitationUseCase {
 
     private final LoadLobbyInvitationPort loadLobbyInvitationPort;
-    private final SaveLobbyInvitationPort saveLobbyInvitationPort;
+    private final List<SaveLobbyInvitationPort> saveLobbyInvitationPorts;
 
     @Override
     public void handle(AcceptLobbyInvitationCommand command) {
@@ -28,6 +30,6 @@ public class AcceptLobbyInvitationUseCaseImpl implements AcceptLobbyInvitationUs
 
         invitation.acceptBy(receiverId);
 
-        saveLobbyInvitationPort.save(invitation);
+        saveLobbyInvitationPorts.forEach(port -> port.save(invitation));
     }
 }
