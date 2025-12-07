@@ -24,8 +24,6 @@ public class LobbyInvitation {
     private boolean accepted;
     private final List<DomainEvent> events = new ArrayList<>();
 
-    private final List<DomainEvent> events = new ArrayList<>();
-
     private LobbyInvitation(LobbyInvitationId id,
                             PlayerId sender,
                             PlayerId receiver,

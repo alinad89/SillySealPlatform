@@ -44,12 +44,26 @@ public class GetMyLobbyQueryImpl implements GetMyLobbyQuery {
                 ))
                 .collect(Collectors.toList());
 
+        // Collect all player IDs (current player + other participants)
+        var playerIds = membership.getOtherParticipants().stream()
+                .map(p -> p.getId().id())
+                .collect(Collectors.toList());
+        playerIds.add(0, player.getId().id());
+
+        // Get game session link (may be null/empty if game hasn't started)
+        String gameSessionLink = membership.getLink() != null && !membership.getLink().isEmpty()
+                ? membership.getLink()
+                : null;
+
         return new MyLobbyView(
                 membership.getLobby().getId().id(),
                 membership.getLobby().getKey().value(),
                 membership.getLobby().getStatus(),
                 gameView,
-                otherParticipantsView
+                otherParticipantsView,
+                membership.isOwner(),
+                gameSessionLink,
+                playerIds
         );
     }
 }
