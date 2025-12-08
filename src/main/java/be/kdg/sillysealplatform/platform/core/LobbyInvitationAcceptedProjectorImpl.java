@@ -32,7 +32,7 @@ public class LobbyInvitationAcceptedProjectorImpl implements LobbyInvitationAcce
 
         // Load the lobby owners  membership
         var lobbyId = new LobbyId(command.lobbyId());
-        var senderMembership = loadLobbyMembershipPort.loadByLobbyId(lobbyId);
+        var senderMembership = loadLobbyMembershipPort.loadByLobbyId(lobbyId).getFirst();
 
         // Load the joining player (receiver)
         var receiverId = new PlayerId(command.receiverId());

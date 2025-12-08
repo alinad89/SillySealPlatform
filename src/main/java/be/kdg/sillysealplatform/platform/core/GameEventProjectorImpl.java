@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.platform.core;
 
+import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.port.in.GameEventProjector;
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameEndedCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameStartedCommand;
@@ -21,14 +22,16 @@ public class GameEventProjectorImpl implements GameEventProjector {
 
     @Override
     public void project(ProjectGameStartedCommand command) {
-        var membership = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
-        membership.createSession(command.sessionId());
-        saveLobbyMembershipPorts.forEach(p -> p.save(membership));
+        List<LobbyMembership> memberships = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
+        memberships.forEach(m -> m.createSession(command.sessionId()));
+        saveLobbyMembershipPorts.forEach(p ->
+                memberships.forEach(p::save));
     }
 
     @Override
     public void project(ProjectGameEndedCommand command) {
-        var membership = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
-        membership.finishSession();
+        List<LobbyMembership> memberships = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
+        memberships.forEach(LobbyMembership::finishSession);
+        saveLobbyMembershipPorts.forEach(p -> memberships.forEach(p::save));
     }
 }

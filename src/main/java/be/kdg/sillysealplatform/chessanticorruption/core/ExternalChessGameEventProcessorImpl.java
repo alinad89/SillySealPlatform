@@ -5,7 +5,7 @@ import be.kdg.sillysealplatform.chessanticorruption.domain.messages.GameUpdatedM
 import be.kdg.sillysealplatform.chessanticorruption.port.in.ExternalChessGameEventProcessor;
 import be.kdg.sillysealplatform.chessanticorruption.port.out.LoadLobbyProjectionPort;
 import be.kdg.sillysealplatform.chessanticorruption.port.out.SaveLobbyProjectionPort;
-import be.kdg.sillysealplatform.common.events.GameStartedEvent;
+import be.kdg.sillysealplatform.common.events.platform.GameStartedEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
