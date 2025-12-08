@@ -12,7 +12,6 @@ import be.kdg.sillysealplatform.social.ports.in.SendLobbyInvitationUseCase;
 import be.kdg.sillysealplatform.social.ports.in.command.AcceptLobbyInvitationCommand;
 import be.kdg.sillysealplatform.social.ports.in.command.SendLobbyInvitationCommand;
 import be.kdg.sillysealplatform.social.ports.in.view.LobbyInvitationView;
-import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,19 +29,14 @@ public class LobbyInvitationController {
     private final SendLobbyInvitationUseCase sendLobbyInvitationUseCase;
     private final AcceptLobbyInvitationUseCase acceptLobbyInvitationUseCase;
     private final ListIncomingLobbyInvitationsQuery listIncomingLobbyInvitationsQuery;
-    private final LoadPlayerProjectionPort loadPlayerProjectionPort;
 
     @PostMapping
     public ResponseEntity<LobbyInvitationResponse> createLobbyInvitation(
             @AuthenticationPrincipal CustomPrincipal principal,
             @RequestBody SendLobbyInvitationDto request
     ) {
-        var senderProjection = loadPlayerProjectionPort.findByExternalReference(
-                be.kdg.sillysealplatform.social.domain.ExternalPlayerReference.of(principal.subjectId())
-        ).orElseThrow(() -> new IllegalArgumentException("Sender player not found"));
-
         var command = new SendLobbyInvitationCommand(
-                senderProjection.id().value(),
+                principal.subjectId(),
                 request.receiver(),
                 request.lobby()
         );
@@ -59,11 +53,7 @@ public class LobbyInvitationController {
     public ResponseEntity<List<LobbyInvitationListItemResponse>> listMyLobbyInvitations(
             @AuthenticationPrincipal CustomPrincipal principal
     ) {
-        var receiverProjection = loadPlayerProjectionPort.findByExternalReference(
-                be.kdg.sillysealplatform.social.domain.ExternalPlayerReference.of(principal.subjectId())
-        ).orElseThrow(() -> new IllegalArgumentException("Receiver player not found"));
-
-        var views = listIncomingLobbyInvitationsQuery.listForReceiver(receiverProjection.id().value());
+        var views = listIncomingLobbyInvitationsQuery.listForReceiver(principal.subjectId());
 
         if (views.isEmpty()) {
             return ResponseEntity.noContent().build();
@@ -104,17 +94,14 @@ public class LobbyInvitationController {
             @AuthenticationPrincipal CustomPrincipal principal,
             @PathVariable("id") UUID invitationId
     ) {
-        var receiverProjection = loadPlayerProjectionPort.findByExternalReference(
-                be.kdg.sillysealplatform.social.domain.ExternalPlayerReference.of(principal.subjectId())
-        ).orElseThrow(() -> new IllegalArgumentException("Receiver player not found"));
-
         var command = new AcceptLobbyInvitationCommand(
                 invitationId,
-                receiverProjection.id().value()
+                principal.subjectId()
         );
 
         acceptLobbyInvitationUseCase.handle(command);
 
         return ResponseEntity.noContent().build();
+
     }
 }

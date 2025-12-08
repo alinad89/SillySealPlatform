@@ -26,8 +26,12 @@ public class ListIncomingLobbyInvitationsQueryImpl implements ListIncomingLobbyI
     private final LoadPlayerProjectionPort loadPlayerProjectionPort;
 
     @Override
-    public List<LobbyInvitationView> listForReceiver(UUID receiverId) {
-        var receiverPid = PlayerId.of(receiverId);
+    public List<LobbyInvitationView> listForReceiver(String receiverExternalReference) {
+        var receiverProjection = loadPlayerProjectionPort.findByExternalReference(
+                be.kdg.sillysealplatform.social.domain.ExternalPlayerReference.of(receiverExternalReference)
+        ).orElseThrow(() -> new IllegalArgumentException("Receiver player not found"));
+
+        var receiverPid = PlayerId.of(receiverProjection.id().value());
 
         return loadLobbyInvitationPort.findByReceiver(receiverPid).stream()
                 .map(this::toView)
