@@ -15,6 +15,7 @@ public class PlayerEventPublisher implements SavePlayerPort {
     @Override
     public Player save(Player player) {
         player.pullEvents().forEach(eventPublisher::publishEvent);
+        System.out.println("EVENTS TO PUBLISH = " + player.pullEvents());
         return player;
     }
 }
