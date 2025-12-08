@@ -3,10 +3,10 @@
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
 
-const WS_URL = process.env.WS_URL || "http://localhost:8080/ws";
+const WS_URL = "http://localhost:8082/ws";
 
 // Comma-separated ids via env or edit the arrays below.
-const lobbyIds = (process.env.LOBBY_IDS || "").split(",").filter(Boolean);
+const lobbyIds = ["65c9a81c-c9b3-4e98-8df1-db43d03da428"]
 const chatIds = (process.env.CHAT_IDS || "").split(",").filter(Boolean);
 
 const destinations = [

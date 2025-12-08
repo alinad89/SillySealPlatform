@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+// TODO: use a projector
 @Component
 @RequiredArgsConstructor
 @Slf4j

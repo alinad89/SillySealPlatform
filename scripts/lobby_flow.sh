@@ -12,7 +12,7 @@ CLIENT_ID="game-gateway"
 CLIENT_SECRET="F7gFRFB6M8M81lkcqL6bEJlpqlvV1anF"
 
 GAME_API_BASE="http://localhost:8082/api"   # change to 8081/8082 if needed
-GAME_ID="a9f2890c-ec13-4ffb-b84f-20f1ea4964d1"   # <<-- CHANGE if needed
+GAME_ID="e4e6de0d-c58c-4763-8b43-f13fec52bd15"   # <<-- CHANGE if needed
 
 # Test users
 USER1_USERNAME="user1"

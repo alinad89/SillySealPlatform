@@ -10,6 +10,8 @@ import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @RequiredArgsConstructor
 public class LobbyMembershipJpaAdapter implements LoadLobbyMembershipPort, SaveLobbyMembershipPort {
@@ -24,10 +26,9 @@ public class LobbyMembershipJpaAdapter implements LoadLobbyMembershipPort, SaveL
     }
 
     @Override
-    public LobbyMembership loadByLobbyId(LobbyId lobbyId) {
-        return repository.findByLobby_Id(lobbyId.id())
-                .map(LobbyMembershipJpaMapper::fromJpa)
-                .orElseThrow();
+    public List<LobbyMembership> loadByLobbyId(LobbyId lobbyId) {
+        return repository.findByLobby_Id(lobbyId.id()).stream()
+                .map(LobbyMembershipJpaMapper::fromJpa).toList();
     }
 
     @Override

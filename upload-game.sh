@@ -9,7 +9,7 @@ KEYCLOAK_URL="http://localhost:8180"
 REALM="sillyseal"
 
 CLIENT_ID="game-gateway"
-CLIENT_SECRET="h7nOsIsu18hCl7YNkkzKuOC3czkUGl2t"
+CLIENT_SECRET="F7gFRFB6M8M81lkcqL6bEJlpqlvV1anF"
 
 # Admin user (for /api/admins)
 ADMIN_USERNAME="test"
