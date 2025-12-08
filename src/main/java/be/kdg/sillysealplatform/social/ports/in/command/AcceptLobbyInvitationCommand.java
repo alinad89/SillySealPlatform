@@ -4,5 +4,5 @@ import java.util.UUID;
 
 public record AcceptLobbyInvitationCommand(
         UUID invitationId,
-        UUID receiverId
+        String receiverExternalReference
 ) {}
