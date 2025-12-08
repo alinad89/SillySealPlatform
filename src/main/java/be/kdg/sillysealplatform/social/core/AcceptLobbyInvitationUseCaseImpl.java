@@ -1,11 +1,13 @@
 package be.kdg.sillysealplatform.social.core;
 
+import be.kdg.sillysealplatform.social.domain.ExternalPlayerReference;
 import be.kdg.sillysealplatform.social.domain.ids.LobbyInvitationId;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
 import be.kdg.sillysealplatform.social.ports.in.AcceptLobbyInvitationUseCase;
 import be.kdg.sillysealplatform.social.ports.in.command.AcceptLobbyInvitationCommand;
 import be.kdg.sillysealplatform.social.ports.out.lobbyInvitation.LoadLobbyInvitationPort;
 import be.kdg.sillysealplatform.social.ports.out.lobbyInvitation.SaveLobbyInvitationPort;
+import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -19,13 +21,18 @@ import java.util.List;
 @Slf4j
 public class AcceptLobbyInvitationUseCaseImpl implements AcceptLobbyInvitationUseCase {
 
+    private final LoadPlayerProjectionPort loadPlayerProjectionPort;
     private final LoadLobbyInvitationPort loadLobbyInvitationPort;
     private final List<SaveLobbyInvitationPort> saveLobbyInvitationPorts;
 
     @Override
     public void handle(AcceptLobbyInvitationCommand command) {
+        var receiverProjection = loadPlayerProjectionPort.findByExternalReference(
+                ExternalPlayerReference.of(command.receiverExternalReference())
+        ).orElseThrow(() -> new IllegalArgumentException("Receiver player not found"));
+
         var invitationId = new LobbyInvitationId(command.invitationId());
-        var receiverId = PlayerId.of(command.receiverId());
+        var receiverId = PlayerId.of(receiverProjection.id().value());
 
         log.info("Accepting invitation {} by receiver {}", invitationId.value(), receiverId.value());
 
