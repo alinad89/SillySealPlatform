@@ -12,19 +12,28 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://dev-postgres:5432/platform_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_HIBERNATE_DDL_AUTO: create
       RABBITMQ_HOST: app_rabbitmq
-      RABBITMQ_PORT: 5672
+      RABBITMQ_PORT: 6000
       RABBITMQ_USERNAME: user
       RABBITMQ_PASSWORD: password
+      CLOUDINARY_CLOUD_NAME: df2lvdhsk
+      CLOUDINARY_API_KEY: 458852495674413
+      CLOUDINARY_API_SECRET: 08BhqNwu_bT9EheUOKaCXQD34Tg
       KEYCLOAK_SERVER_URL: http://idp_keycloak:8080
       KEYCLOAK_REALM: sillyseal
       KEYCLOAK_CLIENT_ID: spring-admin
-      KEYCLOAK_CLIENT_SECRET: change-me
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://idp_keycloak:8080/realms/sillyseal
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://idp_keycloak:8080/realms/sillyseal/protocol/openid-connect/certs
+      KEYCLOAK_CLIENT_SECRET: BbXQtCMVWQeGkLGnXWgVjHIPncJ6isEO
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8180/realms/sillyseal
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://host.docker.internal:8180/realms/sillyseal/protocol/openid-connect/certs
+
+      CHESS_RABBITMQ_HOST: app_rabbitmq
+      CHESS_RABBITMQ_PORT: 5672
+      CHESS_RABBITMQ_USERNAME: user
+      CHESS_RABBITMQ_PASSWORD: password
+      CHESS_RABBITMQ_VHOST: /
     ports:
-      - "8080:8080"
+      - "8082:8080"
     networks:
       - default
       - sillyseal-kc
