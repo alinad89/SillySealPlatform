@@ -21,7 +21,20 @@ public class RabbitMQSetup {
     public static final String GAME_ENDED_QUEUE = "game.ended";
     public static final String LOBBY_READY_PVP_QUEUE = "lobby.ready.pvp";
     public static final String LOBBY_READY_PVE_QUEUE = "lobby.ready.pve";
+
+
     // ---
+
+    // === CHESS STUFF ===
+    public static final String DEFAULT_CHESS_GAME_EXCHANGE = "gameExchange";
+    // Chess game README exposes a test queue bound to all routing keys
+    public static final String DEFAULT_GAME_REGISTERED_QUEUE = "test.queue";
+    public static final String GAME_REGISTERED_ROUTING_KEY = "game.registered";
+
+    public static final String DEFAULT_CHESS_GAME_EVENTS_QUEUE = "chess.acl.game.events";
+    // Chess game uses routing keys: game.created, game.player.names.updated, game.ended
+    // Use game.# to match all game-related events (# matches zero or more words)
+    public static final String GAME_EVENTS_ROUTING_KEY = "game.#";
 
     @Bean
     public TopicExchange mainExchange() {
@@ -106,4 +119,62 @@ public class RabbitMQSetup {
                 .with("platform.lobby.ready.pve.v1");
     }
 
+    // ===== CHESS GAME ===== //
+    // The chess game exposes a TopicExchange called "gameExchange"
+    // We don't create it, we just declare it to ensure it exists
+    @Bean
+    public TopicExchange chessGameExchange(
+    ) {
+        return ExchangeBuilder.topicExchange(DEFAULT_CHESS_GAME_EXCHANGE)
+                .durable(true)
+                .build();
+    }
+
+    // test.queue is provided by the chess game and binds to all messages (#)
+    // We can use it, but it receives ALL chess game messages
+    @Bean
+    public Queue chessGameRegisteredQueue(
+    ) {
+        return QueueBuilder.durable(DEFAULT_GAME_REGISTERED_QUEUE).build();
+    }
+
+    // We create our own dedicated queue for game lifecycle events
+    // This queue only receives game.created, game.ended, game.player.names.updated
+    @Bean
+    public Queue chessGameEventsQueue(
+    ) {
+        return QueueBuilder.durable(DEFAULT_CHESS_GAME_EVENTS_QUEUE).build();
+    }
+
+    // Bind to game.created
+    @Bean
+    public Binding chessGameCreatedBinding(TopicExchange chessGameExchange, Queue chessGameEventsQueue) {
+        return BindingBuilder.bind(chessGameEventsQueue)
+                .to(chessGameExchange)
+                .with("game.created");
+    }
+
+    // Bind to game.player.names.updated
+    @Bean
+    public Binding chessGameUpdatedBinding(TopicExchange chessGameExchange, Queue chessGameEventsQueue) {
+        return BindingBuilder.bind(chessGameEventsQueue)
+                .to(chessGameExchange)
+                .with("game.player.names.updated");
+    }
+
+    // Bind to game.ended
+    @Bean
+    public Binding chessGameEndedBinding(TopicExchange chessGameExchange, Queue chessGameEventsQueue) {
+        return BindingBuilder.bind(chessGameEventsQueue)
+                .to(chessGameExchange)
+                .with("game.ended");
+    }
+
+    // Fallback wildcard to ensure we receive any future chess game routing keys (e.g., game.players.updated, game.ended variants)
+    @Bean
+    public Binding chessGameWildcardBinding(TopicExchange chessGameExchange, Queue chessGameEventsQueue) {
+        return BindingBuilder.bind(chessGameEventsQueue)
+                .to(chessGameExchange)
+                .with("game.#");
+    }
 }

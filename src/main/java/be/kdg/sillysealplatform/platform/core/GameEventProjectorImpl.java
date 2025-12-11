@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.platform.core;
 
+import be.kdg.sillysealplatform.platform.adapter.out.SessionLinkWebSocketAdapter;
 import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.port.in.GameEventProjector;
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameEndedCommand;
@@ -24,8 +25,19 @@ public class GameEventProjectorImpl implements GameEventProjector {
     public void project(ProjectGameStartedCommand command) {
         List<LobbyMembership> memberships = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
         memberships.forEach(m -> m.createSession(command.sessionId()));
-        saveLobbyMembershipPorts.forEach(p ->
-                memberships.forEach(p::save));
+
+//        memberships.forEach(m ->{
+//            saveLobbyMembershipPorts.stream().filter(SessionLinkWebSocketAdapter.class::isInstance)
+//                    .findFirst().orElseThrow().save(m);
+//        });
+
+        saveLobbyMembershipPorts.forEach(p -> {
+                    System.out.println("ADAPTER");
+                    memberships.forEach(p::save);
+                    System.out.println(p.getClass().getName());
+                    System.out.println("HAHA");
+        }
+        );
     }
 
     @Override
