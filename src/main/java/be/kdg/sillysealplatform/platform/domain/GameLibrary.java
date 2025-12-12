@@ -49,7 +49,7 @@ public class GameLibrary {
         var ownedGameToBeUnmarked = findOwnedGameByGameId(gameId);
         this.getGames().remove(ownedGameToBeUnmarked);
         var ownedGameUnmarked = ownedGameToBeUnmarked.removeFavourite();
-        this.getGames().remove(ownedGameUnmarked);
+        this.getGames().add(ownedGameUnmarked);
     }
 
     private OwnedGame findOwnedGameByGameId(GameId gameId) {

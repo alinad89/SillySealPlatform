@@ -4,8 +4,12 @@ import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.platform.adapter.in.request.AddGameToGameLibraryRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeFavouriteStatusRequest;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
+import be.kdg.sillysealplatform.platform.port.in.AddGameToFavouriteUseCase;
 import be.kdg.sillysealplatform.platform.port.in.AddGameToGameLibraryUseCase;
+import be.kdg.sillysealplatform.platform.port.in.RemoveGameFromFavouriteUseCase;
+import be.kdg.sillysealplatform.platform.port.in.command.AddGameToFavouriteCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.AddGameToGameLibraryCommand;
+import be.kdg.sillysealplatform.platform.port.in.command.RemoveGameFromFavouriteCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -19,6 +23,8 @@ import java.util.UUID;
 public class GameLibraryController {
 
     private final AddGameToGameLibraryUseCase addGameToGameLibraryUseCase;
+    private final AddGameToFavouriteUseCase addGameToFavouriteUseCase;
+    private final RemoveGameFromFavouriteUseCase removeGameFromFavouriteUseCase;
 
     @PatchMapping("/me/games")
     public ResponseEntity<Void> addGame(@AuthenticationPrincipal CustomPrincipal principal,
@@ -30,8 +36,15 @@ public class GameLibraryController {
 
     @PatchMapping("/me/games/{gameId}")
     public ResponseEntity<Void> changeFavouriteStatus(@AuthenticationPrincipal CustomPrincipal principal,
-                                                   @PathVariable UUID gameId,
+                                                   @PathVariable String gameId,
                                                    @RequestBody ChangeFavouriteStatusRequest request) {
-
+        switch (request.action()) {
+            case MARK_AS_FAVOURITE -> addGameToFavouriteUseCase.handle(new AddGameToFavouriteCommand(
+                    new GameId(UUID.fromString(gameId)),principal.subjectId()));
+            case REMOVE_FROM_FAVOURITE -> removeGameFromFavouriteUseCase.handle(new RemoveGameFromFavouriteCommand(
+                    new GameId(UUID.fromString(gameId)),principal.subjectId()
+            ));
+        }
+        return ResponseEntity.noContent().build();
     }
 }
