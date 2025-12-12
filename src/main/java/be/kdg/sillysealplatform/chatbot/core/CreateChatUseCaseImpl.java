@@ -6,11 +6,13 @@ import be.kdg.sillysealplatform.chatbot.port.in.command.CreateChatCommand;
 import be.kdg.sillysealplatform.chatbot.port.out.SaveChatPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class CreateChatUseCaseImpl implements CreateChatUseCase {
     private final List<SaveChatPort> saveChatPort;
 
