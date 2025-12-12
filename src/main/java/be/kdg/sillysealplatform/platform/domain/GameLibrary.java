@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.platform.domain;
 
+import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
 import be.kdg.sillysealplatform.platform.domain.value.OwnedGame;
 import lombok.Getter;
@@ -28,5 +29,10 @@ public class GameLibrary {
 
     public static GameLibrary rehydrate(GameLibraryId id, List<OwnedGame> games) {
         return new GameLibrary(id, games);
+    }
+
+    public void addGame(Game game) {
+        var convertedGame = new OwnedGame(game,false,new ArrayList<>());
+        games.add(convertedGame);
     }
 }
