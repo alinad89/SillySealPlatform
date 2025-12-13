@@ -1,5 +1,8 @@
 package be.kdg.sillysealplatform.platform.domain;
 
+import be.kdg.sillysealplatform.platform.domain.exceptions.GameIsNotPresentInLibrary;
+import be.kdg.sillysealplatform.platform.domain.value.Game;
+import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
 import be.kdg.sillysealplatform.platform.domain.value.OwnedGame;
 import lombok.Getter;
@@ -28,5 +31,42 @@ public class GameLibrary {
 
     public static GameLibrary rehydrate(GameLibraryId id, List<OwnedGame> games) {
         return new GameLibrary(id, games);
+    }
+
+    public void addGame(Game game) {
+        var convertedGame = new OwnedGame(game,false,new ArrayList<>());
+        this.getGames().add(convertedGame);
+    }
+
+    public void addGameToFavourites(GameId gameId) {
+        var ownedGameToBeMarked = findOwnedGameByGameId(gameId);
+        this.getGames().remove(ownedGameToBeMarked);
+        var ownedGameMarkedAsFavourite = ownedGameToBeMarked.markAsFavourite();
+        this.getGames().add(ownedGameMarkedAsFavourite);
+    }
+
+    public void removeGameFromFavourites(GameId gameId) {
+        var ownedGameToBeUnmarked = findOwnedGameByGameId(gameId);
+        this.getGames().remove(ownedGameToBeUnmarked);
+        var ownedGameUnmarked = ownedGameToBeUnmarked.removeFavourite();
+        this.getGames().add(ownedGameUnmarked);
+    }
+
+    private OwnedGame findOwnedGameByGameId(GameId gameId) {
+        return this.getGames()
+                .stream()
+                .filter(g -> g.game().id().equals(gameId))
+                .findFirst()
+                .orElseThrow(() -> new GameIsNotPresentInLibrary("This user doesn't own this game to mark it as favourite"));
+    }
+
+    public void unlockAchievement(GameId gameId, String achievementKey) {
+        var ownedGame = findOwnedGameByGameId(gameId);
+        var achievement = ownedGame.game().achievements()
+                .stream()
+                .filter(a -> a.name().equals(achievementKey))
+                .findFirst()
+                .orElseThrow();
+        ownedGame.achievementsObtained().add(achievement.id());
     }
 }

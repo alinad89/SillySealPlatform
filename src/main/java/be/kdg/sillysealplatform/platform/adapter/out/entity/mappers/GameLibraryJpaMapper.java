@@ -6,6 +6,7 @@ import be.kdg.sillysealplatform.platform.domain.GameLibrary;
 import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 
 public final class GameLibraryJpaMapper {
 
@@ -38,12 +39,10 @@ public final class GameLibraryJpaMapper {
                     .toList()
                 : new ArrayList<OwnedGameJpaEntity>();
 
-        var entity = new GameLibraryJpaEntity(
+        var games = new HashSet<>(gameList);
+        return new GameLibraryJpaEntity(
                 gameLibrary.getId() != null ? gameLibrary.getId().id() : null,
-                new ArrayList<>()
+                games
         );
-
-        entity.getGames().addAll(gameList);
-        return entity;
     }
 }
