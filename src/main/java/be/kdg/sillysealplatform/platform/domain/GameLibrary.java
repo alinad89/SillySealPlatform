@@ -59,4 +59,14 @@ public class GameLibrary {
                 .findFirst()
                 .orElseThrow(() -> new GameIsNotPresentInLibrary("This user doesn't own this game to mark it as favourite"));
     }
+
+    public void unlockAchievement(GameId gameId, String achievementKey) {
+        var ownedGame = findOwnedGameByGameId(gameId);
+        var achievement = ownedGame.game().achievements()
+                .stream()
+                .filter(a -> a.name().equals(achievementKey))
+                .findFirst()
+                .orElseThrow();
+        ownedGame.achievementsObtained().add(achievement.id());
+    }
 }

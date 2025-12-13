@@ -1,8 +1,11 @@
 package be.kdg.sillysealplatform.platform.port.in.command;
 
+import be.kdg.sillysealplatform.platform.domain.value.AchievementId;
+import be.kdg.sillysealplatform.platform.domain.value.GameId;
+
 public record UnlockAchievementCommand(
         String achievementKey,
         String subjectId,
-        String gameId
+        GameId gameId
 ) {
 }
