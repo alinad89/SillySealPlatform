@@ -1,5 +1,7 @@
 package be.kdg.sillysealplatform.platform.adapter.in;
 
+import be.kdg.sillysealplatform.platform.port.in.query.FindPlatformGameQuery;
+import be.kdg.sillysealplatform.platform.port.in.query.FindPlatformGamesQuery;
 import lombok.RequiredArgsConstructor;
 import be.kdg.sillysealplatform.platform.adapter.in.response.PlatformGameDetailsResponse;
 import be.kdg.sillysealplatform.platform.adapter.in.response.PlatformGameListItemResponse;
@@ -30,7 +32,7 @@ public class PlatformGameController {
             @RequestParam(value = "searchQuery", required = false) String searchQuery,
             @RequestParam(value = "filterBy", required = false) List<GameTags> filterBy
     ) {
-        var games = listPlatformGamesQuery.list(searchQuery, filterBy);
+        var games = listPlatformGamesQuery.list(new FindPlatformGamesQuery(searchQuery, filterBy));
 
         var response = games.stream()
                 .map(PlatformGameListItemResponse::fromDomain)
@@ -48,7 +50,7 @@ public class PlatformGameController {
             @PathVariable("id") String id
     ) {
         GameId gameId = new GameId(UUID.fromString(id));
-        var game = getPlatformGameQuery.get(gameId);
+        var game = getPlatformGameQuery.get(new FindPlatformGameQuery(gameId));
 
         return ResponseEntity.ok(PlatformGameDetailsResponse.fromDomain(game));
     }
