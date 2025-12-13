@@ -686,13 +686,11 @@ Get my game library
 - **Response body:**
 
 ```json
-{
-	games: [
+[
 		{
 			game:
 				{
 				  "id": "String",
-				  "key": "String",
 				  "name": "String",
 				  "description": "String",
 				  "thumbnailUrl": "String",
@@ -709,13 +707,11 @@ Get my game library
 						  instructions: String,
 						  achievementsObtained:boolean
 					  }
-				  ],
-				  "url": "String"
+				  ]
 				},
 			favourite: boolean
 		}
-	]
-}
+]
 ```
 
 - **Possible error codes:** `401`, `403`, `500`
