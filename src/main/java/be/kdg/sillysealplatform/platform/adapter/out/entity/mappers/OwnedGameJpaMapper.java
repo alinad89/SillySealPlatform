@@ -5,6 +5,7 @@ import be.kdg.sillysealplatform.platform.domain.value.AchievementId;
 import be.kdg.sillysealplatform.platform.domain.value.OwnedGame;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.UUID;
 
 public final class OwnedGameJpaMapper {
@@ -43,7 +44,7 @@ public final class OwnedGameJpaMapper {
                 null,
                 GameProjectionJpaMapper.toJpa(ownedGame.game()),
                 ownedGame.favourite(),
-                new ArrayList<>(achievements)
+                new HashSet<>(achievements)
         );
     }
 }

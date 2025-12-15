@@ -22,6 +22,7 @@ public class RabbitMQSetup {
     public static final String LOBBY_READY_PVP_QUEUE = "lobby.ready.pvp";
     public static final String LOBBY_READY_PVE_QUEUE = "lobby.ready.pve";
 
+    public static final String ACHIEVEMENT_UNLOCKED_QUEUE = "achievement.unlocked";
 
     // ---
 
@@ -82,6 +83,11 @@ public class RabbitMQSetup {
                 .to(mainExchange)
                 .with("developer.game.backend.uploaded.v1");
     }
+    @Bean
+    public Queue achievementUnlockedQueue() {
+        return QueueBuilder.durable(ACHIEVEMENT_UNLOCKED_QUEUE).build();
+    }
+
 
 
     @Bean
@@ -177,4 +183,12 @@ public class RabbitMQSetup {
                 .to(chessGameExchange)
                 .with("game.#");
     }
+
+    @Bean
+    public Binding achievementUnlockedBinding(TopicExchange mainExchange, Queue achievementUnlockedQueue) {
+        return BindingBuilder.bind(achievementUnlockedQueue)
+                .to(mainExchange)
+                .with("platform.achievement.unlocked.v1");
+    }
+
 }
