@@ -1,12 +1,14 @@
 package be.kdg.sillysealplatform.platform.adapter.out.entity.mappers;
 
 import be.kdg.sillysealplatform.platform.adapter.out.entity.GameHistoryJpaEntity;
+import be.kdg.sillysealplatform.platform.adapter.out.entity.GameSessionJpaEntity;
 import be.kdg.sillysealplatform.platform.domain.GameHistory;
 import be.kdg.sillysealplatform.platform.domain.value.GameHistoryId;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public final class GameHistoryJpaMapper {
@@ -40,9 +42,9 @@ public final class GameHistoryJpaMapper {
                 new HashSet<>()
         );
 
-        var mappedSessions = history.getSessions() != null
+        Set<GameSessionJpaEntity> mappedSessions = history.getSessions() != null
                 ? history.getSessions().stream()
-                    .map(session -> GameSessionJpaMapper.toJpa(session, historyEntity))
+                    .map(GameSessionJpaMapper::toJpa)
                     .collect(Collectors.toSet())
                 : new HashSet<>();
 

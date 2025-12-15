@@ -22,7 +22,7 @@ public final class GameSessionJpaMapper {
         );
     }
 
-    public static GameSessionJpaEntity toJpa(GameSession session, GameHistoryJpaEntity history) {
+    public static GameSessionJpaEntity toJpa(GameSession session) {
         if (session == null) {
             return null;
         }
@@ -30,8 +30,7 @@ public final class GameSessionJpaMapper {
         var mapped = new GameSessionJpaEntity(
                 session.getId() != null ? session.getId().id() : null,
                 session.getDate(),
-                session.getResult(),
-                history
+                session.getResult()
         );
         return mapped;
     }

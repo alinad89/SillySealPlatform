@@ -14,9 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.notNullValue;
@@ -108,12 +106,12 @@ class PlatformGameControllerIntegrationTest {
                 "Rules",
                 "Short description",
                 "1.0.0",
-                new ArrayList<>(tags),
+                new HashSet<>(tags),
                 "https://example.com/play",
                 "https://example.com/thumb.png",
                 "https://example.com/cover.png",
                 false,
-                new ArrayList<>(achievements)
+                new HashSet<>(achievements)
         );
         return gameProjectionJpaRepository.saveAndFlush(entity);
     }

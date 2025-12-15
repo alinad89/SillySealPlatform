@@ -16,4 +16,13 @@ public interface GameHistoryJpaRepository extends JpaRepository<GameHistoryJpaEn
     @EntityGraph(attributePaths = "sessions")
     @Query("select gh from GameHistoryJpaEntity gh join gh.sessions s where s.id = :sessionId")
     Optional<GameHistoryJpaEntity> findBySessionId(@Param("sessionId") UUID sessionId);
+
+    @EntityGraph(attributePaths = "sessions")
+    @Query("select gh from GameHistoryJpaEntity gh where gh.id = :id")
+    Optional<GameHistoryJpaEntity> findWithSessionsById(@Param("id") UUID id);
+
+    @EntityGraph(attributePaths = "sessions")
+    @Query("select gh from GameHistoryJpaEntity gh where gh.id = (" +
+            "select og.gameHistoryId from OwnedGameJpaEntity og where og.game.id = :gameId)")
+    Optional<GameHistoryJpaEntity> findByGameId(@Param("gameId") UUID gameId);
 }

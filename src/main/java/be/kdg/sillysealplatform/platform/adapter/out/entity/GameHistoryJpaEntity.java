@@ -23,6 +23,6 @@ public class GameHistoryJpaEntity {
     @Id
     private UUID id;
 
-    @OneToMany(mappedBy = "history", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<GameSessionJpaEntity> sessions = new HashSet<>();
 }
