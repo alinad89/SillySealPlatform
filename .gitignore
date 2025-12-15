@@ -35,3 +35,8 @@ out/
 
 ### VS Code ###
 .vscode/
+rabbitmq
+idp_mysql_data
+thumbnail.png
+.env
+Archive.zip
