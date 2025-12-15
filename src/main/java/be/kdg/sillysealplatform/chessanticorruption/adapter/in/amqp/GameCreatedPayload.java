@@ -1,12 +1,18 @@
 package be.kdg.sillysealplatform.chessanticorruption.adapter.in.amqp;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public record GameCreatedPayload(
-        String gameId,
-        String whitePlayer,
-        String blackPlayer,
-        String currentFen,
-        String status,
-        String messageType,
-        String timestamp
+        @JsonProperty("gameId") String gameId,
+        @JsonProperty("whitePlayerId") String whitePlayerId,
+        @JsonProperty("whitePlayerName") String whitePlayerName,
+        @JsonProperty("blackPlayerId") String blackPlayerId,
+        @JsonProperty("blackPlayerName") String blackPlayerName,
+        @JsonProperty("whitePlayer") String whitePlayer, // fallback for old payload shape
+        @JsonProperty("blackPlayer") String blackPlayer, // fallback for old payload shape
+        @JsonProperty("currentFen") String currentFen,
+        @JsonProperty("status") String status,
+        @JsonProperty("messageType") String messageType,
+        @JsonProperty("timestamp") String timestamp
 ) {
 }

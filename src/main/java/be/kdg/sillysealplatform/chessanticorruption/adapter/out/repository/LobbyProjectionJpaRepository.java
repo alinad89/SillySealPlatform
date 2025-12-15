@@ -22,4 +22,6 @@ public interface LobbyProjectionJpaRepository extends JpaRepository<LobbyProject
             @Param("playerId1") UUID playerId1,
             @Param("playerId2") UUID playerId2
     );
+
+    Optional<LobbyProjectionJpaEntity> findByExternalGameSessionId(String externalGameSessionId);
 }

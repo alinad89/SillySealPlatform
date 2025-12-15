@@ -20,6 +20,7 @@ public final class GameFactory {
             String backendBundleUrl,
             DeveloperId developerId
     ) {
+        boolean isExternal = backendBundleUrl == null || backendBundleUrl.isEmpty();
         return new Game(
                 name,
                 description,
@@ -32,7 +33,7 @@ public final class GameFactory {
                 coverImageUrl,
                 backendBundleUrl,
                 developerId,
-                false
+                isExternal
         );
     }
     public static Game registerWithAchievements(

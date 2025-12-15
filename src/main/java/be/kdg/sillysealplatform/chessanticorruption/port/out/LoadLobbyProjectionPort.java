@@ -7,4 +7,5 @@ import java.util.UUID;
 public interface LoadLobbyProjectionPort {
 
     Optional<LobbyProjection> findByPlayerIds(UUID playerId1, UUID playerId2);
+    Optional<LobbyProjection> findBySessionId(UUID sessionId);
 }

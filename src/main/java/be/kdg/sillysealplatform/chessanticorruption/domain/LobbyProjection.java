@@ -24,6 +24,10 @@ public class LobbyProjection {
         }
     }
 
+    public void setExternalGameSessionId(String externalGameSessionId) {
+        this.externalGameSessionId = externalGameSessionId;
+    }
+
     public void addDomainEvent(DomainEvent event) {
         this.domainEvents.add(event);
     }

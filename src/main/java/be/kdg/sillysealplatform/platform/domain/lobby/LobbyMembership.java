@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.platform.domain.lobby;
 
 import be.kdg.sillysealplatform.common.events.DomainEvent;
+import be.kdg.sillysealplatform.common.events.platform.GameSessionCreatedEvent;
 import be.kdg.sillysealplatform.platform.domain.Player;
 import be.kdg.sillysealplatform.platform.domain.exceptions.PlayerAlreadyInLobbyException;
 import be.kdg.sillysealplatform.platform.domain.exceptions.SessionIsNotReadyException;
@@ -10,6 +11,7 @@ import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Getter
 public class LobbyMembership {
@@ -79,6 +81,7 @@ public class LobbyMembership {
         this.lobby.markAsInGame();
         this.link = GAME_GATEWAY_DEFAULT_PATH +
                 this.lobby.getGame().id().id().toString() + "/sessions/" + sessionId;
+        registerEvent(new GameSessionCreatedEvent(link, this.lobby.getId().id()) );
     }
 
     public String getSession() {
@@ -104,7 +107,7 @@ public class LobbyMembership {
 
     public List<DomainEvent> pullEvents() {
         List<DomainEvent> copy = List.copyOf(events);
-        events.clear();
+//        events.clear();
         return copy;
     }
 }

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -40,12 +41,15 @@ public class ChatEntity {
     public static class MessageEmbeddable {
         private boolean aiMessage;
 
-        @Column(length = 2000)
+        @Column(length = 10000)
         private String content;
 
-        public MessageEmbeddable(boolean aiMessage, String content) {
+        private LocalDateTime time;
+
+        public MessageEmbeddable(boolean aiMessage, String content, LocalDateTime time) {
             this.aiMessage = aiMessage;
             this.content = content;
+            this.time = time;
         }
     }
 }

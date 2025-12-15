@@ -8,10 +8,12 @@ import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
 import be.kdg.sillysealplatform.platform.port.out.LoadLobbyMembershipPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+@Order(2)
 @Component
 @RequiredArgsConstructor
 public class LobbyMembershipJpaAdapter implements LoadLobbyMembershipPort, SaveLobbyMembershipPort {

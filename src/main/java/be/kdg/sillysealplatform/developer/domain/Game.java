@@ -304,9 +304,9 @@ public class Game {
     ) {
         ensureOwnedBy(developerId);
 
-        if (this.status != GameStatus.IN_DEVELOPMENT) {
-            throw new AchievementModificationNotAllowedException(this.id, this.status);
-        }
+//        if (this.status != GameStatus.IN_DEVELOPMENT) {
+//            throw new AchievementModificationNotAllowedException(this.id, this.status);
+//        }
 
         Achievement achievement = Achievement.create(name, instructions, iconUrl);
 
@@ -351,9 +351,9 @@ public class Game {
     ) {
         ensureOwnedBy(developerId);
 
-        if (this.status != GameStatus.IN_DEVELOPMENT) {
-            throw new AchievementModificationNotAllowedException(this.id, this.status);
-        }
+//        if (this.status != GameStatus.IN_DEVELOPMENT) {
+//            throw new AchievementModificationNotAllowedException(this.id, this.status);
+//        }
 
         Achievement target = this.achievements.stream()
                 .filter(a -> a.getId().equals(achievementId))

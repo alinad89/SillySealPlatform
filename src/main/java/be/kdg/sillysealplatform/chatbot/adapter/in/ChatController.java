@@ -71,6 +71,7 @@ public class ChatController {
         UserId userId = toUserId(principal);
         Chat chat = getChatQuery.handle(new GetChatContentQuery(userId, new ChatId(id)));
         return ResponseEntity.status(HttpStatus.OK).body(new ChatContentResponse(
+                chat.getChatId().id().toString(),
                 chat.getChatName(),
                 chat.getMessages().stream().map(m -> new MessageResponse(
                         m.content(), m.aiMessage()
