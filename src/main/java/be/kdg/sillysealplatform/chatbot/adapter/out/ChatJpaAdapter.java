@@ -3,6 +3,7 @@ package be.kdg.sillysealplatform.chatbot.adapter.out;
 import be.kdg.sillysealplatform.chatbot.adapter.out.mapper.ChatMapper;
 import be.kdg.sillysealplatform.chatbot.adapter.out.repository.ChatRepository;
 import be.kdg.sillysealplatform.chatbot.adapter.out.repository.UserRepository;
+import be.kdg.sillysealplatform.chatbot.adapter.out.entity.UserEntity;
 import be.kdg.sillysealplatform.chatbot.domain.Chat;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
@@ -22,7 +23,9 @@ public class ChatJpaAdapter implements SaveChatPort, LoadChatPort {
 
     @Override
     public Chat save(Chat chat) {
-        var userEntity = userRepository.findById(chat.getUser().id()).orElseThrow();
+        // TODO: remove this, and add a functionality for adding a projection
+        var userEntity = userRepository.findById(chat.getUser().id())
+                .orElseThrow(() -> new IllegalStateException("Chatbot user %s not found; register the user before creating chats".formatted(chat.getUser().id())));
         var chatEntity = chatRepository.save(ChatMapper.toJpa(chat,userEntity));
         return ChatMapper.fromJpa(chatEntity);
     }

@@ -13,7 +13,9 @@ public class RabbitMQSetup {
     public static final String DEFAULT_GAME_APPROVED_QUEUE = "game.approved";
 
     // Chatbot BC
+    public static final String USER_MESSAGE_SENT_QUEUE = "user.message.sent";
     public static final String CHATBOT_MESSAGE_SENT_QUEUE = "chatbot.message.sent";
+    public static final String PLATFORM_INFO_SENT_QUEUE = "platform.info.sent";
     // ---
 
     // Platform BC
@@ -29,10 +31,17 @@ public class RabbitMQSetup {
     // === CHESS STUFF ===
     public static final String DEFAULT_CHESS_GAME_EXCHANGE = "gameExchange";
     // Chess game README exposes a test queue bound to all routing keys
-    public static final String DEFAULT_CHESS_GAME_QUEUE = "test.queue";
+    public static final String DEFAULT_GAME_REGISTERED_QUEUE = "test.queue";
     public static final String GAME_REGISTERED_ROUTING_KEY = "game.registered";
 
     public static final String DEFAULT_CHESS_GAME_EVENTS_QUEUE = "chess.acl.game.events";
+    // Chess game uses routing keys: game.created, game.player.names.updated, game.ended
+    // Use game.# to match all game-related events (# matches zero or more words)
+
+    // === CHESS STUFF ===
+    // Chess game README exposes a test queue bound to all routing keys
+    public static final String DEFAULT_CHESS_GAME_QUEUE = "test.queue";
+
     // Chess game uses routing keys: game.created, game.player.names.updated, game.ended
     // Use game.# to match all game-related events (# matches zero or more words)
     public static final String GAME_EVENTS_ROUTING_KEY = "game.#";
@@ -53,8 +62,18 @@ public class RabbitMQSetup {
 
 
     @Bean
+    public Queue userMessageSentQueue() {
+        return QueueBuilder.durable(USER_MESSAGE_SENT_QUEUE).build();
+    }
+
+    @Bean
     public Queue chatbotMessageSentQueue() {
         return QueueBuilder.durable(CHATBOT_MESSAGE_SENT_QUEUE).build();
+    }
+
+    @Bean
+    public Queue platformInfoSentQueue() {
+        return QueueBuilder.durable(PLATFORM_INFO_SENT_QUEUE).build();
     }
 
     @Bean
@@ -91,10 +110,24 @@ public class RabbitMQSetup {
 
 
     @Bean
+    public Binding userMessageSentBinding(TopicExchange mainExchange, Queue userMessageSentQueue) {
+        return BindingBuilder.bind(userMessageSentQueue)
+                .to(mainExchange)
+                .with("chatbot.user.message.sent.v1");
+    }
+
+    @Bean
     public Binding chatbotMessageSentBinding(TopicExchange mainExchange, Queue chatbotMessageSentQueue) {
         return BindingBuilder.bind(chatbotMessageSentQueue)
                 .to(mainExchange)
                 .with("chatbot.chatbot.message.sent.v1");
+    }
+
+    @Bean
+    public Binding platformInfoSentBinding(TopicExchange mainExchange, Queue platformInfoSentQueue) {
+        return BindingBuilder.bind(platformInfoSentQueue)
+                .to(mainExchange)
+                .with("chatbot.platform.info.sent.v1");
     }
 
     @Bean
@@ -124,6 +157,14 @@ public class RabbitMQSetup {
                 .to(mainExchange)
                 .with("platform.lobby.ready.pve.v1");
     }
+
+    // ===== CHESS GAME ===== //
+    // The chess game exposes a TopicExchange called "gameExchange"
+    // We don't create it, we just declare it to ensure it exists
+
+
+
+
 
     // ===== CHESS GAME ===== //
     // The chess game exposes a TopicExchange called "gameExchange"
