@@ -6,6 +6,8 @@ import be.kdg.sillysealplatform.chatbot.adapter.in.response.ChatContentResponse;
 import be.kdg.sillysealplatform.chatbot.adapter.in.response.ChatIdResponse;
 import be.kdg.sillysealplatform.chatbot.adapter.in.response.GeneralChatResponse;
 import be.kdg.sillysealplatform.chatbot.adapter.in.response.MessageResponse;
+import be.kdg.sillysealplatform.chatbot.adapter.out.dto.RagVaultAddResponse;
+import be.kdg.sillysealplatform.chatbot.adapter.out.dto.RagVaultContentResponse;
 import be.kdg.sillysealplatform.chatbot.domain.Chat;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
@@ -18,9 +20,14 @@ import be.kdg.sillysealplatform.chatbot.port.in.command.PostMessageCommand;
 import be.kdg.sillysealplatform.chatbot.port.in.queries.GetChatContentQuery;
 import be.kdg.sillysealplatform.chatbot.port.in.queries.GetChatsOfUserQuery;
 import be.kdg.sillysealplatform.config.CustomPrincipal;
+import be.kdg.sillysealplatform.developer.adapters.in.dto.request.AddRagContentRequest;
+import be.kdg.sillysealplatform.chatbot.port.in.AddRagVaultContentUseCase;
+import be.kdg.sillysealplatform.chatbot.port.in.GetRagVaultContentUseCase;
+import be.kdg.sillysealplatform.chatbot.port.in.command.AddRagContentCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,6 +43,8 @@ public class ChatController {
     private final PostMessageUseCase postMessageUseCase;
     private final GetChatsQuery getChatsQuery;
     private final GetChatQuery getChatQuery;
+    private final GetRagVaultContentUseCase getRagVaultContentUseCase;
+    private final AddRagVaultContentUseCase addRagVaultContentUseCase;
 
     @PostMapping
     public ResponseEntity<ChatIdResponse> createChat(@AuthenticationPrincipal CustomPrincipal principal,
@@ -79,6 +88,20 @@ public class ChatController {
         ));
     }
 
+    @GetMapping("/rag-vault")
+    @PreAuthorize("hasAuthority('admin')")
+    public ResponseEntity<RagVaultContentResponse> getRagVaultContent() {
+        RagVaultContentResponse response = getRagVaultContentUseCase.getVaultContent();
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/rag-vault")
+    @PreAuthorize("hasAuthority('admin')")
+    public ResponseEntity<RagVaultAddResponse> addRagVaultContent(@RequestBody AddRagContentRequest request) {
+        AddRagContentCommand command = new AddRagContentCommand(request.content(), request.autoChunk());
+        RagVaultAddResponse response = addRagVaultContentUseCase.addContent(command);
+        return ResponseEntity.ok(response);
+    }
     private UserId toUserId(CustomPrincipal principal) {
         return new UserId(UUID.fromString(principal.subjectId()));
     }
