@@ -23,7 +23,9 @@ public class RabbitMQSetup {
     public static final String GAME_ENDED_QUEUE = "game.ended";
     public static final String LOBBY_READY_PVP_QUEUE = "lobby.ready.pvp";
     public static final String LOBBY_READY_PVE_QUEUE = "lobby.ready.pve";
+
     public static final String ACHIEVEMENT_UNLOCKED_QUEUE = "achievement.unlocked";
+
     // ---
 
     // === CHESS STUFF ===
@@ -33,6 +35,13 @@ public class RabbitMQSetup {
     public static final String GAME_REGISTERED_ROUTING_KEY = "game.registered";
 
     public static final String DEFAULT_CHESS_GAME_EVENTS_QUEUE = "chess.acl.game.events";
+    // Chess game uses routing keys: game.created, game.player.names.updated, game.ended
+    // Use game.# to match all game-related events (# matches zero or more words)
+
+    // === CHESS STUFF ===
+    // Chess game README exposes a test queue bound to all routing keys
+    public static final String DEFAULT_CHESS_GAME_QUEUE = "test.queue";
+
     // Chess game uses routing keys: game.created, game.player.names.updated, game.ended
     // Use game.# to match all game-related events (# matches zero or more words)
     public static final String GAME_EVENTS_ROUTING_KEY = "game.#";
@@ -152,6 +161,14 @@ public class RabbitMQSetup {
     // ===== CHESS GAME ===== //
     // The chess game exposes a TopicExchange called "gameExchange"
     // We don't create it, we just declare it to ensure it exists
+
+
+
+
+
+    // ===== CHESS GAME ===== //
+    // The chess game exposes a TopicExchange called "gameExchange"
+    // We don't create it, we just declare it to ensure it exists
     @Bean
     public TopicExchange chessGameExchange(
     ) {
@@ -165,7 +182,7 @@ public class RabbitMQSetup {
     @Bean
     public Queue chessGameRegisteredQueue(
     ) {
-        return QueueBuilder.durable(DEFAULT_GAME_REGISTERED_QUEUE).build();
+        return QueueBuilder.durable(DEFAULT_CHESS_GAME_QUEUE).build();
     }
 
     // We create our own dedicated queue for game lifecycle events
@@ -207,6 +224,7 @@ public class RabbitMQSetup {
                 .to(chessGameExchange)
                 .with("game.#");
     }
+
     @Bean
     public Binding achievementUnlockedBinding(TopicExchange mainExchange, Queue achievementUnlockedQueue) {
         return BindingBuilder.bind(achievementUnlockedQueue)

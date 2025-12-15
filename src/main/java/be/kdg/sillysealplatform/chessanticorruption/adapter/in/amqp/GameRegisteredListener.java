@@ -27,7 +27,7 @@ public class GameRegisteredListener {
     }
 
     @RabbitListener(
-            queues = RabbitMQSetup.DEFAULT_GAME_REGISTERED_QUEUE
+            queues = RabbitMQSetup.DEFAULT_CHESS_GAME_QUEUE
     )
     public void onMessage(GameRegisteredPayload payload) {
         // The test.queue receives ALL messages from the chess game exchange

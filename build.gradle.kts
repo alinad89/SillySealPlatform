@@ -61,6 +61,10 @@ dependencies {
     //keycloak admin
     implementation("org.keycloak:keycloak-admin-client:26.0.3")
 
+    // Testcontainers
+    testImplementation("org.testcontainers:junit-jupiter")
+    testImplementation("org.testcontainers:postgresql")
+
 }
 
 dependencyManagement {

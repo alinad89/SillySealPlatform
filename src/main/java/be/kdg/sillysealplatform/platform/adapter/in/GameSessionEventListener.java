@@ -24,11 +24,9 @@ public class GameSessionEventListener {
        queues = {GAME_STARTED_QUEUE}
     )
     public void on(GameStartedEvent event) {
-        System.out.println("frog-start");
         projector.project(new ProjectGameStartedCommand(
                 event.sessionId(), LobbyId.of(event.lobbyId())
         ));
-        System.out.println("frog-end");
     }
 
     @RabbitListener(

@@ -119,7 +119,7 @@ class GameRegistrationIntegrationTest {
         assertEquals("Awesome Game", savedGame.getName());
         assertEquals("A really awesome game with great gameplay", savedGame.getDescription());
         assertEquals("1.0.0", savedGame.getVersion());
-        assertEquals(GameStatus.IN_DEVELOPMENT, savedGame.getStatus());
+        assertEquals(GameStatus.ONLINE, savedGame.getStatus());
         assertEquals(developer.getId(), savedGame.getDeveloperId());
         assertEquals("https://game-url.com/play", savedGame.getUrl());
         assertNull(savedGame.getBackendBundleUrl());
