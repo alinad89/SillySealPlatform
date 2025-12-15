@@ -92,10 +92,16 @@ public class LobbyMembership {
     }
 
     public void finishSession() {
-        //TODO: Add to game history
         this.lobby = null;
         this.link = null;
         this.otherParticipants = new ArrayList<>();
+    }
+
+    public void setLobbyToPveMode() {
+        this.lobby.setPveMode();
+    }
+    public void setLobbyToPvpMode() {
+        this.lobby.setPvpMode();
     }
 
 

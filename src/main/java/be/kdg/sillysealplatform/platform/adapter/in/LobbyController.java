@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.platform.adapter.in;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
+import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeLobbyModeRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeLobbyStatusRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.CreateLobbyRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.dto.LobbyStatusChangeAction;
@@ -67,5 +68,16 @@ public class LobbyController {
             startGameUseCase.handle(new StartGameCommand(user.subjectId()));
         }
         return ResponseEntity.accepted().build();
+    }
+
+    @PatchMapping("/me/with-ai")
+    public ResponseEntity<Void> changeGameMode(@AuthenticationPrincipal CustomPrincipal user,
+                                               @RequestBody ChangeLobbyModeRequest request) {
+        if (request.withAi()) {
+
+        } else {
+
+        }
+        return ResponseEntity.noContent().build();
     }
 }

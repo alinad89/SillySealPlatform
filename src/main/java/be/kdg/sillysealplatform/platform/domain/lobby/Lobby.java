@@ -41,4 +41,11 @@ public class Lobby {
     protected void markAsInGame() {
         this.status = LobbyStatus.IN_GAME;
     }
+
+    protected void setPveMode() {
+        this.withAi = true;
+    }
+    protected void setPvpMode() {
+        this.withAi = false;
+    }
 }
