@@ -19,7 +19,7 @@ public class ChatWebSocketAdapter implements SaveChatPort {
         }
 
         var latestMessage = messages.getLast();
-        var destination = "/ws/chats/%s".formatted(chat.getChatId().id().toString());
+        var destination = "/topic/chats/%s".formatted(chat.getChatId().id().toString());
         messagingTemplate.convertAndSend(destination, latestMessage);
         return chat;
     }

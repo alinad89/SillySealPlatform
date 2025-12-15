@@ -14,7 +14,7 @@ import java.util.List;
 public class ChatMapper {
     public static Chat fromJpa(ChatEntity entity) {
         List<Message> messages = entity.getMessages().stream()
-                .map(m -> new Message(m.isAiMessage(), m.getContent()))
+                .map(m -> new Message(m.isAiMessage(), m.getContent(), m.getTime()))
                 .toList();
 
         UserEntity userEntity = entity.getUser();
@@ -34,7 +34,7 @@ public class ChatMapper {
 
     public static ChatEntity toJpa(Chat chat, UserEntity userEntity) {
         List<MessageEmbeddable> messageEmbeddables = chat.getMessages().stream()
-                .map(m -> new MessageEmbeddable(m.aiMessage(), m.content()))
+                .map(m -> new MessageEmbeddable(m.aiMessage(), m.content(), m.time()))
                 .toList();
 
 
