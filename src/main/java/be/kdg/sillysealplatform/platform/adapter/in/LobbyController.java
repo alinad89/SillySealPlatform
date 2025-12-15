@@ -11,11 +11,10 @@ import be.kdg.sillysealplatform.platform.adapter.in.response.ParticipantDto;
 import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
 import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
-import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;
-import be.kdg.sillysealplatform.platform.port.in.GetMyLobbyQuery;
-import be.kdg.sillysealplatform.platform.port.in.LeaveLobbyUseCase;
-import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
+import be.kdg.sillysealplatform.platform.port.in.*;
 import be.kdg.sillysealplatform.platform.port.in.command.CreateLobbyCommand;
+import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPveCommand;
+import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPvpCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,6 +34,8 @@ public class LobbyController {
     private final StartGameUseCase startGameUseCase;
     private final GetMyLobbyQuery getMyLobbyQuery;
     private final LeaveLobbyUseCase leaveLobbyUseCase;
+    private final SetLobbyModeToPveUseCase setLobbyModeToPveUseCase;
+    private final SetLobbyModeToPvpUseCase setLobbyModeToPvpUseCase;
 
     @PostMapping
     public ResponseEntity<NewLobbyResponse> createNewLobby(@AuthenticationPrincipal CustomPrincipal user,
@@ -74,9 +75,9 @@ public class LobbyController {
     public ResponseEntity<Void> changeGameMode(@AuthenticationPrincipal CustomPrincipal user,
                                                @RequestBody ChangeLobbyModeRequest request) {
         if (request.withAi()) {
-
+            setLobbyModeToPveUseCase.handle(new SetLobbyModeToPveCommand(user.subjectId()));
         } else {
-
+            setLobbyModeToPvpUseCase.handle(new SetLobbyModeToPvpCommand(user.subjectId()));
         }
         return ResponseEntity.noContent().build();
     }
