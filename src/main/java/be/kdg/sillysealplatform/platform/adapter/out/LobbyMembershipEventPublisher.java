@@ -4,8 +4,10 @@ import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+@Order(1)
 @Component
 @RequiredArgsConstructor
 public class LobbyMembershipEventPublisher implements SaveLobbyMembershipPort {

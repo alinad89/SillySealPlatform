@@ -32,4 +32,9 @@ public class LobbyProjectionAdapter implements SaveLobbyProjectionPort, LoadLobb
     public Optional<LobbyProjection> findByPlayerIds(UUID playerId1, UUID playerId2) {
         return repository.findByPlayerIds(playerId1, playerId2).map(mapper::toDomain);
     }
+
+    @Override
+    public Optional<LobbyProjection> findBySessionId(UUID sessionId) {
+        return repository.findByExternalGameSessionId(sessionId.toString()).map(mapper::toDomain);
+    }
 }

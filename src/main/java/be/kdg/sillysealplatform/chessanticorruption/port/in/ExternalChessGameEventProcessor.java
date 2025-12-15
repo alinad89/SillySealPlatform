@@ -7,4 +7,5 @@ public interface ExternalChessGameEventProcessor {
 
     void processGameCreated(GameCreatedMessage message);
     void processGameUpdated(GameUpdatedMessage message);
+    void processGameEnded(String sessionId);
 }

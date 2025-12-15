@@ -8,11 +8,13 @@ import be.kdg.sillysealplatform.common.events.platform.GameSessionFinishedEvent;
 import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+@Order(0)
 @Component
 @RequiredArgsConstructor
 public class SessionLinkWebSocketAdapter implements SaveLobbyMembershipPort {
@@ -21,6 +23,7 @@ public class SessionLinkWebSocketAdapter implements SaveLobbyMembershipPort {
 
     private void sendSessionLink(GameSessionCreatedEvent event) {
         var link = event.sessionLink();
+
         var destination = "/topic/game-sessions/%s".formatted(event.lobbyId().toString());
         messagingTemplate.convertAndSend(destination, link);
     }
@@ -29,6 +32,7 @@ public class SessionLinkWebSocketAdapter implements SaveLobbyMembershipPort {
         var payload = new ExternalSessionPayload(event.gameUrl(),event.playerIdpId1(),event.playerIdpId2());
         var destination = "/topic/game-sessions/%s".formatted(event.lobbyId().toString());
         messagingTemplate.convertAndSend(destination, payload);
+
     }
 
     private void sendFinishSessionSignal(GameSessionFinishedEvent event) {
@@ -42,6 +46,7 @@ public class SessionLinkWebSocketAdapter implements SaveLobbyMembershipPort {
         List<DomainEventWithCatalog> events = lobbyMembership.pullEvents().stream()
                 .filter(DomainEventWithCatalog.class::isInstance)
                 .map(DomainEventWithCatalog.class::cast).toList();
+
 
         events.stream().filter(e -> e.eventCatalog()== EventCatalog.GAMEFLOW_GAME_STARTED)
                 .map(GameSessionCreatedEvent.class::cast)
