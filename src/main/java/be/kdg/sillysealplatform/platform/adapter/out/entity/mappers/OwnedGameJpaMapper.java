@@ -2,6 +2,7 @@ package be.kdg.sillysealplatform.platform.adapter.out.entity.mappers;
 
 import be.kdg.sillysealplatform.platform.adapter.out.entity.OwnedGameJpaEntity;
 import be.kdg.sillysealplatform.platform.domain.value.AchievementId;
+import be.kdg.sillysealplatform.platform.domain.value.GameHistoryId;
 import be.kdg.sillysealplatform.platform.domain.value.OwnedGame;
 
 import java.util.ArrayList;
@@ -25,7 +26,8 @@ public final class OwnedGameJpaMapper {
         return new OwnedGame(
                 GameProjectionJpaMapper.fromJpa(entity.getGame()),
                 entity.isFavourite(),
-                new ArrayList<>(achievements)
+                new ArrayList<>(achievements),
+                new GameHistoryId(entity.getGameHistoryId())
         );
     }
 
@@ -44,7 +46,8 @@ public final class OwnedGameJpaMapper {
                 null,
                 GameProjectionJpaMapper.toJpa(ownedGame.game()),
                 ownedGame.favourite(),
-                new HashSet<>(achievements)
+                new HashSet<>(achievements),
+                ownedGame.gameHistoryId().id()
         );
     }
 }

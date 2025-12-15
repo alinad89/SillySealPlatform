@@ -774,7 +774,7 @@ Join a lobby
 
 
 
-#### GET `/api/game-sessions/{id}` - get a specific finished game info
+#### GET `/api/games/{id}/game-sessions/{id}` - get a specific finished game info
 - **Auth:** JWT required
 - **Request body:** none
 - **Response:** 200
@@ -790,7 +790,7 @@ Join a lobby
 
 
 
-#### GET `/api/game-sessions` - get a list of finished games info
+#### GET `/api/games/{id}/game-sessions` - get a list of finished games info
 - **Auth:** JWT required
 - **Request body:** none
 - **Response:** 200
