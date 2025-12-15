@@ -14,7 +14,7 @@ public class ChessTestQueueFanInListener {
 
     private final ExternalChessGameListener delegate;
 
-    @RabbitListener(queues = RabbitMQSetup.DEFAULT_GAME_REGISTERED_QUEUE)
+    @RabbitListener(queues = RabbitMQSetup.DEFAULT_CHESS_GAME_QUEUE)
     public void onMessage(Map<String, Object> message) {
         log.debug("Fan-in listener received message on test.queue with keys {}", message.keySet());
         delegate.onMessage(message);

@@ -32,10 +32,7 @@ public class GameEventProjectorImpl implements GameEventProjector {
 //        });
 
         saveLobbyMembershipPorts.forEach(p -> {
-                    System.out.println("ADAPTER");
                     memberships.forEach(p::save);
-                    System.out.println(p.getClass().getName());
-                    System.out.println("HAHA");
         }
         );
     }

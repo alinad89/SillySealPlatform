@@ -28,7 +28,7 @@ public class RabbitMQSetup {
     // === CHESS STUFF ===
     public static final String DEFAULT_CHESS_GAME_EXCHANGE = "gameExchange";
     // Chess game README exposes a test queue bound to all routing keys
-    public static final String DEFAULT_GAME_REGISTERED_QUEUE = "test.queue";
+    public static final String DEFAULT_CHESS_GAME_QUEUE = "test.queue";
     public static final String GAME_REGISTERED_ROUTING_KEY = "game.registered";
 
     public static final String DEFAULT_CHESS_GAME_EVENTS_QUEUE = "chess.acl.game.events";
@@ -135,7 +135,7 @@ public class RabbitMQSetup {
     @Bean
     public Queue chessGameRegisteredQueue(
     ) {
-        return QueueBuilder.durable(DEFAULT_GAME_REGISTERED_QUEUE).build();
+        return QueueBuilder.durable(DEFAULT_CHESS_GAME_QUEUE).build();
     }
 
     // We create our own dedicated queue for game lifecycle events

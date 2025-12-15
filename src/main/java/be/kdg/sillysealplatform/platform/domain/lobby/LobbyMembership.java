@@ -75,7 +75,6 @@ public class LobbyMembership {
         var strategy = this.lobby.getGame().external() ? GameStartStrategyFactory.external() :
                 GameStartStrategyFactory.selfHosted();
         strategy.lobbyIsReady(this,this::registerEvent);
-        System.out.println("pizdet");
     }
 
     public void createSession(String sessionId) {
