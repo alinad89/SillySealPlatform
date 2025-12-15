@@ -10,8 +10,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -26,5 +26,5 @@ public class GameLibraryJpaEntity {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "library_id", nullable = false)
-    private List<OwnedGameJpaEntity> games = new ArrayList<>();
+    private Set<OwnedGameJpaEntity> games = new HashSet<>();
 }

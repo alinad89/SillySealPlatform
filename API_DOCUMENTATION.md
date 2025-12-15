@@ -686,13 +686,11 @@ Get my game library
 - **Response body:**
 
 ```json
-{
-	games: [
+[
 		{
 			game:
 				{
 				  "id": "String",
-				  "key": "String",
 				  "name": "String",
 				  "description": "String",
 				  "thumbnailUrl": "String",
@@ -709,13 +707,11 @@ Get my game library
 						  instructions: String,
 						  achievementsObtained:boolean
 					  }
-				  ],
-				  "url": "String"
+				  ]
 				},
 			favourite: boolean
 		}
-	]
-}
+]
 ```
 
 - **Possible error codes:** `401`, `403`, `500`
@@ -737,15 +733,21 @@ Add a new game to library
 - **Possible error codes:** `401`, `403`, `500`
 
 
-#### PATCH `/api/game-libraries/me/games/{id}` - add game to favourite
+#### PATCH `/api/game-libraries/me/games/{id}` - add/remove game to/from favourite
 
 Add a game to favourite
 - **Auth:** JWT required
-- **Request body:** none
+- **Request body:**
+
+```json
+{
+  "action": String
+}
+```
 - **Response:** 204
 - **Response body:** none
 - **Possible error codes:** `401`, `403`, `500`
-
+- **Possible actions:** `MARK_AS_FAVOURITE`, `REMOVE_FROM_FAVOURITE`
 
 #### POST `/api/games/{id}/purchase-session` - create purchase session
 

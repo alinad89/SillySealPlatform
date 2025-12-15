@@ -7,6 +7,7 @@ import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 
 public final class GameProjectionJpaMapper {
 
@@ -71,12 +72,12 @@ public final class GameProjectionJpaMapper {
                 game.rules(),
                 game.shortDescription(),
                 game.version(),
-                game.tags() != null ? new ArrayList<>(game.tags()) : new ArrayList<>(),
+                game.tags() != null ? new HashSet<>(game.tags()) : new HashSet<>(),
                 game.url(),
                 game.thumbnailUrl(),
                 game.coverImageUrl(),
                 game.external(),
-                new ArrayList<>(achievementEmbeddables)
+                new HashSet<>(achievementEmbeddables)
         );
     }
 }
