@@ -93,6 +93,7 @@ public class LobbyMembership {
 
     public void finishSession() {
         //TODO: Add to game history
+        this.lobby.markAsFinished();
         this.lobby = null;
         this.link = null;
         this.otherParticipants = new ArrayList<>();

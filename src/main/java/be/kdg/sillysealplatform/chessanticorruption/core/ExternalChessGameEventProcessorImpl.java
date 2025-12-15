@@ -6,6 +6,8 @@ import be.kdg.sillysealplatform.chessanticorruption.port.in.ExternalChessGameEve
 import be.kdg.sillysealplatform.chessanticorruption.port.out.LoadLobbyProjectionPort;
 import be.kdg.sillysealplatform.chessanticorruption.port.out.SaveLobbyProjectionPort;
 import be.kdg.sillysealplatform.common.events.platform.GameEndedEvent;
+import be.kdg.sillysealplatform.common.events.platform.GameResultEnumPayload;
+import be.kdg.sillysealplatform.common.events.platform.GameResultPayload;
 import be.kdg.sillysealplatform.common.events.platform.GameStartedEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -78,7 +80,7 @@ public class ExternalChessGameEventProcessorImpl implements ExternalChessGameEve
 
     @Override
     @Transactional
-    public void processGameEnded(String sessionId) {
+    public void processGameEnded(String sessionId, String winner, String blackPlayerId, String whitePlayerId) {
         log.info("Processing GameEnded for external game session: {}", sessionId);
 
         UUID sessionUuid = UUID.fromString(sessionId);
@@ -87,9 +89,34 @@ public class ExternalChessGameEventProcessorImpl implements ExternalChessGameEve
                     log.info("Found lobby {} for external game session {}, ending game",
                             lobby.getLobbyId(), sessionId);
 
+                    GameResultPayload winnerResultPayload = new GameResultPayload(
+                            whitePlayerId,GameResultEnumPayload.DRAW
+                    );
+
+                    GameResultPayload loserResultPayload = new GameResultPayload(
+                            blackPlayerId,GameResultEnumPayload.DRAW
+                    );
+                    if (winner.equals("WHITE")) {
+                        winnerResultPayload = new GameResultPayload(
+                            whitePlayerId, GameResultEnumPayload.WIN
+                        );
+                        loserResultPayload = new GameResultPayload(
+                                blackPlayerId, GameResultEnumPayload.LOSS
+                        );
+                    } if (winner.equals("BLACK")) {
+                        winnerResultPayload = new GameResultPayload(
+                                blackPlayerId, GameResultEnumPayload.WIN
+                        );
+                        loserResultPayload = new GameResultPayload(
+                                whitePlayerId, GameResultEnumPayload.LOSS
+                        );
+                    }
+
+
                     GameEndedEvent event = new GameEndedEvent(
                             sessionId,
-                            lobby.getLobbyId()
+                            lobby.getLobbyId(),
+                            List.of(winnerResultPayload,loserResultPayload)
                     );
                     lobby.addDomainEvent(event);
 

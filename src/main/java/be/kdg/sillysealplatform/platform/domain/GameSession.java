@@ -21,4 +21,12 @@ public class GameSession {
     public static GameSession rehydrate(GameSessionId id, LocalDateTime date, GameResult result) {
         return new GameSession(id, date, result);
     }
+
+    private GameSession(GameResult result) {
+        this(GameSessionId.random(), LocalDateTime.now(), result);
+    }
+
+    public static GameSession create(GameResult result) {
+        return new GameSession(result);
+    }
 }

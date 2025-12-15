@@ -2,7 +2,10 @@ package be.kdg.sillysealplatform.platform.adapter.in;
 
 import be.kdg.sillysealplatform.common.events.platform.GameEndedEvent;
 import be.kdg.sillysealplatform.common.events.platform.GameStartedEvent;
+import be.kdg.sillysealplatform.platform.domain.enums.GameResult;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyId;
+import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
+import be.kdg.sillysealplatform.platform.domain.value.SessionResult;
 import be.kdg.sillysealplatform.platform.port.in.GameEventProjector;
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameEndedCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameStartedCommand;
@@ -34,7 +37,10 @@ public class GameSessionEventListener {
     )
     public void on(GameEndedEvent event) {
         projector.project(new ProjectGameEndedCommand(
-                event.sessionId(), LobbyId.of(event.lobbyId())
+                event.sessionId(), LobbyId.of(event.lobbyId()), event.results()
+                .stream()
+                .map(r -> new SessionResult(r.playerId(), GameResult.valueOf(r.result().toString())))
+                .toList()
         ));
     }
 }

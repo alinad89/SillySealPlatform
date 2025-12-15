@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.platform.domain;
 
+import be.kdg.sillysealplatform.platform.domain.enums.GameResult;
 import be.kdg.sillysealplatform.platform.domain.exceptions.SessionNotFoundException;
 import be.kdg.sillysealplatform.platform.domain.value.GameHistoryId;
 import be.kdg.sillysealplatform.platform.domain.value.GameSessionId;
@@ -34,5 +35,9 @@ public class GameHistory {
         return sessions.stream().filter(session -> session.getId().equals(id)).findFirst().orElseThrow(
                 () -> new SessionNotFoundException("Session with this id is not found")
         );
+    }
+
+    public void addSession(GameResult result) {
+        GameSession.create(result);
     }
 }

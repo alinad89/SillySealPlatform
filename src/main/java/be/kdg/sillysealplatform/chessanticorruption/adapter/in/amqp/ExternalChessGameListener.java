@@ -67,7 +67,8 @@ public class ExternalChessGameListener {
             case "GAME_ENDED" -> {
                 GameEndedPayload payload = objectMapper.convertValue(message, GameEndedPayload.class);
                 log.info("Received GameEnded message for game: {}, winner: {}", payload.gameId(), payload.winner());
-                processor.processGameEnded(payload.gameId());
+                processor.processGameEnded(payload.gameId(), payload.winner(),payload.blackPlayerId(),
+                        payload.whitePlayerId());
             }
             case "GAME_REGISTERED" -> {
                 GameRegisteredPayload payload = objectMapper.convertValue(message, GameRegisteredPayload.class);
