@@ -109,7 +109,8 @@ public class GameController {
                 url,
                 thumbnailUrl,
                 coverImageUrl,
-                backendUrl
+                backendUrl,
+                new GamePrice(metadata.priceUnits())
         );
 
         Game game = gameUseCase.createGame(command);

@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +26,9 @@ public class GameJpaEntity {
 
     @Column(name = "developer_id", nullable = false)
     private UUID developerId;   // NEW
+
+    @Column(name = "price_units", nullable = false)
+    private BigDecimal price;
 
     @Column(nullable = false)
     private String name;

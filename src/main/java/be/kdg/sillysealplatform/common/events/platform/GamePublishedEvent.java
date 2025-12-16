@@ -19,6 +19,7 @@ public record GamePublishedEvent(
         List<AchievementEventPayload> achievements,
         String url,
         boolean external,
+        GamePricePayload price,
         LocalDateTime eventPit
 ) implements DomainEvent {
 
@@ -34,7 +35,8 @@ public record GamePublishedEvent(
             String version,
             List<AchievementEventPayload> achievements,
             String url,
-            boolean external
+            boolean external,
+            GamePricePayload price
     ) {
         this(
                 id,
@@ -49,6 +51,7 @@ public record GamePublishedEvent(
                 achievements,
                 url,
                 external,
+                price,
                 LocalDateTime.now()
         );
     }
