@@ -89,7 +89,8 @@ Option 2 - url (the game is hosted externally) + no backendFiles
   "shortDescription": "String",
   "tags": ["String"],
   "version": "String",
-  "backendFiles": "MultipartFile"
+  "backendFiles": "MultipartFile",
+  "priceUnits": "BigDecimal"
 }
 ```
 
