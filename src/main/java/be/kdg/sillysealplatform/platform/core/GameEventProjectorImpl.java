@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.adapter.out.SessionLinkWebSocketAdapter;
+import be.kdg.sillysealplatform.platform.domain.history.ResultRetrievalFilteringStrategyFactory;
 import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.port.in.GameEventProjector;
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameEndedCommand;
@@ -36,11 +37,13 @@ public class GameEventProjectorImpl implements GameEventProjector {
         List<LobbyMembership> memberships = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
         memberships.forEach(m -> {
             var loadedGameHistory = loadGameHistoryPort.loadByGameId(m.getLobby().getGame().id(), m.getMember().getId());
+            var strategy = m.getLobby().getGame().external() ?
+                    ResultRetrievalFilteringStrategyFactory.external() :
+                    ResultRetrievalFilteringStrategyFactory.selfHosted();
             loadedGameHistory.addSession(command
                     .sessionResults()
                     .stream()
-                    .filter(r ->
-                            r.playerExternalReference().equals(m.getMember().getSub())).findFirst().orElseThrow()
+                    .filter(r -> strategy.filter(r,m)).findFirst().orElseThrow()
                     .result());
             saveGameHistoryPort.save(loadedGameHistory);
         });
