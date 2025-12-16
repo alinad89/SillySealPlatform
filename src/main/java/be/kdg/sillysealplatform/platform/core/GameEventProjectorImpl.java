@@ -35,7 +35,7 @@ public class GameEventProjectorImpl implements GameEventProjector {
     public void project(ProjectGameEndedCommand command) {
         List<LobbyMembership> memberships = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
         memberships.forEach(m -> {
-            var loadedGameHistory = loadGameHistoryPort.loadByGameId(m.getLobby().getGame().id());
+            var loadedGameHistory = loadGameHistoryPort.loadByGameId(m.getLobby().getGame().id(), m.getMember().getId());
             loadedGameHistory.addSession(command
                     .sessionResults()
                     .stream()
