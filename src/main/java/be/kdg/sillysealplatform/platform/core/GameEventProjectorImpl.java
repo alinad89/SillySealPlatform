@@ -8,11 +8,13 @@ import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameEndedCommand
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameStartedCommand;
 import be.kdg.sillysealplatform.platform.port.out.*;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 @Transactional
@@ -45,6 +47,7 @@ public class GameEventProjectorImpl implements GameEventProjector {
                     .stream()
                     .filter(r -> strategy.filter(r,m)).findFirst().orElseThrow()
                     .result());
+            log.debug("Saving game history for {}", m.getMember().getId().id().toString());
             saveGameHistoryPort.save(loadedGameHistory);
         });
         memberships.forEach(LobbyMembership::finishSession);
