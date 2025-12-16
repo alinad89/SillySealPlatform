@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.platform.adapter.out;
+package be.kdg.sillysealplatform.platform.adapter.out.jpa;
 
 import be.kdg.sillysealplatform.platform.adapter.out.entity.mappers.GameLibraryJpaMapper;
 import be.kdg.sillysealplatform.platform.adapter.out.repository.GameLibraryJpaRepository;
