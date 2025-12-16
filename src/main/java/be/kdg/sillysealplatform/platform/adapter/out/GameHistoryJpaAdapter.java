@@ -6,6 +6,7 @@ import be.kdg.sillysealplatform.platform.domain.GameHistory;
 import be.kdg.sillysealplatform.platform.domain.value.GameHistoryId;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.domain.value.GameSessionId;
+import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
 import be.kdg.sillysealplatform.platform.port.out.LoadGameHistoryPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveGameHistoryPort;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Component;
 public class GameHistoryJpaAdapter implements SaveGameHistoryPort, LoadGameHistoryPort {
 
     private final GameHistoryJpaRepository gameHistoryJpaRepository;
+    private final GameLibraryJpaAdapter gameLibraryJpaAdapter;
 
     @Override
     public GameHistory save(GameHistory gameHistory) {
@@ -31,8 +33,10 @@ public class GameHistoryJpaAdapter implements SaveGameHistoryPort, LoadGameHisto
     }
 
     @Override
-    public GameHistory loadByGameId(GameId gameId) {
-        return gameHistoryJpaRepository.findByGameId(gameId.id())
+    public GameHistory loadByGameId(GameId gameId, PlayerId playerId) {
+        var loadedGameLibrary = gameLibraryJpaAdapter.loadByOwner(playerId);
+        var loadedOwnedGame = loadedGameLibrary.findOwnedGameByGameId(gameId);
+        return gameHistoryJpaRepository.findWithSessionsById(loadedOwnedGame.gameHistoryId().id())
                 .map(GameHistoryJpaMapper::fromJpa)
                 .orElseThrow();
     }

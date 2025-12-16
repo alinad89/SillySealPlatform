@@ -38,6 +38,7 @@ public class GameHistory {
     }
 
     public void addSession(GameResult result) {
-        GameSession.create(result);
+        var createdSession = GameSession.create(result);
+        this.sessions.add(createdSession);
     }
 }

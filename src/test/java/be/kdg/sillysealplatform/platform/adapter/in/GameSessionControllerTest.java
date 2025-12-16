@@ -98,7 +98,7 @@ class GameSessionControllerTest {
     void getSingleGameSession_returnsSession() throws Exception {
         var gameId = UUID.randomUUID();
         var sessionId = UUID.randomUUID();
-        var session = GameSession.rehydrate(new GameSessionId(sessionId), LocalDateTime.parse("2024-01-03T15:45:00"), GameResult.LOSE);
+        var session = GameSession.rehydrate(new GameSessionId(sessionId), LocalDateTime.parse("2024-01-03T15:45:00"), GameResult.LOSS);
 
         when(fetchGameSessionForSpecificGamePort.handle(new FetchGameSessionQuery(principal.subjectId(), new GameId(gameId), new GameSessionId(sessionId))))
                 .thenReturn(session);
@@ -107,7 +107,7 @@ class GameSessionControllerTest {
                         .with(authentication(authentication)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.date").value("2024-01-03T15:45:00"))
-                .andExpect(jsonPath("$.result").value(GameResult.LOSE.name()));
+                .andExpect(jsonPath("$.result").value(GameResult.LOSS.name()));
 
         var captor = ArgumentCaptor.forClass(FetchGameSessionQuery.class);
         verify(fetchGameSessionForSpecificGamePort).handle(captor.capture());
