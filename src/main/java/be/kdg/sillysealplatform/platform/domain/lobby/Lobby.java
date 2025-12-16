@@ -41,4 +41,7 @@ public class Lobby {
     protected void markAsInGame() {
         this.status = LobbyStatus.IN_GAME;
     }
+    protected void markAsFinished() {
+        this.status = LobbyStatus.FINISHED;
+    }
 }

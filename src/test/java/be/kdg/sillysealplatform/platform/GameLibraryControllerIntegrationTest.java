@@ -3,12 +3,7 @@ package be.kdg.sillysealplatform.platform;
 import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.platform.domain.GameLibrary;
 import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
-import be.kdg.sillysealplatform.platform.domain.value.Achievement;
-import be.kdg.sillysealplatform.platform.domain.value.AchievementId;
-import be.kdg.sillysealplatform.platform.domain.value.Game;
-import be.kdg.sillysealplatform.platform.domain.value.GameId;
-import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
-import be.kdg.sillysealplatform.platform.domain.value.OwnedGame;
+import be.kdg.sillysealplatform.platform.domain.value.*;
 import be.kdg.sillysealplatform.platform.port.in.GameLibraryQuery;
 import be.kdg.sillysealplatform.platform.port.in.query.QueryGameLibraryForUser;
 import org.junit.jupiter.api.BeforeEach;
@@ -83,7 +78,7 @@ class GameLibraryControllerIntegrationTest {
                 false
         );
 
-        var ownedGame = new OwnedGame(game, true, new ArrayList<>(List.of(achievementId)));
+        var ownedGame = new OwnedGame(game, true, new ArrayList<>(List.of(achievementId)), GameHistoryId.random());
         var gameLibrary = GameLibrary.rehydrate(GameLibraryId.random(), new ArrayList<>(List.of(ownedGame)));
 
         QueryGameLibraryForUser query = new QueryGameLibraryForUser(playerSub);

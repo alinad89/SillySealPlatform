@@ -6,6 +6,8 @@ import be.kdg.sillysealplatform.chessanticorruption.port.in.ExternalChessGameEve
 import be.kdg.sillysealplatform.chessanticorruption.port.out.LoadLobbyProjectionPort;
 import be.kdg.sillysealplatform.chessanticorruption.port.out.SaveLobbyProjectionPort;
 import be.kdg.sillysealplatform.common.events.platform.GameEndedEvent;
+import be.kdg.sillysealplatform.common.events.platform.GameResultEnumPayload;
+import be.kdg.sillysealplatform.common.events.platform.GameResultPayload;
 import be.kdg.sillysealplatform.common.events.platform.GameStartedEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -13,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
 @Service
@@ -78,18 +81,20 @@ public class ExternalChessGameEventProcessorImpl implements ExternalChessGameEve
 
     @Override
     @Transactional
-    public void processGameEnded(String sessionId) {
+    public void processGameEnded(String sessionId, String winner, String blackPlayerId, String whitePlayerId) {
         log.info("Processing GameEnded for external game session: {}", sessionId);
 
-        UUID sessionUuid = UUID.fromString(sessionId);
+        UUID sessionUuid = parseUuid(sessionId, "session ID");
         loadLobbyProjectionPort.findBySessionId(sessionUuid).ifPresentOrElse(
                 lobby -> {
                     log.info("Found lobby {} for external game session {}, ending game",
                             lobby.getLobbyId(), sessionId);
 
+                    List<GameResultPayload> results = buildResultPayloads(sessionId, winner, whitePlayerId, blackPlayerId);
                     GameEndedEvent event = new GameEndedEvent(
                             sessionId,
-                            lobby.getLobbyId()
+                            lobby.getLobbyId(),
+                            results
                     );
                     lobby.addDomainEvent(event);
 
@@ -106,11 +111,47 @@ public class ExternalChessGameEventProcessorImpl implements ExternalChessGameEve
     }
 
     private UUID parsePlayerId(String playerName) {
+        return parseUuid(playerName, "player ID");
+    }
+
+    private UUID parseUuid(String value, String fieldName) {
         try {
-            return UUID.fromString(playerName);
+            return UUID.fromString(value);
         } catch (IllegalArgumentException e) {
-            log.error("Failed to parse player ID from: {}", playerName);
-            throw new IllegalArgumentException("Player name must be a valid UUID", e);
+            log.error("Failed to parse {} from: {}", fieldName, value);
+            throw new IllegalArgumentException(fieldName + " must be a valid UUID", e);
+        }
+    }
+
+    private List<GameResultPayload> buildResultPayloads(String sessionId, String winner, String whitePlayerId, String blackPlayerId) {
+        String normalizedWinner = winner == null ? "" : winner.trim().toUpperCase(Locale.ROOT);
+
+        switch (normalizedWinner) {
+            case "WHITE" -> {
+                return List.of(
+                        new GameResultPayload(whitePlayerId, GameResultEnumPayload.WIN),
+                        new GameResultPayload(blackPlayerId, GameResultEnumPayload.LOSS)
+                );
+            }
+            case "BLACK" -> {
+                return List.of(
+                        new GameResultPayload(blackPlayerId, GameResultEnumPayload.WIN),
+                        new GameResultPayload(whitePlayerId, GameResultEnumPayload.LOSS)
+                );
+            }
+            case "DRAW", "" -> {
+                return List.of(
+                        new GameResultPayload(whitePlayerId, GameResultEnumPayload.DRAW),
+                        new GameResultPayload(blackPlayerId, GameResultEnumPayload.DRAW)
+                );
+            }
+            default -> {
+                log.warn("Unknown winner '{}' for session {}, defaulting to draw results", winner, sessionId);
+                return List.of(
+                        new GameResultPayload(whitePlayerId, GameResultEnumPayload.DRAW),
+                        new GameResultPayload(blackPlayerId, GameResultEnumPayload.DRAW)
+                );
+            }
         }
     }
 }
