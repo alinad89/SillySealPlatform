@@ -51,6 +51,7 @@ import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -93,6 +94,7 @@ class LobbyControllerIntegrationTest {
 
     @BeforeEach
     void setUp() {
+        reset(createLobbyUseCase, startGameUseCase, getMyLobbyQuery, leaveLobbyUseCase, setLobbyModeToPveUseCase, setLobbyModeToPvpUseCase);
         CustomPrincipal principal = new CustomPrincipal(USER_ID, Collections.emptySet(), "user@test.com", "user");
         List<GrantedAuthority> authorities = List.of();
         authentication = new UsernamePasswordAuthenticationToken(principal, "token", authorities);
