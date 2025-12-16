@@ -5,9 +5,7 @@ import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.port.in.GameEventProjector;
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameEndedCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameStartedCommand;
-import be.kdg.sillysealplatform.platform.port.out.LoadLobbyMembershipPort;
-import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;
-import be.kdg.sillysealplatform.platform.port.out.SendSessionLinkPort;
+import be.kdg.sillysealplatform.platform.port.out.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,17 +18,13 @@ import java.util.List;
 public class GameEventProjectorImpl implements GameEventProjector {
     private final LoadLobbyMembershipPort loadLobbyMembershipPort;
     private final List<SaveLobbyMembershipPort> saveLobbyMembershipPorts;
+    private final LoadGameHistoryPort loadGameHistoryPort;
+    private final SaveGameHistoryPort saveGameHistoryPort;
 
     @Override
     public void project(ProjectGameStartedCommand command) {
         List<LobbyMembership> memberships = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
         memberships.forEach(m -> m.createSession(command.sessionId()));
-
-//        memberships.forEach(m ->{
-//            saveLobbyMembershipPorts.stream().filter(SessionLinkWebSocketAdapter.class::isInstance)
-//                    .findFirst().orElseThrow().save(m);
-//        });
-
         saveLobbyMembershipPorts.forEach(p -> {
                     memberships.forEach(p::save);
         }
@@ -41,6 +35,16 @@ public class GameEventProjectorImpl implements GameEventProjector {
     public void project(ProjectGameEndedCommand command) {
         List<LobbyMembership> memberships = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
         memberships.forEach(LobbyMembership::finishSession);
+        memberships.forEach(m -> {
+            var loadedGameHistory = loadGameHistoryPort.loadByGameId(m.getLobby().getGame().id());
+            loadedGameHistory.addSession(command
+                    .sessionResults()
+                    .stream()
+                    .filter(r ->
+                            r.playerExternalReference().equals(m.getMember().getSub())).findFirst().orElseThrow()
+                    .result());
+            saveGameHistoryPort.save(loadedGameHistory);
+        });
         saveLobbyMembershipPorts.forEach(p -> memberships.forEach(p::save));
     }
 }

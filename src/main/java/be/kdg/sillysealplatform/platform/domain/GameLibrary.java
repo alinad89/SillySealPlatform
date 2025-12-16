@@ -33,8 +33,8 @@ public class GameLibrary {
         return new GameLibrary(id, games);
     }
 
-    public void addGame(Game game) {
-        var convertedGame = new OwnedGame(game,false,new ArrayList<>());
+    public void addGame(Game game, GameHistory history) {
+        var convertedGame = new OwnedGame(game,false,new ArrayList<>(),history.getId());
         this.getGames().add(convertedGame);
     }
 
@@ -52,7 +52,7 @@ public class GameLibrary {
         this.getGames().add(ownedGameUnmarked);
     }
 
-    private OwnedGame findOwnedGameByGameId(GameId gameId) {
+    public OwnedGame findOwnedGameByGameId(GameId gameId) {
         return this.getGames()
                 .stream()
                 .filter(g -> g.game().id().equals(gameId))

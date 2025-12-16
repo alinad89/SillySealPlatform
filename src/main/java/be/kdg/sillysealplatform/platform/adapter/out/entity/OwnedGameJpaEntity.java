@@ -42,4 +42,7 @@ public class OwnedGameJpaEntity {
     @CollectionTable(name = "owned_game_achievements", joinColumns = @JoinColumn(name = "owned_game_id"))
     @Column(name = "achievement_id")
     private Set<UUID> achievementsObtained = new HashSet<>();
+
+    @Column(name = "game_history_id", nullable = false)
+    private UUID gameHistoryId;
 }

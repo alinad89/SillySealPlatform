@@ -92,6 +92,7 @@ public class LobbyMembership {
     }
 
     public void finishSession() {
+        this.lobby.markAsFinished();
         this.lobby = null;
         this.link = null;
         this.otherParticipants = new ArrayList<>();
