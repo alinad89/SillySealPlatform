@@ -17,7 +17,7 @@ import java.time.Instant;
 
 import static be.kdg.sillysealplatform.developer.domain.exception.GameRemovalNotAllowedException.Reason.*;
 
-@RestControllerAdvice
+//@RestControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler({IllegalArgumentException.class, IllegalStateException.class})

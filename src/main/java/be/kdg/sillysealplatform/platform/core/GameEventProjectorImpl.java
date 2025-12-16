@@ -34,7 +34,6 @@ public class GameEventProjectorImpl implements GameEventProjector {
     @Override
     public void project(ProjectGameEndedCommand command) {
         List<LobbyMembership> memberships = loadLobbyMembershipPort.loadByLobbyId(command.lobbyId());
-        memberships.forEach(LobbyMembership::finishSession);
         memberships.forEach(m -> {
             var loadedGameHistory = loadGameHistoryPort.loadByGameId(m.getLobby().getGame().id());
             loadedGameHistory.addSession(command
@@ -45,6 +44,7 @@ public class GameEventProjectorImpl implements GameEventProjector {
                     .result());
             saveGameHistoryPort.save(loadedGameHistory);
         });
+        memberships.forEach(LobbyMembership::finishSession);
         saveLobbyMembershipPorts.forEach(p -> memberships.forEach(p::save));
     }
 }
