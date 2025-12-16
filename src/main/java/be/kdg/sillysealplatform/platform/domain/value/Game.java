@@ -16,7 +16,8 @@ public record Game(
         List<GameTags> tags,
         List<Achievement> achievements,
         String url,
-        boolean external
+        boolean external,
+        GamePrice price
 ) {
     public static Game project(GameId id,
                                String name,
@@ -29,7 +30,8 @@ public record Game(
                                List<GameTags> tags,
                                List<Achievement> achievements,
                                String url,
-                               boolean external) {
+                               boolean external,
+                               GamePrice price) {
         return new Game(
                 id,
                 name,
@@ -42,7 +44,8 @@ public record Game(
                 tags,
                 achievements,
                 url,
-                external
+                external,
+                price
         );
     }
 }

@@ -192,7 +192,6 @@ Retrieve all games for the current developer / context. If admin is making a req
 [
   {
     "id": "String",
-    "key": "String",
     "name": "String",
     "description": "String",
     "thumbnailUrl": "String",
@@ -201,12 +200,15 @@ Retrieve all games for the current developer / context. If admin is making a req
     "shortDescription": "String",
     "tags": ["String"],
     "version": "String",
-    "url": "String"
+    "status": "String",
+    "priceAmount": "BigDecimal"
   }
 ]
 ```
 
-- **Possible error codes:** `401`, `500`
+- **Possible status values:** `IN_DEVELOPMENT`, `READY_FOR_PUBLISHING`, `ONLINE`, `IN_DEPLOYMENT`, `REJECTED`
+
+- **Possible error codes:** `401`, `403`, `500`
 
 ---
 
@@ -624,7 +626,6 @@ Retrieve all games for the platform
 [
   {
     "id": "String",
-    "key": "String",
     "name": "String",
     "description": "String",
     "thumbnailUrl": "String",
@@ -633,7 +634,7 @@ Retrieve all games for the platform
     "shortDescription": "String",
     "tags": ["String"],
     "version": "String",
-    "url": "String"
+    "priceAmount": "BigDecimal"
   }
 ]
 ```
@@ -653,25 +654,25 @@ Retrieve all games for the platform
 ```json
 {
   "id": "String",
-  "key": "String",
   "name": "String",
   "description": "String",
   "thumbnailUrl": "String",
   "coverImageUrl": "String",
   "rules": "String",
   "shortDescription": "String",
-  "tags": ["String"],
+  "tags": [
+    "String"
+  ],
   "version": "String",
   "achievements": [
-	  {
-		  id: String,
-		  name:String,
-		  iconUrl:String,
-		  instructions: String,
-	  }
+    {
+      "id": "String",
+      "name": "String",
+      "iconUrl": "String",
+      "instructions": "String"
+    }
   ],
-  "url": "String"
-
+  "priceAmount": "BigDecimal"
 }
 ```
 

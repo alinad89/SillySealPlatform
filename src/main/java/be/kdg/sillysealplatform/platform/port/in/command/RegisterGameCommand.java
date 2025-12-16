@@ -4,7 +4,9 @@ import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
 import be.kdg.sillysealplatform.platform.domain.value.Achievement;
 import be.kdg.sillysealplatform.platform.domain.value.AchievementId;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
+import be.kdg.sillysealplatform.platform.domain.value.GamePrice;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public record RegisterGameCommand(
@@ -19,6 +21,7 @@ public record RegisterGameCommand(
         String version,
         List<Achievement> achievements,
         String url,
-        boolean external
+        boolean external,
+        GamePrice price
 ) {
 }
