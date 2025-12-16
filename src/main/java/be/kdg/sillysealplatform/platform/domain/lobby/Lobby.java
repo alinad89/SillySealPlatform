@@ -44,4 +44,11 @@ public class Lobby {
     protected void markAsFinished() {
         this.status = LobbyStatus.FINISHED;
     }
+
+    protected void setPveMode() {
+        this.withAi = true;
+    }
+    protected void setPvpMode() {
+        this.withAi = false;
+    }
 }

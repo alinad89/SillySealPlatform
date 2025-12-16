@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.platform.adapter.in;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
+import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeLobbyModeRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeLobbyStatusRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.CreateLobbyRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.dto.LobbyStatusChangeAction;
@@ -10,11 +11,10 @@ import be.kdg.sillysealplatform.platform.adapter.in.response.ParticipantDto;
 import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
 import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
-import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;
-import be.kdg.sillysealplatform.platform.port.in.GetMyLobbyQuery;
-import be.kdg.sillysealplatform.platform.port.in.LeaveLobbyUseCase;
-import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
+import be.kdg.sillysealplatform.platform.port.in.*;
 import be.kdg.sillysealplatform.platform.port.in.command.CreateLobbyCommand;
+import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPveCommand;
+import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPvpCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -34,6 +34,8 @@ public class LobbyController {
     private final StartGameUseCase startGameUseCase;
     private final GetMyLobbyQuery getMyLobbyQuery;
     private final LeaveLobbyUseCase leaveLobbyUseCase;
+    private final SetLobbyModeToPveUseCase setLobbyModeToPveUseCase;
+    private final SetLobbyModeToPvpUseCase setLobbyModeToPvpUseCase;
 
     @PostMapping
     public ResponseEntity<NewLobbyResponse> createNewLobby(@AuthenticationPrincipal CustomPrincipal user,
@@ -67,5 +69,16 @@ public class LobbyController {
             startGameUseCase.handle(new StartGameCommand(user.subjectId()));
         }
         return ResponseEntity.accepted().build();
+    }
+
+    @PatchMapping("/me/with-ai")
+    public ResponseEntity<Void> changeGameMode(@AuthenticationPrincipal CustomPrincipal user,
+                                               @RequestBody ChangeLobbyModeRequest request) {
+        if (request.withAi()) {
+            setLobbyModeToPveUseCase.handle(new SetLobbyModeToPveCommand(user.subjectId()));
+        } else {
+            setLobbyModeToPvpUseCase.handle(new SetLobbyModeToPvpCommand(user.subjectId()));
+        }
+        return ResponseEntity.noContent().build();
     }
 }
