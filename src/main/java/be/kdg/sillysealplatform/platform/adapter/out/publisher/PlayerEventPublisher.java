@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.platform.adapter.out;
+package be.kdg.sillysealplatform.platform.adapter.out.publisher;
 
 import be.kdg.sillysealplatform.platform.domain.Player;
 import be.kdg.sillysealplatform.platform.port.out.SavePlayerPort;

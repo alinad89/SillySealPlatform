@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.platform.adapter.out;
+package be.kdg.sillysealplatform.platform.adapter.out.ws;
 
 import be.kdg.sillysealplatform.common.events.DomainEventWithCatalog;
 import be.kdg.sillysealplatform.common.events.EventCatalog;

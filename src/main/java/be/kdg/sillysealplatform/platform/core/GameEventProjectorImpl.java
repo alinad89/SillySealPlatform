@@ -1,6 +1,5 @@
 package be.kdg.sillysealplatform.platform.core;
 
-import be.kdg.sillysealplatform.platform.adapter.out.SessionLinkWebSocketAdapter;
 import be.kdg.sillysealplatform.platform.domain.history.ResultRetrievalFilteringStrategyFactory;
 import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.port.in.GameEventProjector;
