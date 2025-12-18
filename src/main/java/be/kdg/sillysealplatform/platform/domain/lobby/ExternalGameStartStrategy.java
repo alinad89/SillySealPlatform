@@ -41,7 +41,10 @@ public class ExternalGameStartStrategy implements GameStartStrategy {
         if (membership.getLobby() == null) {
             throw new PlayerIsNotInLobbyException("This player is not in a lobby");
         }
-        if (membership.getOtherParticipants().size() != 1 && !membership.getLobby().isWithAi()) {
+
+        boolean isPvE = membership.getLobby().getAiType() != be.kdg.sillysealplatform.platform.domain.enums.AiType.NONE;
+
+        if (membership.getOtherParticipants().size() != 1 && !isPvE) {
             throw new InvalidLobbyPlayerAmountForTwoPlayerGameException("There are not enough or more than one player in a lobby");
         }
     }

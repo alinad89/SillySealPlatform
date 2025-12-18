@@ -1,5 +1,7 @@
 package be.kdg.sillysealplatform.platform.adapter.out.entity;
 
+import be.kdg.sillysealplatform.common.events.SelfPlayDifficulty;
+import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -34,8 +36,13 @@ public class LobbyJpaEntity {
     @Column(nullable = false)
     private LobbyStatus status;
 
-    @Column(name = "with_ai", nullable = false)
-    private boolean withAi;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "ai_type", nullable = false)
+    private AiType aiType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "ai_difficulty")
+    private SelfPlayDifficulty aiDifficulty;
 
     @Column(nullable = false, unique = true)
     private String key;

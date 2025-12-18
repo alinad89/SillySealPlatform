@@ -46,11 +46,11 @@ public class LobbyMembership {
         return new LobbyMembership(id, lobby, member, otherParticipants, link, isOwner);
     }
 
-    public void createLobby(Game game) {
+    public void createLobby(Game game, be.kdg.sillysealplatform.platform.domain.enums.AiType aiType, be.kdg.sillysealplatform.common.events.SelfPlayDifficulty aiDifficulty) {
         if (lobby != null) {
             throw new PlayerAlreadyInLobbyException("This player already has a lobby");
         }
-        this.lobby = Lobby.create(game);
+        this.lobby = Lobby.create(game, aiType, aiDifficulty);
         this.isOwner = true;
     }
 

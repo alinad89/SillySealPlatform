@@ -5,6 +5,7 @@ import be.kdg.sillysealplatform.platform.adapter.out.entity.GameProjectionJpaEnt
 import be.kdg.sillysealplatform.platform.adapter.out.entity.LobbyJpaEntity;
 import be.kdg.sillysealplatform.platform.adapter.out.repository.GameProjectionJpaRepository;
 import be.kdg.sillysealplatform.platform.adapter.out.repository.LobbyMembershipJpaRepository;
+import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 import be.kdg.sillysealplatform.support.TestHelper;
@@ -80,7 +81,7 @@ class LobbyCreationIntegrationTest {
         var result = mockMvc.perform(post("/api/lobbies")
                         .with(authentication(playerAuthentication()))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(gameId.toString()))))
+                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(gameId.toString(), AiType.NONE, null))))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.lobbyId", notNullValue()))
                 .andExpect(jsonPath("$.key", notNullValue()))
@@ -94,7 +95,7 @@ class LobbyCreationIntegrationTest {
         LobbyJpaEntity savedLobby = savedMembership.getLobby();
 
         assertEquals(LobbyStatus.WAITING, savedLobby.getStatus());
-        assertFalse(savedLobby.isWithAi());
+        assertEquals(AiType.NONE, savedLobby.getAiType());
         assertEquals(gameId, savedLobby.getGame().getId());
         assertEquals(6, savedLobby.getKey().length());
         assertEquals(UUID.fromString(lobbyId), savedLobby.getId());
@@ -110,7 +111,7 @@ class LobbyCreationIntegrationTest {
         mockMvc.perform(post("/api/lobbies")
                         .with(authentication(playerAuthentication()))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(missingGameId.toString()))))
+                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(missingGameId.toString(), AiType.NONE, null))))
                 .andExpect(status().isInternalServerError());
 
         Long lobbyCount = jdbcTemplate.queryForObject("select count(*) from lobbies", Long.class);
@@ -123,7 +124,7 @@ class LobbyCreationIntegrationTest {
 
         mockMvc.perform(post("/api/lobbies")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(gameId.toString()))))
+                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(gameId.toString(), AiType.NONE, null))))
                 .andExpect(status().isUnauthorized());
 
         assertEquals(0, lobbyMembershipJpaRepository.count());
@@ -178,6 +179,6 @@ class LobbyCreationIntegrationTest {
         );
     }
 
-    private record CreateLobbyPayload(String gameId) {
+    private record CreateLobbyPayload(String gameId, AiType aiType, be.kdg.sillysealplatform.common.events.SelfPlayDifficulty aiDifficulty) {
     }
 }

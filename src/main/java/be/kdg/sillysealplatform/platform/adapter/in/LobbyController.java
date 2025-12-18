@@ -38,7 +38,12 @@ public class LobbyController {
     @PostMapping
     public ResponseEntity<NewLobbyResponse> createNewLobby(@AuthenticationPrincipal CustomPrincipal user,
                                                            @RequestBody CreateLobbyRequest request) {
-        Lobby l =createLobbyUseCase.handle(new CreateLobbyCommand(user.subjectId(), new GameId(UUID.fromString(request.gameId()))));
+        Lobby l = createLobbyUseCase.handle(new CreateLobbyCommand(
+                user.subjectId(),
+                new GameId(UUID.fromString(request.gameId())),
+                request.aiType(),
+                request.aiDifficulty()
+        ));
         return ResponseEntity.status(HttpStatus.CREATED).body(new NewLobbyResponse(l.getId().id().toString(),
                 l.getKey().value()));
     }

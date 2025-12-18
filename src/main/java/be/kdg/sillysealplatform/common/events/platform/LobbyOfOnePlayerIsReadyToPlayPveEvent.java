@@ -10,17 +10,19 @@ import java.util.UUID;
 public record LobbyOfOnePlayerIsReadyToPlayPveEvent(
         LocalDateTime eventPit,
         String playerId,
-        UUID lobbyId
+        UUID lobbyId,
+        String aiDifficulty
 ) implements DomainEvent {
 
-    public LobbyOfOnePlayerIsReadyToPlayPveEvent(String playerId, UUID lobbyId) {
-        this(LocalDateTime.now(), playerId, lobbyId);
+    public LobbyOfOnePlayerIsReadyToPlayPveEvent(String playerId, UUID lobbyId, String aiDifficulty) {
+        this(LocalDateTime.now(), playerId, lobbyId, aiDifficulty);
     }
 
-    public LobbyOfOnePlayerIsReadyToPlayPveEvent(LocalDateTime eventPit, String playerId, UUID lobbyId) {
+    public LobbyOfOnePlayerIsReadyToPlayPveEvent(LocalDateTime eventPit, String playerId, UUID lobbyId, String aiDifficulty) {
         this.eventPit = eventPit;
         this.playerId = playerId;
         this.lobbyId = lobbyId;
+        this.aiDifficulty = aiDifficulty;
     }
 
     @Override

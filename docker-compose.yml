@@ -50,8 +50,8 @@ services:
       - "6000:5672" #AMQP
       - "15000:15672" #MGMT
     volumes:
-      - ./rabbitmq/data/:/var/lib/rabbitmq/
-      - ./rabbitmq/log/:/var/log/rabbitmq/
+      - ./rabbitmq/data/:/var/lib/rabbitmq/:Z
+      - ./rabbitmq/log/:/var/log/rabbitmq/:Z
 
 
   idp_mysql:
