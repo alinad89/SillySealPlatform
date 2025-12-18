@@ -24,7 +24,7 @@ public class ConfirmGamePurchaseUseCaseImpl implements ConfirmGamePurchaseUseCas
         var loadedGame = loadGamePort.loadById(command.gameId());
         var gameHistoryStorage = GameHistory.create();
         saveGameHistoryPort.save(gameHistoryStorage);
-        loadedGameLibrary.addGame(loadedGame, gameHistoryStorage);
+        loadedGameLibrary.addGame(loadedGame, gameHistoryStorage, true);
         saveGameLibraryPort.save(loadedGameLibrary);
     }
 }

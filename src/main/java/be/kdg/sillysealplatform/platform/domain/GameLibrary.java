@@ -1,12 +1,14 @@
 package be.kdg.sillysealplatform.platform.domain;
 
 import be.kdg.sillysealplatform.platform.domain.exceptions.GameIsNotPresentInLibrary;
+import be.kdg.sillysealplatform.platform.domain.exceptions.NonFreeGameCannotBeAddedToLibraryException;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
 import be.kdg.sillysealplatform.platform.domain.value.OwnedGame;
 import lombok.Getter;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,9 +35,13 @@ public class GameLibrary {
         return new GameLibrary(id, games);
     }
 
-    public void addGame(Game game, GameHistory history) {
-        var convertedGame = new OwnedGame(game,false,new ArrayList<>(),history.getId());
-        this.getGames().add(convertedGame);
+    public void addGame(Game game, GameHistory history, boolean paid) {
+        if (game.price().amount().equals(BigDecimal.ZERO) || paid) {
+            var convertedGame = new OwnedGame(game,false,new ArrayList<>(),history.getId());
+            this.getGames().add(convertedGame);
+        } else {
+            throw new NonFreeGameCannotBeAddedToLibraryException("You have to pay for this game to add to the library");
+        }
     }
 
     public void addGameToFavourites(GameId gameId) {
