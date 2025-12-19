@@ -1,0 +1,34 @@
+package be.kdg.sillysealplatform.platform.adapter.in;
+
+import be.kdg.sillysealplatform.config.CustomPrincipal;
+import be.kdg.sillysealplatform.platform.adapter.in.response.PaymentSessionCreatedResponse;
+import be.kdg.sillysealplatform.platform.domain.value.GameId;
+import be.kdg.sillysealplatform.platform.port.in.CreatePurchaseSessionUseCase;
+import be.kdg.sillysealplatform.platform.port.in.command.CreatePurchaseSessionCommand;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/games")
+@RequiredArgsConstructor
+public class GamePurchaseController {
+    private final CreatePurchaseSessionUseCase createPurchaseSessionUseCase;
+
+    @PostMapping("/{id}/purchase-session")
+    public ResponseEntity<PaymentSessionCreatedResponse> createPurchaseSession(
+            @AuthenticationPrincipal CustomPrincipal principal,
+            @PathVariable(name = "id") String gameId
+            ) {
+        var generatedPaymentUrl =
+                createPurchaseSessionUseCase.handle(new CreatePurchaseSessionCommand(new GameId(UUID.fromString(gameId)),
+                principal.subjectId()));
+        return ResponseEntity.ok(new PaymentSessionCreatedResponse(generatedPaymentUrl));
+    }
+}

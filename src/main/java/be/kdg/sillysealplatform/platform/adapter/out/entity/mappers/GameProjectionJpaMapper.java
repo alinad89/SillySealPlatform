@@ -5,7 +5,9 @@ import be.kdg.sillysealplatform.platform.domain.value.Achievement;
 import be.kdg.sillysealplatform.platform.domain.value.AchievementId;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
+import be.kdg.sillysealplatform.platform.domain.value.GamePrice;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashSet;
 
@@ -40,7 +42,8 @@ public final class GameProjectionJpaMapper {
                 new ArrayList<>(entity.getTags()),
                 new ArrayList<>(achievements),
                 entity.getUrl(),
-                entity.isExternal()
+                entity.isExternal(),
+                entity.getPrice() != null ? new GamePrice(entity.getPrice()) : new GamePrice(BigDecimal.ZERO)
         );
     }
 
@@ -72,6 +75,7 @@ public final class GameProjectionJpaMapper {
                 game.rules(),
                 game.shortDescription(),
                 game.version(),
+                game.price() != null ? game.price().amount() : BigDecimal.ZERO,
                 game.tags() != null ? new HashSet<>(game.tags()) : new HashSet<>(),
                 game.url(),
                 game.thumbnailUrl(),

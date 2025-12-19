@@ -15,6 +15,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -45,6 +46,9 @@ public class GameProjectionJpaEntity {
 
     @Column(nullable = false)
     private String version;
+
+    @Column(name = "price_units", nullable = false)
+    private BigDecimal price;
 
     @ElementCollection
     @CollectionTable(name = "game_projection_tags", joinColumns = @JoinColumn(name = "game_id"))

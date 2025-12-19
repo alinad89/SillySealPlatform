@@ -3,6 +3,7 @@ package be.kdg.sillysealplatform.platform.domain.value;
 import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
 
 import java.util.List;
+import java.util.Objects;
 
 public record Game(
         GameId id,
