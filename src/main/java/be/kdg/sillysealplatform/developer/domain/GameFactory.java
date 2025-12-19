@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.developer.domain;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 

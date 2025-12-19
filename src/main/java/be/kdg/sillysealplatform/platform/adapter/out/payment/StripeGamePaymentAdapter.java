@@ -19,11 +19,12 @@ public class StripeGamePaymentAdapter implements GamePaymentPort {
 
     @Value("${stripe.secret.key}")
     private String secretKey;
+    private final StripeParamSetupHelper stripeParamSetupHelper;
 
     @Override
     public String createPaymentLink(Game game, Player player) {
         Stripe.apiKey = secretKey;
-        var params = StripeParamSetupHelper.createStripeSessionParams(game.price().amount(), player.getId().id(),
+        var params = stripeParamSetupHelper.createStripeSessionParams(game.price().amount(), player.getId().id(),
                 game.id().id(), game.name());
 
         try {

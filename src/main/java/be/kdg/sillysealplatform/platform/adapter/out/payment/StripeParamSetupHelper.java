@@ -2,17 +2,22 @@ package be.kdg.sillysealplatform.platform.adapter.out.payment;
 
 import com.stripe.param.checkout.SessionCreateParams;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.util.UUID;
 
+@Component
 public class StripeParamSetupHelper {
 
-    @Value("${frontend.url}")
-    private static String frontendDomainName;
+    private final String frontendDomainName;
 
-    public static SessionCreateParams createStripeSessionParams(BigDecimal price, UUID playerId, UUID gameId,
-                                                                String gameName) {
+    public StripeParamSetupHelper(@Value("${frontend.url}") String frontendDomainName) {
+        this.frontendDomainName = frontendDomainName;
+    }
+
+    public SessionCreateParams createStripeSessionParams(BigDecimal price, UUID playerId, UUID gameId,
+                                                         String gameName) {
         return SessionCreateParams.builder()
                 .setMode(SessionCreateParams.Mode.PAYMENT)
                 .setSuccessUrl(frontendDomainName + "/") // Redirect on success
