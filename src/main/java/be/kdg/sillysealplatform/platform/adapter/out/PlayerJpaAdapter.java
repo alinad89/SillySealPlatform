@@ -9,6 +9,8 @@ import be.kdg.sillysealplatform.platform.port.out.SavePlayerPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @RequiredArgsConstructor
 public class PlayerJpaAdapter implements LoadPlayerPort, SavePlayerPort {
@@ -27,6 +29,19 @@ public class PlayerJpaAdapter implements LoadPlayerPort, SavePlayerPort {
         return repository.findBySub(sub)
                 .map(PlayerJpaMapper::fromJpa)
                 .orElseThrow();
+    }
+
+    @Override
+    public List<Player> loadAllPlayersExceptCurrentByUsername(Player currentPlayer, String username) {
+        var currentPlayerId = currentPlayer.getId().id();
+
+        var players = (username != null && !username.isBlank())
+                ? repository.findByUsernameContainingIgnoreCaseAndIdNot(username, currentPlayerId)
+                : repository.findByIdNot(currentPlayerId);
+
+        return players.stream()
+                .map(PlayerJpaMapper::fromJpa)
+                .toList();
     }
 
     @Override

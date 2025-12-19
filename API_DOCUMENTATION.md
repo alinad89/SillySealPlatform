@@ -524,6 +524,26 @@ Create new player
 
 - **Possible error codes:** `401`, `403`, `500`
 
+#### GET `/api/players` - gets all the players excluding logged in and can search by username
+
+Create new player
+- **Auth:** JWT required
+- **Request body:** none
+- **Search params:** `username`
+- **Response:** 200/204
+- **Response body:**
+
+```json
+[
+  {
+    "id": "String",
+    "username": "String"
+  }  
+]
+```
+
+- **Possible error codes:** `401`, `500`
+
 
 #### POST `/api/lobbies` - create new lobby
 
