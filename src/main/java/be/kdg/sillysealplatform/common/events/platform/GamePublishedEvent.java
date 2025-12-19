@@ -1,11 +1,13 @@
 package be.kdg.sillysealplatform.common.events.platform;
 
 import be.kdg.sillysealplatform.common.events.DomainEvent;
+import org.springframework.modulith.events.Externalized;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+@Externalized("sillyseal.events::platform.game.published.v1")
 public record GamePublishedEvent(
         UUID id,
         String name,

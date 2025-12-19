@@ -16,6 +16,7 @@ public class RabbitMQSetup {
     public static final String USER_MESSAGE_SENT_QUEUE = "user.message.sent";
     public static final String CHATBOT_MESSAGE_SENT_QUEUE = "chatbot.message.sent";
     public static final String PLATFORM_INFO_SENT_QUEUE = "platform.info.sent";
+    public static final String GAME_PUBLISHED_QUEUE = "game.published";
     // ---
 
     // Platform BC
@@ -77,6 +78,11 @@ public class RabbitMQSetup {
     }
 
     @Bean
+    public Queue gamePublishedQueue() {
+        return QueueBuilder.durable(GAME_PUBLISHED_QUEUE).build();
+    }
+
+    @Bean
     public Queue gameStartedQueue() {
         return QueueBuilder.durable(GAME_STARTED_QUEUE).build();
     }
@@ -128,6 +134,13 @@ public class RabbitMQSetup {
         return BindingBuilder.bind(platformInfoSentQueue)
                 .to(mainExchange)
                 .with("chatbot.platform.info.sent.v1");
+    }
+
+    @Bean
+    public Binding gamePublishedBinding(TopicExchange mainExchange, Queue gamePublishedQueue) {
+        return BindingBuilder.bind(gamePublishedQueue)
+                .to(mainExchange)
+                .with("platform.game.published.v1");
     }
 
     @Bean
