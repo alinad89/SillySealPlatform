@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.chatbot.adapter.in;
+package be.kdg.sillysealplatform.chatbot.adapter.in.controller;
 
 import be.kdg.sillysealplatform.chatbot.adapter.in.request.EditPlatformRequest;
 import be.kdg.sillysealplatform.chatbot.adapter.in.response.PlatformResponse;

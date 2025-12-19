@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.developer.adapters.in;
+package be.kdg.sillysealplatform.developer.adapters.in.game;
 
 import be.kdg.sillysealplatform.common.events.SelfPlayDifficulty;
 import be.kdg.sillysealplatform.config.CustomPrincipal;
@@ -40,10 +40,6 @@ public class GameController {
     private final GameQueryPort gameQueryPort;
     private final RemoveGameUseCase removeGameUseCase;
     private final ListDeveloperGamesQuery listDeveloperGamesQuery;
-    private final CreateAchievementUseCase createAchievementUseCase;
-    private final RemoveAchievementUseCase removeAchievementUseCase;
-    private final UpdateAchievementUseCase updateAchievementUseCase;
-    private final ListGameAchievementsQuery listGameAchievementsQuery;
     private final RejectGameUseCase rejectGameUseCase;
 
 
@@ -347,142 +343,6 @@ public class GameController {
         triggerSelfPlayUseCase.trigger(command);
 
         return ResponseEntity.accepted().build();
-    }
-
-
-    @PostMapping(
-            path = "/{id}/achievements",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-    )
-    public ResponseEntity<AchievementResponse> createAchievement(
-            @AuthenticationPrincipal CustomPrincipal customPrincipal,
-            @PathVariable("id") String id,
-            @RequestPart("metadata") CreateAchievementRequest metadata,
-            @RequestPart("icon") MultipartFile icon
-    ) throws IOException {
-
-        DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
-
-        GameId gameId = new GameId(UUID.fromString(id));
-
-        String iconUrl = imageStoragePort.store(
-                icon.getInputStream(),
-                icon.getOriginalFilename(),
-                icon.getContentType(),
-                icon.getSize()
-        );
-
-        var command = new CreateAchievementCommand(
-                gameId,
-                developerId,
-                metadata.name(),
-                metadata.instructions(),
-                iconUrl
-        );
-
-        var achievement = createAchievementUseCase.createAchievement(command);
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new AchievementResponse(
-                        achievement.getId().id().toString(),
-                        achievement.getName(),
-                        achievement.getInstructions(),
-                        achievement.getIconUrl()
-                ));
-    }
-
-
-
-    @DeleteMapping("/{id}/achievements/{achievementId}")
-    public ResponseEntity<Void> removeAchievement(
-            @AuthenticationPrincipal CustomPrincipal customPrincipal,
-            @PathVariable("id") String id,
-            @PathVariable("achievementId") String achievementId
-    ) {
-        DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
-
-        RemoveAchievementCommand command = new RemoveAchievementCommand(
-                new GameId(UUID.fromString(id)),
-                new AchievementId(UUID.fromString(achievementId)),
-                developerId
-        );
-
-        removeAchievementUseCase.remove(command);
-
-        return ResponseEntity.noContent().build();
-    }
-
-
-    @PatchMapping(
-            path = "/{id}/achievements/{achId}",
-            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
-    )
-    public ResponseEntity<Void> updateAchievement(
-            @AuthenticationPrincipal CustomPrincipal customPrincipal,
-            @PathVariable("id") String id,
-            @PathVariable("achId") String achId,
-            @RequestPart("metadata") UpdateAchievementRequest metadata,
-            @RequestPart(value = "icon", required = false) MultipartFile icon
-    ) throws IOException {
-
-        DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
-
-        GameId gameId = new GameId(UUID.fromString(id));
-        AchievementId achievementId = new AchievementId(UUID.fromString(achId));
-
-        String iconUrl = null;
-
-        if (icon != null && !icon.isEmpty()) {
-            iconUrl = imageStoragePort.store(
-                    icon.getInputStream(),
-                    icon.getOriginalFilename(),
-                    icon.getContentType(),
-                    icon.getSize()
-            );
-        }
-
-        var command = new UpdateAchievementCommand(
-                gameId,
-                achievementId,
-                developerId,
-                metadata.name(),
-                metadata.instructions(),
-                iconUrl
-        );
-
-        updateAchievementUseCase.update(command);
-
-        return ResponseEntity.noContent().build();
-    }
-
-
-    @GetMapping("/{id}/achievements")
-    public ResponseEntity<List<AchievementListItemResponse>> listAchievements(
-            @AuthenticationPrincipal CustomPrincipal customPrincipal,
-            @PathVariable("id") String id
-    ) {
-        DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
-
-        GameId gameId = new GameId(UUID.fromString(id));
-
-        var achievements = listGameAchievementsQuery.list(gameId, developerId);
-
-        var response = achievements.stream()
-                .map(a -> new AchievementListItemResponse(
-                        a.getId().id().toString(),
-                        a.getName(),
-                        a.getInstructions(),
-                        a.getIconUrl()
-                ))
-                .toList();
-
-        return response.isEmpty()
-                ? ResponseEntity.noContent().build()
-                : ResponseEntity.ok(response);
     }
 
     private boolean hasRole(CustomPrincipal principal, String role) {

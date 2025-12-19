@@ -3,12 +3,11 @@ package be.kdg.sillysealplatform.chatbot.adapter.out;
 import be.kdg.sillysealplatform.chatbot.adapter.out.mapper.ChatMapper;
 import be.kdg.sillysealplatform.chatbot.adapter.out.repository.ChatRepository;
 import be.kdg.sillysealplatform.chatbot.adapter.out.repository.UserRepository;
-import be.kdg.sillysealplatform.chatbot.adapter.out.entity.UserEntity;
 import be.kdg.sillysealplatform.chatbot.domain.Chat;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
-import be.kdg.sillysealplatform.chatbot.port.out.LoadChatPort;
-import be.kdg.sillysealplatform.chatbot.port.out.SaveChatPort;
+import be.kdg.sillysealplatform.chatbot.port.out.chat.LoadChatPort;
+import be.kdg.sillysealplatform.chatbot.port.out.chat.SaveChatPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
