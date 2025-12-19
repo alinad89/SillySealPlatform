@@ -17,6 +17,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -75,7 +76,8 @@ class GameLibraryControllerIntegrationTest {
                 List.of(GameTags.RACING),
                 List.of(achievement),
                 "https://example.com/play",
-                false
+                false,
+                new GamePrice(BigDecimal.TEN)
         );
 
         var ownedGame = new OwnedGame(game, true, new ArrayList<>(List.of(achievementId)), GameHistoryId.random());

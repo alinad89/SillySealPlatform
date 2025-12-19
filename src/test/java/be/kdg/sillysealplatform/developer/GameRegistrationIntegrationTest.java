@@ -21,6 +21,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
@@ -77,7 +78,8 @@ class GameRegistrationIntegrationTest {
                 "Short description",
                 List.of(GameTags.ACTION, GameTags.MULTIPLAYER),
                 "1.0.0",
-                "https://game-url.com/play"
+                "https://game-url.com/play",
+                BigDecimal.valueOf(9.99)
         );
 
         String metadataJson = objectMapper.writeValueAsString(metadata);
@@ -125,6 +127,7 @@ class GameRegistrationIntegrationTest {
         assertNull(savedGame.getBackendBundleUrl());
         assertEquals(MOCK_THUMBNAIL_URL, savedGame.getThumbnailUrl());
         assertEquals(MOCK_COVER_URL, savedGame.getCoverImageUrl());
+        assertEquals(BigDecimal.valueOf(9.99), savedGame.getPrice());
     }
 
     @Test
@@ -136,7 +139,8 @@ class GameRegistrationIntegrationTest {
                 "Short",
                 List.of(GameTags.SINGLEPLAYER),
                 "1.0.0",
-                null
+                null,
+                BigDecimal.valueOf(4.5)
         );
 
         String metadataJson = objectMapper.writeValueAsString(metadata);
@@ -169,6 +173,7 @@ class GameRegistrationIntegrationTest {
         assertEquals("Backend Game", savedGame.getName());
         assertNull(savedGame.getUrl());
         assertEquals(MOCK_BACKEND_URL, savedGame.getBackendBundleUrl());
+        assertEquals(0, savedGame.getPrice().compareTo(BigDecimal.valueOf(4.5)));
     }
 
     @Test
@@ -176,7 +181,8 @@ class GameRegistrationIntegrationTest {
         CreateGameRequest metadata = new CreateGameRequest(
                 "Invalid", "Desc", "Rules", "Short",
                 List.of(GameTags.ACTION), "1.0.0",
-                "https://game-url.com/play"
+                "https://game-url.com/play",
+                BigDecimal.TEN
         );
 
         MockMultipartFile metadataFile = new MockMultipartFile(
@@ -210,7 +216,8 @@ class GameRegistrationIntegrationTest {
         CreateGameRequest metadata = new CreateGameRequest(
                 "Invalid", "Desc", "Rules", "Short",
                 List.of(GameTags.ACTION), "1.0.0",
-                null
+                null,
+                BigDecimal.ONE
         );
 
         MockMultipartFile metadataFile = new MockMultipartFile(
@@ -239,7 +246,8 @@ class GameRegistrationIntegrationTest {
     void shouldFailWhenNotAuthenticated() throws Exception {
         CreateGameRequest metadata = new CreateGameRequest(
                 "Game", "Desc", "Rules", "Short",
-                List.of(GameTags.ACTION), "1.0.0", "https://url.com"
+                List.of(GameTags.ACTION), "1.0.0", "https://url.com",
+                BigDecimal.valueOf(2.99)
         );
 
         MockMultipartFile metadataFile = new MockMultipartFile(

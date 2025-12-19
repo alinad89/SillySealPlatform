@@ -23,6 +23,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -138,6 +139,7 @@ class LobbyCreationIntegrationTest {
                 "Demo rules",
                 "Demo short",
                 "1.0.0",
+                BigDecimal.ZERO,
                 new HashSet<>(List.of(GameTags.RACING)),
                 "https://example.com",
                 "https://example.com/thumb.png",

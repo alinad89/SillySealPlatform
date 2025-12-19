@@ -14,6 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.math.BigDecimal;
 import java.util.*;
 
 import static org.hamcrest.Matchers.hasSize;
@@ -106,6 +107,7 @@ class PlatformGameControllerIntegrationTest {
                 "Rules",
                 "Short description",
                 "1.0.0",
+                BigDecimal.ZERO,
                 new HashSet<>(tags),
                 "https://example.com/play",
                 "https://example.com/thumb.png",
