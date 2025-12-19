@@ -15,9 +15,7 @@ import java.util.List;
 @RequestMapping("/api/players")
 @RequiredArgsConstructor
 public class PlayerController {
-
     private final ListAllPlayersQuery listAllPlayersQuery;
-
     @GetMapping
     public ResponseEntity<List<FriendResponse>> getAllPlayers() {
         var players = listAllPlayersQuery.listAllPlayers().stream()

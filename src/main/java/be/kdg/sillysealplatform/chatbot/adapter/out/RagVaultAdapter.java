@@ -3,7 +3,7 @@ package be.kdg.sillysealplatform.chatbot.adapter.out;
 import be.kdg.sillysealplatform.chatbot.adapter.out.dto.RagVaultAddRequest;
 import be.kdg.sillysealplatform.chatbot.adapter.out.dto.RagVaultAddResponse;
 import be.kdg.sillysealplatform.chatbot.adapter.out.dto.RagVaultContentResponse;
-import be.kdg.sillysealplatform.chatbot.port.out.RagVaultPort;
+import be.kdg.sillysealplatform.chatbot.port.out.rag.RagVaultPort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
