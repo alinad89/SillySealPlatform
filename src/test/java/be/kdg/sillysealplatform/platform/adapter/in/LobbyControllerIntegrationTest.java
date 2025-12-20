@@ -9,6 +9,7 @@ import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
+import be.kdg.sillysealplatform.platform.domain.value.GamePrice;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyId;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyKey;
 import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;
@@ -45,6 +46,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import java.math.BigDecimal;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -154,7 +156,7 @@ class LobbyControllerIntegrationTest {
         UUID lobbyId = UUID.fromString("00000000-0000-0000-0000-000000000002");
         Lobby lobby = Lobby.rehydrate(
                 LobbyId.of(lobbyId),
-                new Game(new GameId(gameId), "Test Game", "desc", "", "", "", "", "", List.of(), List.of(), "", false),
+                new Game(new GameId(gameId), "Test Game", "desc", "", "", "", "", "", List.of(), List.of(), "", false, new GamePrice(BigDecimal.ZERO)),
                 LobbyStatus.WAITING,
                 false,
                 LobbyKey.from("ABC123")

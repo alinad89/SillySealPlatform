@@ -3,11 +3,11 @@ package be.kdg.sillysealplatform.platform.adapter.in.response;
 import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public record PlatformGameListItemResponse(
         String id,
-        String key,
         String name,
         String description,
         String thumbnailUrl,
@@ -16,11 +16,10 @@ public record PlatformGameListItemResponse(
         String shortDescription,
         List<GameTags> tags,
         String version,
-        String url
+        BigDecimal priceAmount
 ) {
     public static PlatformGameListItemResponse fromDomain(Game game) {
         return new PlatformGameListItemResponse(
-                game.id().id().toString(),
                 game.id().id().toString(),
                 game.name(),
                 game.description(),
@@ -30,7 +29,7 @@ public record PlatformGameListItemResponse(
                 game.shortDescription(),
                 game.tags(),
                 game.version(),
-                game.url()
+                game.price().amount()
         );
     }
 }

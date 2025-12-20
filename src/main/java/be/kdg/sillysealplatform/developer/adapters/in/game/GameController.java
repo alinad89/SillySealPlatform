@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -105,7 +106,8 @@ public class GameController {
                 url,
                 thumbnailUrl,
                 coverImageUrl,
-                backendUrl
+                backendUrl,
+                new GamePrice(metadata.priceUnits())
         );
 
         Game game = gameUseCase.createGame(command);
@@ -249,26 +251,26 @@ public class GameController {
 
 
 
-    @GetMapping
-    public ResponseEntity<List<GameListItemResponse>> getGames(
-            @AuthenticationPrincipal CustomPrincipal customPrincipal,
-            @RequestParam(value = "search", required = false) String search
-    ) {
-        //TODO: make someone redo this one in order to return only relevant games based on user
-        var games = (search == null || search.isBlank())
-                ? gameQueryPort.listGames()
-                : gameQueryPort.searchGames(search);
-
-        var response = games.stream()
-                .map(GameListItemResponse::fromDomain)
-                .toList();
-
-        if (response.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
-
-        return ResponseEntity.ok(response);
-    }
+//    @GetMapping
+//    public ResponseEntity<List<GameListItemResponse>> getGames(
+//            @AuthenticationPrincipal CustomPrincipal customPrincipal,
+//            @RequestParam(value = "search", required = false) String search
+//    ) {
+//        //TODO: make someone redo this one in order to return only relevant games based on user
+////        var games = (search == null || search.isBlank())
+////                ? gameQueryPort.listGames()
+////                : gameQueryPort.searchGames(search);
+////
+////        var response = games.stream()
+////                .map(GameListItemResponse::fromDomain)
+////                .toList();
+////
+////        if (response.isEmpty()) {
+////            return ResponseEntity.noContent().build();
+////        }
+////
+////        return ResponseEntity.ok(response);
+//    }
 
 
     @GetMapping( "/{id}")
@@ -299,19 +301,25 @@ public class GameController {
         return ResponseEntity.noContent().build();
     }
 
-
-    @GetMapping("/me")
+    @GetMapping
     public ResponseEntity<List<DeveloperGameListItemResponse>> listMyGames(
             @AuthenticationPrincipal CustomPrincipal customPrincipal
     ) {
-        DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
-
-        var games = listDeveloperGamesQuery.listGamesForDeveloper(developerId);
+        List<Game> games;
+        if (customPrincipal.roles().contains("admin")) {
+            games = gameQueryPort.listGames();
+        } else {
+            DeveloperId developerId =
+                    new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
+            games = listDeveloperGamesQuery.listGamesForDeveloper(developerId);
+        }
         var body = games.stream()
                 .map(DeveloperGameListItemResponse::fromDomain)
                 .toList();
 
+        if (body.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
         return ResponseEntity.ok(body);
     }
 

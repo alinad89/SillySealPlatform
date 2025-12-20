@@ -28,7 +28,8 @@ public class GamePublisherProjectorImpl implements GamePublishedProjector {
                 command.tags(),
                 command.achievements(),
                 command.url(),
-                command.external()
+                command.external(),
+                command.price()
         );
         saveGamePort.save(game);
     }

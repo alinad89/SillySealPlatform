@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.developer.domain;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -18,7 +19,8 @@ public final class GameFactory {
             String thumbnailUrl,
             String coverImageUrl,
             String backendBundleUrl,
-            DeveloperId developerId
+            DeveloperId developerId,
+            GamePrice price
     ) {
         boolean isExternal = backendBundleUrl == null || backendBundleUrl.isEmpty();
         return new Game(
@@ -33,7 +35,8 @@ public final class GameFactory {
                 coverImageUrl,
                 backendBundleUrl,
                 developerId,
-                isExternal
+                isExternal,
+                price
         );
     }
     public static Game registerWithAchievements(
@@ -48,7 +51,8 @@ public final class GameFactory {
             String coverImageUrl,
             String backendBundleUrl,
             DeveloperId developerId,
-            List<Achievement> achievementsToAdd
+            List<Achievement> achievementsToAdd,
+            GamePrice price
     ) {
         Game game = register(
                 name,
@@ -61,7 +65,8 @@ public final class GameFactory {
                 thumbnailUrl,
                 coverImageUrl,
                 backendBundleUrl,
-                developerId
+                developerId,
+                price
         );
 
         for (Achievement ach : achievementsToAdd) {
@@ -91,7 +96,8 @@ public final class GameFactory {
             GameStatus status,
             LocalDateTime createdAt,
             LocalDateTime updatedAt,
-            List<Achievement> achievements
+            List<Achievement> achievements,
+            GamePrice price
     ) {
         return new Game(
                 id,
@@ -109,7 +115,8 @@ public final class GameFactory {
                 updatedAt,
                 backendBundleUrl,
                 developerId,
-                achievements
+                achievements,
+                price
         );
     }
 

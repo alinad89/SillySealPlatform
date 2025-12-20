@@ -31,7 +31,7 @@ public class AddGameToGameLibraryUseCaseImpl implements AddGameToGameLibraryUseC
         var loadedGame = loadGamePort.loadById(command.gameId());
         var gameHistoryStorage = GameHistory.create();
         saveGameHistoryPort.save(gameHistoryStorage);
-        loadedGameLibrary.addGame(loadedGame, gameHistoryStorage);
+        loadedGameLibrary.addGame(loadedGame, gameHistoryStorage, false);
         saveGameLibraryPort.save(loadedGameLibrary);
     }
 }

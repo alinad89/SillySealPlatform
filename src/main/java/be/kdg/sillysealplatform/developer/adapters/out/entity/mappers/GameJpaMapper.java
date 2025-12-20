@@ -35,7 +35,8 @@ public final class GameJpaMapper {
                 entity.getStatus(),
                 entity.getCreatedAt(),
                 entity.getUpdatedAt(),
-                new ArrayList<>(achievements)
+                new ArrayList<>(achievements),
+                entity.getPrice() != null ? new GamePrice(entity.getPrice()) : null
         );
     }
 
@@ -45,11 +46,13 @@ public final class GameJpaMapper {
 
         var gameId = game.getId() != null ? game.getId().id() : null;
         var developerId = game.getDeveloperId() != null ? game.getDeveloperId().id() : null;
+        var price = game.getPrice() != null ? game.getPrice().amount() : null;
 
         // 1) Construct GameJpaEntity without children first
         GameJpaEntity entity = new GameJpaEntity(
                 gameId,
                 developerId,
+                price,
                 game.getName(),
                 game.getDescription(),
                 game.getRules(),
