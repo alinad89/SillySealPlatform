@@ -12,10 +12,13 @@ import be.kdg.sillysealplatform.chessanticorruption.domain.value.ExternalAchieve
 import be.kdg.sillysealplatform.chessanticorruption.domain.value.ExternalPlayerName;
 import be.kdg.sillysealplatform.chessanticorruption.port.in.ExternalChessGameEventProcessor;
 import be.kdg.sillysealplatform.chessanticorruption.port.in.GameRegisteredIngestionPort;
+import be.kdg.sillysealplatform.common.events.EventCatalog;
+import be.kdg.sillysealplatform.common.events.platform.AchievementUnlockedEvent;
 import be.kdg.sillysealplatform.config.RabbitMQSetup;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
@@ -35,6 +38,7 @@ public class ExternalChessGameListener {
     private final ExternalChessGameEventProcessor processor;
     private final GameRegisteredIngestionPort gameRegisteredProcessor;
     private final ObjectMapper objectMapper;
+    private final RabbitTemplate rabbitTemplate;
 
     @RabbitListener(
             queues = RabbitMQSetup.DEFAULT_CHESS_GAME_EVENTS_QUEUE
@@ -81,8 +85,19 @@ public class ExternalChessGameListener {
                 log.debug("Ignoring MOVE_MADE message - not relevant for game lifecycle");
             }
             case "ACHIEVEMENT_ACQUIRED" -> {
-                // We don't process achievement events
-                log.debug("Ignoring ACHIEVEMENT_ACQUIRED message - not relevant for game lifecycle");
+                AchievementAcquiredPayload payload = objectMapper.convertValue(message, AchievementAcquiredPayload.class);
+                String gameId = payload.resolvedGameId();
+                String playerId = payload.resolvedPlayerId();
+                String achievementType = payload.resolvedAchievementType();
+                if (gameId == null || playerId == null || achievementType == null
+                        || gameId.isBlank() || playerId.isBlank() || achievementType.isBlank()) {
+                    log.warn("Skipping ACHIEVEMENT_ACQUIRED message due to missing fields: {}", message.keySet());
+                    return;
+                }
+                AchievementUnlockedEvent event = toAchievementUnlockedEvent(payload);
+                rabbitTemplate.convertAndSend(RabbitMQSetup.ACHIEVEMENT_UNLOCKED_QUEUE, event);
+                log.info("Published AchievementUnlocked event for game: {}, player: {}, achievement: {}",
+                        gameId, playerId, achievementType);
             }
             default -> log.warn("Unknown message type: {}", messageType);
         }
@@ -138,6 +153,17 @@ public class ExternalChessGameListener {
         );
     }
 
+    private AchievementUnlockedEvent toAchievementUnlockedEvent(AchievementAcquiredPayload payload) {
+        LocalDateTime eventPit = LocalDateTime.ofInstant(parseTimestamp(payload.timestamp()), ZoneOffset.UTC);
+        return new AchievementUnlockedEvent(
+                eventPit,
+                EventCatalog.ACHIEVEMENT_UNLOCKED,
+                payload.resolvedPlayerId(),
+                payload.resolvedAchievementType(),
+                payload.resolvedGameId()
+        );
+    }
+
     private UUID parseRegistrationId(String rawId) {
         try {
             return UUID.fromString(rawId);
@@ -176,6 +202,9 @@ public class ExternalChessGameListener {
         }
         if (hasAnyKey(message, "fromSquare", "from_square", "toSquare", "to_square")) {
             return "MOVE_MADE";
+        }
+        if (hasAnyKey(message, "achievementType", "achievement_type", "achievementDescription", "achievement_description")) {
+            return "ACHIEVEMENT_ACQUIRED";
         }
         if (hasAnyKey(message, "gameId", "game_id") && hasAnyKey(message, "currentFen", "current_fen")) {
             return "GAME_CREATED";
