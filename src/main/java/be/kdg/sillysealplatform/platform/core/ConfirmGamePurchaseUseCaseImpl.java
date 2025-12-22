@@ -8,6 +8,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -15,16 +17,17 @@ public class ConfirmGamePurchaseUseCaseImpl implements ConfirmGamePurchaseUseCas
 
     private final LoadGameLibraryPort loadGameLibraryPort;
     private final LoadGamePort loadGamePort;
-    private final SaveGameLibraryPort saveGameLibraryPort;
-    private final SaveGameHistoryPort saveGameHistoryPort;
+    private final List<SaveGameLibraryPort> saveGameLibraryPorts;
+    private final SaveGameHistoryPort saveGameHistoryPorts;
 
     @Override
     public void handle(ConfirmGamePurchaseCommand command) {
         var loadedGameLibrary = loadGameLibraryPort.loadByOwner(command.playerId());
         var loadedGame = loadGamePort.loadById(command.gameId());
         var gameHistoryStorage = GameHistory.create();
-        saveGameHistoryPort.save(gameHistoryStorage);
         loadedGameLibrary.addGame(loadedGame, gameHistoryStorage, true);
-        saveGameLibraryPort.save(loadedGameLibrary);
+        for (SaveGameLibraryPort saveGameLibraryPort : saveGameLibraryPorts){
+            saveGameLibraryPort.save(loadedGameLibrary);
+        }
     }
 }

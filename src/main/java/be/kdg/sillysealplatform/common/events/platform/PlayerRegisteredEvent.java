@@ -6,6 +6,7 @@ import org.springframework.modulith.events.Externalized;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Externalized("sillyseal.events::platform.player.registered.v1")
 public record PlayerRegisteredEvent(
         UUID playerId,
         String sub,

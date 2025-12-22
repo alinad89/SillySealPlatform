@@ -17,7 +17,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class RegisterPlayerUseCaseImpl implements RegisterPlayerUseCase {
     private final List<SavePlayerPort> savePlayerPorts;
-    private final SaveGameLibraryPort saveGameLibraryPort;
+    private final List<SaveGameLibraryPort> saveGameLibraryPorts;
     private final List<SaveLobbyMembershipPort> saveLobbyMembershipPorts;
 
     @Override
@@ -29,7 +29,9 @@ public class RegisterPlayerUseCaseImpl implements RegisterPlayerUseCase {
             createdPlayer = savePlayerPort.save(createdPlayer);
         }
 
-        saveGameLibraryPort.save(createdPlayerWithGameLibrary.gameLibrary());
+        for (SaveGameLibraryPort saveGameLibraryPort : saveGameLibraryPorts){
+            saveGameLibraryPort.save(createdPlayerWithGameLibrary.gameLibrary());
+        }
         for (SaveLobbyMembershipPort saveLobbyMembershipPort : saveLobbyMembershipPorts) {
             saveLobbyMembershipPort.save(createdPlayerWithGameLibrary.membership());
         }

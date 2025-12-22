@@ -10,6 +10,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -17,13 +19,15 @@ public class AddGameToFavouriteUseCaseImpl implements AddGameToFavouriteUseCase 
 
     private final LoadPlayerPort loadPlayerPort;
     private final LoadGameLibraryPort loadGameLibraryPort;
-    private final SaveGameLibraryPort saveGameLibraryPort;
+    private final List<SaveGameLibraryPort> saveGameLibraryPorts;
 
     @Override
     public void handle(AddGameToFavouriteCommand command) {
         var loadedPlayer = loadPlayerPort.loadPlayerBySub(command.externalReference());
         var loadedGameLibrary = loadGameLibraryPort.loadByOwner(loadedPlayer.getId());
         loadedGameLibrary.addGameToFavourites(command.gameId());
-        saveGameLibraryPort.save(loadedGameLibrary);
+        for (SaveGameLibraryPort saveGameLibraryPort : saveGameLibraryPorts){
+            saveGameLibraryPort.save(loadedGameLibrary);
+        }
     }
 }

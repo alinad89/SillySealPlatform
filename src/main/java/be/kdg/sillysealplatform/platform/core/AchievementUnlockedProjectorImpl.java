@@ -9,12 +9,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
 public class AchievementUnlockedProjectorImpl implements AchievementUnlockedProjector {
     private final LoadGameLibraryPort loadGameLibraryPort;
-    private final SaveGameLibraryPort saveGameLibraryPort;
+    private final List<SaveGameLibraryPort> saveGameLibraryPorts;
     private final LoadPlayerPort loadPlayerPort;
 
     @Override
@@ -22,6 +24,8 @@ public class AchievementUnlockedProjectorImpl implements AchievementUnlockedProj
         var loadedPlayer = loadPlayerPort.loadPlayerBySub(command.subjectId());
         var loadedLibrary = loadGameLibraryPort.loadByOwner(loadedPlayer.getId());
         loadedLibrary.unlockAchievement(command.gameId(), command.achievementKey());
-        saveGameLibraryPort.save(loadedLibrary);
+        for (SaveGameLibraryPort saveGameLibraryPort : saveGameLibraryPorts){
+            saveGameLibraryPort.save(loadedLibrary);
+        }
     }
 }
