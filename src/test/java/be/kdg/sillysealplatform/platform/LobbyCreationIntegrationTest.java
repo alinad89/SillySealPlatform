@@ -5,6 +5,7 @@ import be.kdg.sillysealplatform.platform.adapter.out.entity.GameProjectionJpaEnt
 import be.kdg.sillysealplatform.platform.adapter.out.entity.LobbyJpaEntity;
 import be.kdg.sillysealplatform.platform.adapter.out.repository.GameProjectionJpaRepository;
 import be.kdg.sillysealplatform.platform.adapter.out.repository.LobbyMembershipJpaRepository;
+import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 import be.kdg.sillysealplatform.support.TestHelper;
@@ -95,7 +96,7 @@ class LobbyCreationIntegrationTest {
         LobbyJpaEntity savedLobby = savedMembership.getLobby();
 
         assertEquals(LobbyStatus.WAITING, savedLobby.getStatus());
-        assertFalse(savedLobby.isWithAi());
+        assertEquals(AiType.NONE, savedLobby.getAiType());
         assertEquals(gameId, savedLobby.getGame().getId());
         assertEquals(6, savedLobby.getKey().length());
         assertEquals(UUID.fromString(lobbyId), savedLobby.getId());

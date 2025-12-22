@@ -4,7 +4,9 @@ import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeLobbyModeRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeLobbyStatusRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.request.CreateLobbyRequest;
+import be.kdg.sillysealplatform.platform.adapter.in.request.dto.LobbyMode;
 import be.kdg.sillysealplatform.platform.adapter.in.request.dto.LobbyStatusChangeAction;
+import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
@@ -15,11 +17,12 @@ import be.kdg.sillysealplatform.platform.domain.value.LobbyKey;
 import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;
 import be.kdg.sillysealplatform.platform.port.in.GetMyLobbyQuery;
 import be.kdg.sillysealplatform.platform.port.in.LeaveLobbyUseCase;
-import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPveUseCase;
+import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPveWithMCTSUseCase;
+import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPveWithMLUseCase;
 import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPvpUseCase;
 import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
 import be.kdg.sillysealplatform.platform.port.in.command.CreateLobbyCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPveCommand;
+import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPveWithMLCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPvpCommand;
 import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
 import be.kdg.sillysealplatform.platform.port.in.view.MyLobbyView;
@@ -88,7 +91,9 @@ class LobbyControllerIntegrationTest {
     @Autowired
     private LeaveLobbyUseCase leaveLobbyUseCase;
     @Autowired
-    private SetLobbyModeToPveUseCase setLobbyModeToPveUseCase;
+    private SetLobbyModeToPveWithMCTSUseCase setLobbyModeToPveWithMCTSUseCase;
+    @Autowired
+    private SetLobbyModeToPveWithMLUseCase setLobbyModeToPveWithMLUseCase;
     @Autowired
     private SetLobbyModeToPvpUseCase setLobbyModeToPvpUseCase;
 
@@ -96,7 +101,15 @@ class LobbyControllerIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        reset(createLobbyUseCase, startGameUseCase, getMyLobbyQuery, leaveLobbyUseCase, setLobbyModeToPveUseCase, setLobbyModeToPvpUseCase);
+        reset(
+                createLobbyUseCase,
+                startGameUseCase,
+                getMyLobbyQuery,
+                leaveLobbyUseCase,
+                setLobbyModeToPveWithMCTSUseCase,
+                setLobbyModeToPveWithMLUseCase,
+                setLobbyModeToPvpUseCase
+        );
         CustomPrincipal principal = new CustomPrincipal(USER_ID, Collections.emptySet(), "user@test.com", "user");
         List<GrantedAuthority> authorities = List.of();
         authentication = new UsernamePasswordAuthenticationToken(principal, "token", authorities);
@@ -131,8 +144,13 @@ class LobbyControllerIntegrationTest {
         }
 
         @Bean
-        SetLobbyModeToPveUseCase setLobbyModeToPveUseCase() {
-            return Mockito.mock(SetLobbyModeToPveUseCase.class);
+        SetLobbyModeToPveWithMCTSUseCase setLobbyModeToPveWithMCTSUseCase() {
+            return Mockito.mock(SetLobbyModeToPveWithMCTSUseCase.class);
+        }
+
+        @Bean
+        SetLobbyModeToPveWithMLUseCase setLobbyModeToPveWithMLUseCase() {
+            return Mockito.mock(SetLobbyModeToPveWithMLUseCase.class);
         }
 
         @Bean
@@ -158,7 +176,7 @@ class LobbyControllerIntegrationTest {
                 LobbyId.of(lobbyId),
                 new Game(new GameId(gameId), "Test Game", "desc", "", "", "", "", "", List.of(), List.of(), "", false, new GamePrice(BigDecimal.ZERO)),
                 LobbyStatus.WAITING,
-                false,
+                AiType.NONE,
                 LobbyKey.from("ABC123")
         );
         when(createLobbyUseCase.handle(new CreateLobbyCommand(USER_ID, new GameId(gameId)))).thenReturn(lobby);
@@ -268,32 +286,33 @@ class LobbyControllerIntegrationTest {
     }
 
     @Test
-    void changeGameMode_withAi_setsLobbyToPve() throws Exception {
-        ChangeLobbyModeRequest request = new ChangeLobbyModeRequest(true);
+    void changeGameMode_withMl_setsLobbyToPveWithMl() throws Exception {
+        ChangeLobbyModeRequest request = new ChangeLobbyModeRequest(LobbyMode.PVE_WITH_ML);
 
         mockMvc.perform(authenticated(
-                        patch("/api/lobbies/me/with-ai")
+                        patch("/api/lobbies/me/ai-type")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(request))
                 ))
                 .andExpect(status().isNoContent());
 
-        verify(setLobbyModeToPveUseCase).handle(new SetLobbyModeToPveCommand(USER_ID));
+        verify(setLobbyModeToPveWithMLUseCase).handle(new SetLobbyModeToPveWithMLCommand(USER_ID));
         verify(setLobbyModeToPvpUseCase, never()).handle(any());
     }
 
     @Test
     void changeGameMode_withoutAi_setsLobbyToPvp() throws Exception {
-        ChangeLobbyModeRequest request = new ChangeLobbyModeRequest(false);
+        ChangeLobbyModeRequest request = new ChangeLobbyModeRequest(LobbyMode.PVP);
 
         mockMvc.perform(authenticated(
-                        patch("/api/lobbies/me/with-ai")
+                        patch("/api/lobbies/me/ai-type")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(request))
                 ))
                 .andExpect(status().isNoContent());
 
         verify(setLobbyModeToPvpUseCase).handle(new SetLobbyModeToPvpCommand(USER_ID));
-        verify(setLobbyModeToPveUseCase, never()).handle(any());
+        verify(setLobbyModeToPveWithMLUseCase, never()).handle(any());
+        verify(setLobbyModeToPveWithMCTSUseCase, never()).handle(any());
     }
 }

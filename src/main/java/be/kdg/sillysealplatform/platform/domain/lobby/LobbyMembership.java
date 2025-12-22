@@ -3,6 +3,7 @@ package be.kdg.sillysealplatform.platform.domain.lobby;
 import be.kdg.sillysealplatform.common.events.DomainEvent;
 import be.kdg.sillysealplatform.common.events.platform.GameSessionCreatedEvent;
 import be.kdg.sillysealplatform.platform.domain.Player;
+import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.exceptions.PlayerAlreadyInLobbyException;
 import be.kdg.sillysealplatform.platform.domain.exceptions.SessionIsNotReadyException;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
@@ -11,7 +12,6 @@ import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 @Getter
 public class LobbyMembership {
@@ -98,9 +98,18 @@ public class LobbyMembership {
         this.otherParticipants = new ArrayList<>();
     }
 
+    @Deprecated
     public void setLobbyToPveMode() {
         this.lobby.setPveMode();
     }
+    public void setLobbyToPveModeWithMl() {
+        this.lobby.setPveModeWithMl();
+    }
+
+    public void setLobbyToPveModeWithMcts() {
+        this.lobby.setPveModeWithMcts();
+    }
+
     public void setLobbyToPvpMode() {
         this.lobby.setPvpMode();
     }

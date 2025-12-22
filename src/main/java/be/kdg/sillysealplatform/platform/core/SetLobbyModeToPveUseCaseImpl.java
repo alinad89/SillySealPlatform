@@ -14,6 +14,7 @@ import java.util.List;
 @Service
 @Transactional
 @RequiredArgsConstructor
+@Deprecated
 public class SetLobbyModeToPveUseCaseImpl implements SetLobbyModeToPveUseCase {
 
     private final LoadLobbyMembershipPort loadLobbyMembershipPort;
