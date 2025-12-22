@@ -131,7 +131,8 @@ cat > "$METADATA_FILE" << 'EOF'
   "shortDescription": "Simple Tic Tac Toe game.",
   "tags": ["RACING"],
   "version": "1.0.0",
-  "url": ""
+  "url": "",
+  "priceUnits": 0
 }
 EOF
 
