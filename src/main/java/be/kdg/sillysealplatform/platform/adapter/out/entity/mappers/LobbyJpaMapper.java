@@ -20,7 +20,6 @@ public final class LobbyJpaMapper {
                 GameProjectionJpaMapper.fromJpa(entity.getGame()),
                 entity.getStatus(),
                 entity.getAiType(),
-                entity.getAiDifficulty(),
                 LobbyKey.from(entity.getKey())
         );
     }
@@ -35,7 +34,6 @@ public final class LobbyJpaMapper {
                 GameProjectionJpaMapper.toJpa(lobby.getGame()),
                 lobby.getStatus(),
                 lobby.getAiType(),
-                lobby.getAiDifficulty(),
                 lobby.getKey() != null ? lobby.getKey().value() : null
         );
     }

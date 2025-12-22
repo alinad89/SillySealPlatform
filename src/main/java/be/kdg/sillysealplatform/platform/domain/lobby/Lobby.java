@@ -1,6 +1,5 @@
 package be.kdg.sillysealplatform.platform.domain.lobby;
 
-import be.kdg.sillysealplatform.common.events.SelfPlayDifficulty;
 import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
