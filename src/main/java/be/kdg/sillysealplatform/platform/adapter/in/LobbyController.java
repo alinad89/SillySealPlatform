@@ -41,8 +41,7 @@ public class LobbyController {
         Lobby l = createLobbyUseCase.handle(new CreateLobbyCommand(
                 user.subjectId(),
                 new GameId(UUID.fromString(request.gameId())),
-                request.aiType(),
-                request.aiDifficulty()
+                request.aiType()
         ));
         return ResponseEntity.status(HttpStatus.CREATED).body(new NewLobbyResponse(l.getId().id().toString(),
                 l.getKey().value()));

@@ -7,7 +7,6 @@ import be.kdg.sillysealplatform.platform.domain.value.GameId;
 public record CreateLobbyCommand(
         String sub,
         GameId gameId,
-        AiType aiType,
-        SelfPlayDifficulty aiDifficulty
+        AiType aiType
 ) {
 }

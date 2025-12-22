@@ -14,29 +14,27 @@ public class Lobby {
     private Game game;
     private LobbyStatus status;
     private AiType aiType;
-    private SelfPlayDifficulty aiDifficulty;
     private LobbyKey key;
 
-    private Lobby(LobbyId id, Game game, LobbyStatus status, AiType aiType, SelfPlayDifficulty aiDifficulty, LobbyKey key) {
+    private Lobby(LobbyId id, Game game, LobbyStatus status, AiType aiType, LobbyKey key) {
         this.id = id;
         this.game = game;
         this.status = status;
         this.aiType = aiType;
-        this.aiDifficulty = aiDifficulty;
         this.key = key;
     }
 
-    private Lobby(Game game, LobbyStatus status, AiType aiType, SelfPlayDifficulty aiDifficulty, LobbyKey key) {
-        this(LobbyId.random(), game, status, aiType, aiDifficulty, key);
+    private Lobby(Game game, LobbyStatus status, AiType aiType, LobbyKey key) {
+        this(LobbyId.random(), game, status, aiType, key);
     }
 
-    protected static Lobby create(Game game, AiType aiType, SelfPlayDifficulty aiDifficulty) {
-        return new Lobby(game, LobbyStatus.WAITING, aiType, aiDifficulty, LobbyKey.random6());
+    protected static Lobby create(Game game, AiType aiType) {
+        return new Lobby(game, LobbyStatus.WAITING, aiType, LobbyKey.random6());
     }
 
     public static Lobby rehydrate(LobbyId lobbyId, Game game, LobbyStatus status, AiType aiType,
-                           SelfPlayDifficulty aiDifficulty, LobbyKey key) {
-        return new Lobby(lobbyId, game, status, aiType, aiDifficulty, key);
+                           LobbyKey key) {
+        return new Lobby(lobbyId, game, status, aiType, key);
     }
 
     protected void startGame() {

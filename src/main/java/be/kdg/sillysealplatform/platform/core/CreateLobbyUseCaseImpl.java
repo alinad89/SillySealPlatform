@@ -29,7 +29,7 @@ public class CreateLobbyUseCaseImpl implements CreateLobbyUseCase {
         Player player = loadPlayerPort.loadPlayerBySub(command.sub());
         Game game = loadGamePort.loadById(command.gameId());
         var membership = loadLobbyMembershipPort.loadByPlayerId(player.getId());
-        membership.createLobby(game, command.aiType(), command.aiDifficulty());
+        membership.createLobby(game, command.aiType());
         for (SaveLobbyMembershipPort port : saveLobbyMembershipPorts) {
             membership = port.save(membership);
         }

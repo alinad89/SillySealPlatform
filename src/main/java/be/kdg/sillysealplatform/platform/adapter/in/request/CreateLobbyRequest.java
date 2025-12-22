@@ -5,7 +5,6 @@ import be.kdg.sillysealplatform.common.events.SelfPlayDifficulty;
 
 public record CreateLobbyRequest(
         String gameId,
-        AiType aiType,
-        SelfPlayDifficulty aiDifficulty
+        AiType aiType
 ) {
 }
