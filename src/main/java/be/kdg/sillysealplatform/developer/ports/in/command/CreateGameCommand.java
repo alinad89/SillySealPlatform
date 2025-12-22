@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.developer.ports.in.command;
 
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.GamePrice;
 import be.kdg.sillysealplatform.developer.domain.GameTags;
 
 import java.util.List;
@@ -16,6 +17,7 @@ public record CreateGameCommand(
         String url,
         String thumbnailUrl,
         String coverImageUrl,
-        String backendBundleUrl
+        String backendBundleUrl,
+        GamePrice price
 ) {
 }

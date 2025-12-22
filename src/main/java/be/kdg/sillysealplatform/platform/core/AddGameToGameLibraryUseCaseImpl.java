@@ -1,0 +1,37 @@
+package be.kdg.sillysealplatform.platform.core;
+
+import be.kdg.sillysealplatform.platform.domain.GameHistory;
+import be.kdg.sillysealplatform.platform.port.in.AddGameToGameLibraryUseCase;
+import be.kdg.sillysealplatform.platform.port.out.SaveGameHistoryPort;
+import be.kdg.sillysealplatform.platform.port.in.command.AddGameToGameLibraryCommand;
+import be.kdg.sillysealplatform.platform.port.out.LoadGameLibraryPort;
+import be.kdg.sillysealplatform.platform.port.out.LoadGamePort;
+import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
+import be.kdg.sillysealplatform.platform.port.out.SaveGameLibraryPort;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class AddGameToGameLibraryUseCaseImpl implements AddGameToGameLibraryUseCase {
+
+    private final LoadGameLibraryPort loadGameLibraryPort;
+    private final LoadGamePort loadGamePort;
+    private final SaveGameLibraryPort saveGameLibraryPort;
+    private final LoadPlayerPort loadPlayerPort;
+    private final SaveGameHistoryPort saveGameHistoryPort;
+
+
+    @Override
+    public void handle(AddGameToGameLibraryCommand command) {
+        var loadedPlayer = loadPlayerPort.loadPlayerBySub(command.externalReference());
+        var loadedGameLibrary = loadGameLibraryPort.loadByOwner(loadedPlayer.getId());
+        var loadedGame = loadGamePort.loadById(command.gameId());
+        var gameHistoryStorage = GameHistory.create();
+        saveGameHistoryPort.save(gameHistoryStorage);
+        loadedGameLibrary.addGame(loadedGame, gameHistoryStorage, false);
+        saveGameLibraryPort.save(loadedGameLibrary);
+    }
+}

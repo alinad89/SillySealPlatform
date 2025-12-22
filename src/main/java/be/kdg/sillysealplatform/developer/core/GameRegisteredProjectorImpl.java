@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -50,7 +51,8 @@ public class GameRegisteredProjectorImpl implements GameRegisteredProjector {
                 command.coverImageUrl(),
                 null,
                 developer.getId(),
-                achievements
+                achievements,
+                new GamePrice(BigDecimal.ZERO)
         );
 
         for (SaveGamePort port : saveGamePorts) {

@@ -8,6 +8,7 @@ import be.kdg.sillysealplatform.developer.adapters.out.repository.AdminJpaReposi
 import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRepository;
 import be.kdg.sillysealplatform.developer.adapters.out.repository.GameJpaRepository;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
+import be.kdg.sillysealplatform.developer.domain.GameTags;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -16,6 +17,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -69,12 +71,13 @@ public class TestHelper {
         GameJpaEntity game = new GameJpaEntity(
                 UUID.randomUUID(),
                 developerId,
+                BigDecimal.ZERO,
                 name,
                 description,
                 "Game rules",
                 "Short description",
                 "1.0.0",
-                new ArrayList<>(),
+                new ArrayList<GameTags>(),
                 null,
                 new ArrayList<>(),
                 "https://example.com/thumb.png",
@@ -134,5 +137,4 @@ public class TestHelper {
         });
     }
 }
-
 

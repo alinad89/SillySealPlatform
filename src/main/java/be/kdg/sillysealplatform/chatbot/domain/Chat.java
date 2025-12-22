@@ -7,6 +7,7 @@ import be.kdg.sillysealplatform.common.events.DomainEvent;
 import be.kdg.sillysealplatform.common.events.chatbot.MessageToChatbotSentEvent;
 import lombok.Getter;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -31,7 +32,7 @@ public class Chat {
     }
 
     public static Chat create(UserId user, String messageContent) {
-        var chat = new Chat(user, new Message(false,messageContent));
+        var chat = new Chat(user, new Message(false,messageContent,LocalDateTime.now()));
         chat.addSentEvent();
         return chat;
     }
@@ -42,14 +43,14 @@ public class Chat {
 
     public void postMessage(String messageContent) {
         var list = new ArrayList<Message>(this.getMessages());
-        list.add(new Message(false, messageContent));
+        list.add(new Message(false, messageContent, LocalDateTime.now()));
         this.messages = list;
         this.addSentEvent();
     }
 
     public void postAnswer(String messageContent) {
         var list = new ArrayList<Message>(this.getMessages());
-        list.add(new Message(true, messageContent));
+        list.add(new Message(true, messageContent,LocalDateTime.now()));
         this.messages = list;
     }
 

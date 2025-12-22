@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.chatbot.adapter.out;
 
 import be.kdg.sillysealplatform.chatbot.domain.Chat;
-import be.kdg.sillysealplatform.chatbot.port.out.SaveChatPort;
+import be.kdg.sillysealplatform.chatbot.port.out.chat.SaveChatPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Component;
@@ -19,7 +19,7 @@ public class ChatWebSocketAdapter implements SaveChatPort {
         }
 
         var latestMessage = messages.getLast();
-        var destination = "/ws/chats/%s".formatted(chat.getChatId().id().toString());
+        var destination = "/topic/chats/%s".formatted(chat.getChatId().id().toString());
         messagingTemplate.convertAndSend(destination, latestMessage);
         return chat;
     }

@@ -12,12 +12,10 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/players")
+@RequestMapping("/api/social/players")
 @RequiredArgsConstructor
 public class PlayerController {
-
     private final ListAllPlayersQuery listAllPlayersQuery;
-
     @GetMapping
     public ResponseEntity<List<FriendResponse>> getAllPlayers() {
         var players = listAllPlayersQuery.listAllPlayers().stream()

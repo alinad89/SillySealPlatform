@@ -2,10 +2,12 @@ package be.kdg.sillysealplatform.developer.domain;
 
 import be.kdg.sillysealplatform.common.events.*;
 import be.kdg.sillysealplatform.common.events.platform.AchievementEventPayload;
+import be.kdg.sillysealplatform.common.events.platform.GamePricePayload;
 import be.kdg.sillysealplatform.common.events.platform.GamePublishedEvent;
 import be.kdg.sillysealplatform.developer.domain.exception.*;
 import lombok.Getter;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,6 +36,7 @@ public class Game {
 
     private DeveloperId developerId;
     List<Achievement> achievements = new ArrayList<>();
+    private GamePrice price;
 
     private final List<DomainEvent> events = new ArrayList<>();
 
@@ -49,7 +52,8 @@ public class Game {
             String coverImageUrl,
             String backendBundleUrl,
             DeveloperId developerId,
-            boolean isExternal
+            boolean isExternal,
+            GamePrice price
     ) {
         this(
                 new GameId(UUID.randomUUID()),
@@ -67,7 +71,8 @@ public class Game {
                 LocalDateTime.now(),
                 backendBundleUrl,
                 developerId,
-                new ArrayList<>()
+                new ArrayList<>(),
+                price
         );
         if (isExternal) {
             List<String> tagStrings = this.tags.stream()
@@ -95,7 +100,8 @@ public class Game {
                     this.version,
                     achievementPayloads,
                     this.url,
-                    isExternal
+                    isExternal,
+                    new GamePricePayload(price.amount())
             ));
         }
     }
@@ -118,7 +124,8 @@ public class Game {
             LocalDateTime updatedAt,
             String backendBundleUrl,
             DeveloperId developerId,
-            List<Achievement> achievements
+            List<Achievement> achievements,
+            GamePrice price
     ) {
         this.id = id;
         this.name = name;
@@ -136,6 +143,7 @@ public class Game {
         this.backendBundleUrl = backendBundleUrl;
         this.developerId = developerId;
         this.achievements = achievements != null ? new ArrayList<>(achievements) : new ArrayList<>();
+        this.price = price;
     }
 
 
@@ -192,7 +200,8 @@ public class Game {
                 this.version,
                 achievementPayloads,
                 this.url,
-                false // Not external
+                false, // Not external
+                new GamePricePayload(price.amount())
         ));
 
         if (this.backendBundleUrl != null && !this.backendBundleUrl.isBlank()) {
@@ -304,9 +313,9 @@ public class Game {
     ) {
         ensureOwnedBy(developerId);
 
-        if (this.status != GameStatus.IN_DEVELOPMENT) {
-            throw new AchievementModificationNotAllowedException(this.id, this.status);
-        }
+//        if (this.status != GameStatus.IN_DEVELOPMENT) {
+//            throw new AchievementModificationNotAllowedException(this.id, this.status);
+//        }
 
         Achievement achievement = Achievement.create(name, instructions, iconUrl);
 
@@ -351,9 +360,9 @@ public class Game {
     ) {
         ensureOwnedBy(developerId);
 
-        if (this.status != GameStatus.IN_DEVELOPMENT) {
-            throw new AchievementModificationNotAllowedException(this.id, this.status);
-        }
+//        if (this.status != GameStatus.IN_DEVELOPMENT) {
+//            throw new AchievementModificationNotAllowedException(this.id, this.status);
+//        }
 
         Achievement target = this.achievements.stream()
                 .filter(a -> a.getId().equals(achievementId))

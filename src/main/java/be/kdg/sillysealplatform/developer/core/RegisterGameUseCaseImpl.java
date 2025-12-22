@@ -38,7 +38,8 @@ public class RegisterGameUseCaseImpl implements RegisterGameUseCase {
                 command.thumbnailUrl(),
                 command.coverImageUrl(),
                 command.backendBundleUrl(),
-                command.developerId()
+                command.developerId(),
+                command.price()
         );
         for (SaveGamePort port : saveGamePorts) {
             game = port.save(game);

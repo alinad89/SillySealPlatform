@@ -89,7 +89,8 @@ Option 2 - url (the game is hosted externally) + no backendFiles
   "shortDescription": "String",
   "tags": ["String"],
   "version": "String",
-  "backendFiles": "MultipartFile"
+  "backendFiles": "MultipartFile",
+  "priceUnits": "BigDecimal"
 }
 ```
 
@@ -191,7 +192,6 @@ Retrieve all games for the current developer / context. If admin is making a req
 [
   {
     "id": "String",
-    "key": "String",
     "name": "String",
     "description": "String",
     "thumbnailUrl": "String",
@@ -200,12 +200,15 @@ Retrieve all games for the current developer / context. If admin is making a req
     "shortDescription": "String",
     "tags": ["String"],
     "version": "String",
-    "url": "String"
+    "status": "String",
+    "priceAmount": "BigDecimal"
   }
 ]
 ```
 
-- **Possible error codes:** `401`, `500`
+- **Possible status values:** `IN_DEVELOPMENT`, `READY_FOR_PUBLISHING`, `ONLINE`, `IN_DEPLOYMENT`, `REJECTED`
+
+- **Possible error codes:** `401`, `403`, `500`
 
 ---
 
@@ -524,6 +527,26 @@ Create new player
 
 - **Possible error codes:** `401`, `403`, `500`
 
+#### GET `/api/players` - gets all the players excluding logged in and can search by username
+
+Create new player
+- **Auth:** JWT required
+- **Request body:** none
+- **Search params:** `username`
+- **Response:** 200/204
+- **Response body:**
+
+```json
+[
+  {
+    "id": "String",
+    "username": "String"
+  }  
+]
+```
+
+- **Possible error codes:** `401`, `500`
+
 
 #### POST `/api/lobbies` - create new lobby
 
@@ -623,7 +646,6 @@ Retrieve all games for the platform
 [
   {
     "id": "String",
-    "key": "String",
     "name": "String",
     "description": "String",
     "thumbnailUrl": "String",
@@ -632,7 +654,7 @@ Retrieve all games for the platform
     "shortDescription": "String",
     "tags": ["String"],
     "version": "String",
-    "url": "String"
+    "priceAmount": "BigDecimal"
   }
 ]
 ```
@@ -652,25 +674,25 @@ Retrieve all games for the platform
 ```json
 {
   "id": "String",
-  "key": "String",
   "name": "String",
   "description": "String",
   "thumbnailUrl": "String",
   "coverImageUrl": "String",
   "rules": "String",
   "shortDescription": "String",
-  "tags": ["String"],
+  "tags": [
+    "String"
+  ],
   "version": "String",
   "achievements": [
-	  {
-		  id: String,
-		  name:String,
-		  iconUrl:String,
-		  instructions: String,
-	  }
+    {
+      "id": "String",
+      "name": "String",
+      "iconUrl": "String",
+      "instructions": "String"
+    }
   ],
-  "url": "String"
-
+  "priceAmount": "BigDecimal"
 }
 ```
 
@@ -686,13 +708,11 @@ Get my game library
 - **Response body:**
 
 ```json
-{
-	games: [
+[
 		{
 			game:
 				{
 				  "id": "String",
-				  "key": "String",
 				  "name": "String",
 				  "description": "String",
 				  "thumbnailUrl": "String",
@@ -709,13 +729,11 @@ Get my game library
 						  instructions: String,
 						  achievementsObtained:boolean
 					  }
-				  ],
-				  "url": "String"
+				  ]
 				},
 			favourite: boolean
 		}
-	]
-}
+]
 ```
 
 - **Possible error codes:** `401`, `403`, `500`
@@ -737,15 +755,21 @@ Add a new game to library
 - **Possible error codes:** `401`, `403`, `500`
 
 
-#### PATCH `/api/game-libraries/me/games/{id}` - add game to favourite
+#### PATCH `/api/game-libraries/me/games/{id}` - add/remove game to/from favourite
 
 Add a game to favourite
 - **Auth:** JWT required
-- **Request body:** none
+- **Request body:**
+
+```json
+{
+  "action": String
+}
+```
 - **Response:** 204
 - **Response body:** none
 - **Possible error codes:** `401`, `403`, `500`
-
+- **Possible actions:** `MARK_AS_FAVOURITE`, `REMOVE_FROM_FAVOURITE`
 
 #### POST `/api/games/{id}/purchase-session` - create purchase session
 
@@ -821,6 +845,12 @@ Get all friends
 	}
 ]
 ```
+
+#### DELETE `/api/friend-lists/me/friends/{playerId}` - remove a friend from current user's friendlist
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 204
+- **Response body:** none
 
 invite friend to lobby
 #### POST `/api/lobby-invitations` - create a lobby invite

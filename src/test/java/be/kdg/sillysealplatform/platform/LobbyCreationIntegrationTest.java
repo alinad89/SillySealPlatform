@@ -24,7 +24,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import java.util.ArrayList;
+import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -139,12 +140,13 @@ class LobbyCreationIntegrationTest {
                 "Demo rules",
                 "Demo short",
                 "1.0.0",
-                new ArrayList<>(List.of(GameTags.RACING)),
+                BigDecimal.ZERO,
+                new HashSet<>(List.of(GameTags.RACING)),
                 "https://example.com",
                 "https://example.com/thumb.png",
                 "https://example.com/cover.png",
                 false,
-                new ArrayList<>()
+                new HashSet<>()
         );
         return gameProjectionJpaRepository.saveAndFlush(entity).getId();
     }

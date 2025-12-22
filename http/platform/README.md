@@ -10,7 +10,7 @@ Run:
 cd http/platform
 LOBBY_IDS=<lobby-uuid>[,<another-id>] \
 CHAT_IDS=<chat-id> \
-WS_URL=http://localhost:8080/ws \
+WS_URL=http://localhost:8082/ws \
 node ws-listener.js
 ```
 - Subscribes to `/topic/game-sessions/{lobbyId}` and `/topic/game-sessions/{lobbyId}/finished` for each lobby ID.

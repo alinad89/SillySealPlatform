@@ -1,12 +1,19 @@
 package be.kdg.sillysealplatform.platform.domain;
 
+import be.kdg.sillysealplatform.platform.domain.exceptions.GameIsNotPresentInLibrary;
+import be.kdg.sillysealplatform.platform.domain.exceptions.NonFreeGameCannotBeAddedToLibraryException;
+import be.kdg.sillysealplatform.platform.domain.value.Game;
+import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
 import be.kdg.sillysealplatform.platform.domain.value.OwnedGame;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+@Slf4j
 @Getter
 public class GameLibrary {
     private GameLibraryId id;
@@ -28,5 +35,47 @@ public class GameLibrary {
 
     public static GameLibrary rehydrate(GameLibraryId id, List<OwnedGame> games) {
         return new GameLibrary(id, games);
+    }
+
+    public void addGame(Game game, GameHistory history, boolean paid) {
+        log.debug("Adding game {}", game);
+        if (game.price().amount().compareTo(BigDecimal.ZERO) == 0 || paid) {
+            var convertedGame = new OwnedGame(game,false,new ArrayList<>(),history.getId());
+            this.getGames().add(convertedGame);
+        } else {
+            throw new NonFreeGameCannotBeAddedToLibraryException("You have to pay for this game to add to the library");
+        }
+    }
+
+    public void addGameToFavourites(GameId gameId) {
+        var ownedGameToBeMarked = findOwnedGameByGameId(gameId);
+        this.getGames().remove(ownedGameToBeMarked);
+        var ownedGameMarkedAsFavourite = ownedGameToBeMarked.markAsFavourite();
+        this.getGames().add(ownedGameMarkedAsFavourite);
+    }
+
+    public void removeGameFromFavourites(GameId gameId) {
+        var ownedGameToBeUnmarked = findOwnedGameByGameId(gameId);
+        this.getGames().remove(ownedGameToBeUnmarked);
+        var ownedGameUnmarked = ownedGameToBeUnmarked.removeFavourite();
+        this.getGames().add(ownedGameUnmarked);
+    }
+
+    public OwnedGame findOwnedGameByGameId(GameId gameId) {
+        return this.getGames()
+                .stream()
+                .filter(g -> g.game().id().equals(gameId))
+                .findFirst()
+                .orElseThrow(() -> new GameIsNotPresentInLibrary("This user doesn't own this game to mark it as favourite"));
+    }
+
+    public void unlockAchievement(GameId gameId, String achievementKey) {
+        var ownedGame = findOwnedGameByGameId(gameId);
+        var achievement = ownedGame.game().achievements()
+                .stream()
+                .filter(a -> a.name().equals(achievementKey))
+                .findFirst()
+                .orElseThrow();
+        ownedGame.achievementsObtained().add(achievement.id());
     }
 }

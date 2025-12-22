@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.platform.domain.lobby;
 
 import be.kdg.sillysealplatform.common.events.DomainEvent;
+import be.kdg.sillysealplatform.common.events.platform.GameSessionCreatedEvent;
 import be.kdg.sillysealplatform.platform.domain.Player;
 import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.exceptions.PlayerAlreadyInLobbyException;
@@ -11,6 +12,7 @@ import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Getter
 public class LobbyMembership {
@@ -80,6 +82,7 @@ public class LobbyMembership {
         this.lobby.markAsInGame();
         this.link = GAME_GATEWAY_DEFAULT_PATH +
                 this.lobby.getGame().id().id().toString() + "/sessions/" + sessionId;
+        registerEvent(new GameSessionCreatedEvent(link, this.lobby.getId().id()) );
     }
 
     public String getSession() {
@@ -90,10 +93,17 @@ public class LobbyMembership {
     }
 
     public void finishSession() {
-        //TODO: Add to game history
+        this.lobby.markAsFinished();
         this.lobby = null;
         this.link = null;
         this.otherParticipants = new ArrayList<>();
+    }
+
+    public void setLobbyToPveMode() {
+        this.lobby.setPveMode();
+    }
+    public void setLobbyToPvpMode() {
+        this.lobby.setPvpMode();
     }
 
 
@@ -105,7 +115,7 @@ public class LobbyMembership {
 
     public List<DomainEvent> pullEvents() {
         List<DomainEvent> copy = List.copyOf(events);
-        events.clear();
+//        events.clear();
         return copy;
     }
 }

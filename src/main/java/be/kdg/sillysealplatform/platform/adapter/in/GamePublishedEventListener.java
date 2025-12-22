@@ -5,6 +5,7 @@ import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
 import be.kdg.sillysealplatform.platform.domain.value.Achievement;
 import be.kdg.sillysealplatform.platform.domain.value.AchievementId;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
+import be.kdg.sillysealplatform.platform.domain.value.GamePrice;
 import be.kdg.sillysealplatform.platform.port.in.GamePublishedProjector;
 import be.kdg.sillysealplatform.platform.port.in.command.RegisterGameCommand;
 import lombok.RequiredArgsConstructor;
@@ -31,7 +32,8 @@ public class GamePublishedEventListener {
                 event.achievements().stream().map(a -> new Achievement(new AchievementId(a.id()),
                         a.name(),a.iconUrl(),a.instructions())).toList(),
                 event.url(),
-                event.external()
+                event.external(),
+                new GamePrice(event.price().amount())
         ));
     }
 }

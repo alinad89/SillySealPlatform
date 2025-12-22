@@ -1,11 +1,13 @@
 package be.kdg.sillysealplatform.common.events.platform;
 
 import be.kdg.sillysealplatform.common.events.DomainEvent;
+import org.springframework.modulith.events.Externalized;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+@Externalized("sillyseal.events::platform.game.published.v1")
 public record GamePublishedEvent(
         UUID id,
         String name,
@@ -19,6 +21,7 @@ public record GamePublishedEvent(
         List<AchievementEventPayload> achievements,
         String url,
         boolean external,
+        GamePricePayload price,
         LocalDateTime eventPit
 ) implements DomainEvent {
 
@@ -34,7 +37,8 @@ public record GamePublishedEvent(
             String version,
             List<AchievementEventPayload> achievements,
             String url,
-            boolean external
+            boolean external,
+            GamePricePayload price
     ) {
         this(
                 id,
@@ -49,6 +53,7 @@ public record GamePublishedEvent(
                 achievements,
                 url,
                 external,
+                price,
                 LocalDateTime.now()
         );
     }

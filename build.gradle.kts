@@ -61,6 +61,13 @@ dependencies {
     //keycloak admin
     implementation("org.keycloak:keycloak-admin-client:26.0.3")
 
+    // stripe
+    implementation("com.stripe:stripe-java:24.6.0") // Check for latest version
+
+    // Testcontainers
+    testImplementation("org.testcontainers:junit-jupiter")
+    testImplementation("org.testcontainers:postgresql")
+
 }
 
 dependencyManagement {

@@ -2,7 +2,7 @@ package be.kdg.sillysealplatform.chatbot.core;
 
 import be.kdg.sillysealplatform.chatbot.domain.PlatformInfo;
 import be.kdg.sillysealplatform.chatbot.port.in.GetPlatformQuery;
-import be.kdg.sillysealplatform.chatbot.port.out.LoadPlatformInfoPort;
+import be.kdg.sillysealplatform.chatbot.port.out.platform.LoadPlatformInfoPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

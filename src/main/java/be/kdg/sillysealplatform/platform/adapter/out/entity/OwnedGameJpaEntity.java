@@ -15,8 +15,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.UuidGenerator;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -41,5 +41,8 @@ public class OwnedGameJpaEntity {
     @ElementCollection
     @CollectionTable(name = "owned_game_achievements", joinColumns = @JoinColumn(name = "owned_game_id"))
     @Column(name = "achievement_id")
-    private List<UUID> achievementsObtained = new ArrayList<>();
+    private Set<UUID> achievementsObtained = new HashSet<>();
+
+    @Column(name = "game_history_id", nullable = false)
+    private UUID gameHistoryId;
 }

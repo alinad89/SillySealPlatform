@@ -3,7 +3,7 @@ package be.kdg.sillysealplatform.chatbot.core;
 import be.kdg.sillysealplatform.chatbot.domain.Chat;
 import be.kdg.sillysealplatform.chatbot.port.in.GetChatsQuery;
 import be.kdg.sillysealplatform.chatbot.port.in.queries.GetChatsOfUserQuery;
-import be.kdg.sillysealplatform.chatbot.port.out.LoadChatPort;
+import be.kdg.sillysealplatform.chatbot.port.out.chat.LoadChatPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

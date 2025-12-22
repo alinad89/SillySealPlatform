@@ -3,7 +3,7 @@ package be.kdg.sillysealplatform.chatbot.adapter.out;
 import be.kdg.sillysealplatform.chatbot.adapter.out.mapper.PlatformInfoMapper;
 import be.kdg.sillysealplatform.chatbot.adapter.out.repository.PlatformInfoRepository;
 import be.kdg.sillysealplatform.chatbot.domain.PlatformInfo;
-import be.kdg.sillysealplatform.chatbot.port.out.SavePlatformInfoPort;
+import be.kdg.sillysealplatform.chatbot.port.out.platform.SavePlatformInfoPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 

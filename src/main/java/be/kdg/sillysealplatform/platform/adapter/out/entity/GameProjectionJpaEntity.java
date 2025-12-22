@@ -15,8 +15,9 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -46,11 +47,14 @@ public class GameProjectionJpaEntity {
     @Column(nullable = false)
     private String version;
 
+    @Column(name = "price_units", nullable = false)
+    private BigDecimal price;
+
     @ElementCollection
     @CollectionTable(name = "game_projection_tags", joinColumns = @JoinColumn(name = "game_id"))
     @Column(name = "tag")
     @Enumerated(EnumType.STRING)
-    private List<GameTags> tags = new ArrayList<>();
+    private Set<GameTags> tags = new HashSet<>();
 
     private String url;
 
@@ -65,7 +69,7 @@ public class GameProjectionJpaEntity {
 
     @ElementCollection
     @CollectionTable(name = "game_projection_achievements", joinColumns = @JoinColumn(name = "game_id"))
-    private List<ProjectionAchievementEmbeddable> achievements = new ArrayList<>();
+    private Set<ProjectionAchievementEmbeddable> achievements = new HashSet<>();
 
     @Embeddable
     @Getter
