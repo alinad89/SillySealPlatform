@@ -82,7 +82,7 @@ class LobbyCreationIntegrationTest {
         var result = mockMvc.perform(post("/api/lobbies")
                         .with(authentication(playerAuthentication()))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(gameId.toString(), AiType.NONE, null))))
+                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(gameId.toString()))))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.lobbyId", notNullValue()))
                 .andExpect(jsonPath("$.key", notNullValue()))
@@ -112,7 +112,7 @@ class LobbyCreationIntegrationTest {
         mockMvc.perform(post("/api/lobbies")
                         .with(authentication(playerAuthentication()))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(missingGameId.toString(), AiType.NONE, null))))
+                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(missingGameId.toString()))))
                 .andExpect(status().isInternalServerError());
 
         Long lobbyCount = jdbcTemplate.queryForObject("select count(*) from lobbies", Long.class);
@@ -125,7 +125,7 @@ class LobbyCreationIntegrationTest {
 
         mockMvc.perform(post("/api/lobbies")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(gameId.toString(), AiType.NONE, null))))
+                        .content(objectMapper.writeValueAsString(new CreateLobbyPayload(gameId.toString()))))
                 .andExpect(status().isUnauthorized());
 
         assertEquals(0, lobbyMembershipJpaRepository.count());
@@ -181,6 +181,6 @@ class LobbyCreationIntegrationTest {
         );
     }
 
-    private record CreateLobbyPayload(String gameId, AiType aiType, be.kdg.sillysealplatform.common.events.SelfPlayDifficulty aiDifficulty) {
+    private record CreateLobbyPayload(String gameId) {
     }
 }
