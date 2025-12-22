@@ -846,6 +846,12 @@ Get all friends
 ]
 ```
 
+#### DELETE `/api/friend-lists/me/friends/{playerId}` - remove a friend from current user's friendlist
+- **Auth:** JWT required
+- **Request body:** none
+- **Response:** 204
+- **Response body:** none
+
 invite friend to lobby
 #### POST `/api/lobby-invitations` - create a lobby invite
 - **Auth:** JWT required
