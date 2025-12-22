@@ -27,6 +27,9 @@ public class GameJpaEntity {
     @Column(name = "developer_id", nullable = false)
     private UUID developerId;   // NEW
 
+    @Column(name = "api_key", nullable = false)
+    private UUID apiKey;
+
     @Column(name = "price_units", nullable = false)
     private BigDecimal price;
 

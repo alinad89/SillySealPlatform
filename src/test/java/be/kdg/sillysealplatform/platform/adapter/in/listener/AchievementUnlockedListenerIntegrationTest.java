@@ -39,7 +39,7 @@ class AchievementUnlockedListenerIntegrationTest {
 
         UnlockAchievementCommand command = captor.getValue();
         assertEquals(event.subjectId(), command.subjectId());
-        assertEquals(event.achievementKey(), command.achievementKey());
+        assertEquals(event.achievementName(), command.achievementKey());
         assertEquals(gameId, command.gameId().id());
     }
 

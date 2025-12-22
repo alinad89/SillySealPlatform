@@ -11,6 +11,7 @@ public class Developer {
     private DeveloperId id;
     private String name;
     private String email;
+    private DeveloperApiKey currentApiKey;
 
     private Developer(String name, String email) {
         this.name = name;
@@ -22,15 +23,20 @@ public class Developer {
         developer.id = (id != null)
                 ? id
                 : new DeveloperId(UUID.randomUUID());
+        developer.currentApiKey = DeveloperApiKey.generate();
         return developer;
     }
 
 
-    public static Developer rehydrate(DeveloperId id, String name, String email) {
+    public static Developer rehydrate(DeveloperId id, String name, String email, DeveloperApiKey currentApiKey) {
         Developer developer = new Developer(name, email);
         developer.id = id;
+        developer.currentApiKey = currentApiKey;
         return developer;
     }
 
 
+    public void regenerateApiKey() {
+        currentApiKey = DeveloperApiKey.generate();
+    }
 }

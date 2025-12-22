@@ -9,15 +9,15 @@ public record AchievementUnlockedEvent(
     LocalDateTime eventPit,
     EventCatalog eventCatalog,
     String subjectId,
-    String achievementKey,
-    String gameKey
+    String achievementName,
+    String developerApiKey
 ) implements DomainEventWithCatalog {
-    public AchievementUnlockedEvent(LocalDateTime eventPit, EventCatalog eventCatalog, String subjectId, String achievementKey, String gameKey) {
+    public AchievementUnlockedEvent(LocalDateTime eventPit, EventCatalog eventCatalog, String subjectId, String achievementName, String developerApiKey) {
         this.eventPit = eventPit;
         this.eventCatalog = eventCatalog;
         this.subjectId = subjectId;
-        this.achievementKey = achievementKey;
-        this.gameKey = gameKey;
+        this.achievementName = achievementName;
+        this.developerApiKey = developerApiKey;
     }
 
     public AchievementUnlockedEvent(String subjectId, String achievementKey, String gameKey) {

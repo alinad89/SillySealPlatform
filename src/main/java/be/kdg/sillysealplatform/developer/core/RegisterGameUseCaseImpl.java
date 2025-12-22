@@ -6,6 +6,7 @@ import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.ports.in.command.CreateGameCommand;
 import be.kdg.sillysealplatform.developer.ports.in.RegisterGameUseCase;
 import be.kdg.sillysealplatform.developer.ports.out.LoadDeveloperPort;
+import be.kdg.sillysealplatform.developer.ports.out.SaveDeveloperPort;
 import be.kdg.sillysealplatform.developer.ports.out.SaveGamePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,10 +21,11 @@ public class RegisterGameUseCaseImpl implements RegisterGameUseCase {
 
     private final List<SaveGamePort> saveGamePorts;
     private final LoadDeveloperPort loadDeveloperPort;
+    private final List<SaveDeveloperPort> saveDeveloperPorts;
 
     @Override
     public Game createGame(CreateGameCommand command) {
-        loadDeveloperPort.findById(command.developerId())
+        var loadedDeveloper = loadDeveloperPort.findById(command.developerId())
                 .orElseThrow(() -> new DeveloperNotFoundException(command.developerId()));
 
 
@@ -39,12 +41,14 @@ public class RegisterGameUseCaseImpl implements RegisterGameUseCase {
                 command.coverImageUrl(),
                 command.backendBundleUrl(),
                 command.developerId(),
-                command.price()
+                command.price(),
+                loadedDeveloper.getCurrentApiKey()
         );
         for (SaveGamePort port : saveGamePorts) {
             game = port.save(game);
         }
-
+        loadedDeveloper.regenerateApiKey();
+        saveDeveloperPorts.forEach(p -> p.save(loadedDeveloper));
         return game;
     }
 

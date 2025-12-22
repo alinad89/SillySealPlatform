@@ -65,6 +65,26 @@ Save a user from Keycloak as a developer.
 
 ---
 
+#### GET `/api/developers/me/api-key` – Get current api key
+
+Retrieve an api key for a new game
+
+- **Auth:** JWT required
+- **Response:**
+  - `200 OK`
+
+```json
+{
+  "currentApiKey": "string"
+}
+```
+
+- **Possible error codes:** `401`, `403`, `500`
+
+
+
+---
+
 ### Games
 
 #### POST `/api/games` – Add a game
