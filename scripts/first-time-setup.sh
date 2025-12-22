@@ -95,7 +95,7 @@ fi
 
 # Setup Keycloak service account
 echo -e "${YELLOW}Setting up Keycloak service account...${NC}"
-./setup-keycloak.sh
+./scripts/setup-keycloak.sh
 
 echo ""
 

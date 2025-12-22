@@ -335,6 +335,10 @@ public class GameController {
         AdministratorId adminId =
                 new AdministratorId(UUID.fromString(customPrincipal.subjectId()));
 
+        // Log received difficulties for debugging
+        System.out.println("[SELFPLAY DEBUG] Received difficulties - P1: " +
+            request.playerOneDifficulty() + ", P2: " + request.playerTwoDifficulty());
+
         var command = new be.kdg.sillysealplatform.developer.ports.in.command.TriggerSelfPlayCommand(
                 gameId,
                 adminId,

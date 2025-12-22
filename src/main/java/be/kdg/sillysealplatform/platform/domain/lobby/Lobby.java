@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.platform.domain.lobby;
 
+import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyId;
@@ -11,28 +12,28 @@ public class Lobby {
     private LobbyId id;
     private Game game;
     private LobbyStatus status;
-    private boolean withAi;
+    private AiType aiType;
     private LobbyKey key;
 
-    private Lobby(LobbyId id, Game game, LobbyStatus status, boolean withAi, LobbyKey key) {
+    private Lobby(LobbyId id, Game game, LobbyStatus status, AiType aiType, LobbyKey key) {
         this.id = id;
         this.game = game;
         this.status = status;
-        this.withAi = withAi;
+        this.aiType = aiType;
         this.key = key;
     }
 
-    private Lobby(Game game, LobbyStatus status, boolean withAi, LobbyKey key) {
-        this(LobbyId.random(), game, status, withAi, key);
+    private Lobby(Game game, LobbyStatus status, AiType aiType, LobbyKey key) {
+        this(LobbyId.random(), game, status, aiType, key);
     }
 
     protected static Lobby create(Game game) {
-        return new Lobby(game, LobbyStatus.WAITING, false, LobbyKey.random6());
+        return new Lobby(game, LobbyStatus.WAITING, AiType.NONE, LobbyKey.random6());
     }
 
-    public static Lobby rehydrate(LobbyId lobbyId, Game game, LobbyStatus status, boolean withAi,
+    public static Lobby rehydrate(LobbyId lobbyId, Game game, LobbyStatus status, AiType aiType,
                            LobbyKey key) {
-        return new Lobby(lobbyId, game, status, withAi, key);
+        return new Lobby(lobbyId, game, status, aiType, key);
     }
 
     protected void startGame() {
@@ -45,10 +46,18 @@ public class Lobby {
         this.status = LobbyStatus.FINISHED;
     }
 
+    @Deprecated
     protected void setPveMode() {
-        this.withAi = true;
+        this.setPveModeWithMl();
+    }
+
+    protected void setPveModeWithMl() {
+        this.aiType = AiType.ML;
+    }
+    protected void setPveModeWithMcts() {
+        this.aiType = AiType.MCTS;
     }
     protected void setPvpMode() {
-        this.withAi = false;
+        this.aiType = AiType.NONE;
     }
 }

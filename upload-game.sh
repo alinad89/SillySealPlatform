@@ -9,11 +9,11 @@ KEYCLOAK_URL="http://localhost:8180"
 REALM="sillyseal"
 
 CLIENT_ID="game-gateway"
-CLIENT_SECRET="uaEROVK1pTOnrSMLMVYi7q5T9bZo9PVM"
+CLIENT_SECRET="h7nOsIsu18hCl7YNkkzKuOC3czkUGl2t"
 
 # Admin user (for /api/admins)
-ADMIN_USERNAME="test"
-ADMIN_PASSWORD="test"
+ADMIN_USERNAME="administrator"
+ADMIN_PASSWORD="admin"
 
 # Developer user (for /api/developers, /api/games, status changes)
 DEV_USERNAME="developer"
@@ -125,7 +125,7 @@ trap 'rm -f "$METADATA_FILE"' EXIT
 
 cat > "$METADATA_FILE" << 'EOF'
 {
-  "name": "For sure not Tic Tac Toe (Self-hosted)",
+  "name": "Tic Tac Toe (Self-hosted)",
   "description": "Classic 3x3 Tic Tac Toe game against an AI.",
   "rules": "Place three of your marks in a horizontal, vertical, or diagonal row to win.",
   "shortDescription": "Simple Tic Tac Toe game.",

@@ -12,23 +12,19 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://dev-postgres:5432/platform_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres
-      SPRING_JPA_HIBERNATE_DDL_AUTO: create
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
       RABBITMQ_HOST: app_rabbitmq
       RABBITMQ_PORT: 5672
       RABBITMQ_USERNAME: user
       RABBITMQ_PASSWORD: password
-      CLOUDINARY_CLOUD_NAME: df2lvdhsk
-      CLOUDINARY_API_KEY: 458852495674413
-      CLOUDINARY_API_SECRET: 08BhqNwu_bT9EheUOKaCXQD34Tg
       KEYCLOAK_SERVER_URL: http://idp_keycloak:8080
       KEYCLOAK_REALM: sillyseal
       KEYCLOAK_CLIENT_ID: spring-admin
-      KEYCLOAK_CLIENT_SECRET: TUgiJphHXjyxr4ue4MwFgA8kVnLWrlC2
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8180/realms/sillyseal
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://host.docker.internal:8180/realms/sillyseal/protocol/openid-connect/certs
-
+      KEYCLOAK_CLIENT_SECRET: change-me
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://idp_keycloak:8080/realms/sillyseal
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://idp_keycloak:8080/realms/sillyseal/protocol/openid-connect/certs
     ports:
-      - "8082:8080"
+      - "8080:8080"
     networks:
       - default
       - sillyseal-kc
@@ -45,21 +41,17 @@ services:
       - "5122:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
-
   app_rabbitmq:
     image: rabbitmq:3.13.7-management-alpine
     environment:
       RABBITMQ_DEFAULT_USER: 'user'
       RABBITMQ_DEFAULT_PASS: 'password'
     ports:
-      - "5672:5672" #AMQP
-      - "15672:15672" #MGMT
-    networks:
-      - sillyseal-kc
-      - kdg-backend
+      - "6000:5672" #AMQP
+      - "15000:15672" #MGMT
     volumes:
-      - ./rabbitmq/data/:/var/lib/rabbitmq/
-      - ./rabbitmq/log/:/var/log/rabbitmq/
+      - ./rabbitmq/data/:/var/lib/rabbitmq/:Z
+      - ./rabbitmq/log/:/var/log/rabbitmq/:Z
 
 
   idp_mysql:
@@ -103,60 +95,9 @@ services:
       retries: 5
       start_period: 60s
 
-  app_chessgame_front:
-    image: registry.gitlab.com/kdg-ti/integration-5/chessgame/front:latest
-    platform: linux/amd64
-    ports:
-      - '3333:80'
-    networks:
-      - kdg-backend
-    depends_on:
-      - app_chessgame_back
-      - app_rabbitmq
-      - app_postgres
-
-  app_chessgame_back:
-      image: registry.gitlab.com/kdg-ti/integration-5/chessgame/back:latest
-      platform: linux/amd64
-      ports:
-        - '8080:8080'
-      networks:
-        - kdg-backend
-      depends_on:
-        - app_postgres
-        - app_rabbitmq
-      environment:
-        - GAME_REGISTRATION_ID=8496c496-a884-48ed-9bb3-7c3aa50fb8ca
-        - DATASOURCE_URL=jdbc:postgresql://app_postgres:5432/postgres
-        - DATASOURCE_USER=user
-        - DATASOURCE_PASSWORD=password
-        - RABBIT_HOST=app_rabbitmq
-        - RABBIT_PORT=5672
-        - RABBIT_USER=user
-        - RABBIT_PASSWORD=password
-
-  app_postgres:
-      image: postgres:17.6-alpine
-      restart: always
-      environment:
-        POSTGRES_USER: 'user'
-        POSTGRES_PASSWORD: 'password'
-        POSTGRES_DB: 'postgres'
-        PGDATA: /var/lib/postgresql/data/pgdata
-      ports:
-        - '5443:5432'
-      networks:
-        - kdg-backend
-      volumes:
-        - ./postgresql/data:/var/lib/postgresql
-        - ./init-scripts/sql:/docker-entrypoint-initdb.d
-
 networks:
   sillyseal-kc:
     name: sillyseal-kc-network
-    driver: bridge
-  kdg-backend:
-    name: kdg-back-network
     driver: bridge
 volumes:
   postgres-data:
