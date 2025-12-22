@@ -34,6 +34,7 @@ public class ListIncomingLobbyInvitationsQueryImpl implements ListIncomingLobbyI
         var receiverPid = PlayerId.of(receiverProjection.id().value());
 
         return loadLobbyInvitationPort.findByReceiver(receiverPid).stream()
+                .filter(invitation -> !invitation.isAccepted()) // Only show pending invitations
                 .map(this::toView)
                 .filter(Optional::isPresent)
                 .map(Optional::get)

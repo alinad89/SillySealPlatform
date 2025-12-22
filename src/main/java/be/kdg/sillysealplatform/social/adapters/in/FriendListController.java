@@ -4,6 +4,7 @@ import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendResponse;
 import be.kdg.sillysealplatform.social.domain.PlayerProjection;
 import be.kdg.sillysealplatform.social.ports.in.ListFriendsQuery;
+import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -20,20 +21,22 @@ import java.util.UUID;
 public class FriendListController {
 
     private final ListFriendsQuery listFriendsQuery;
+    private final LoadPlayerProjectionPort loadPlayerProjectionPort;
 
     @GetMapping("/me")
     public ResponseEntity<List<FriendResponse>> getFriendList(
             @AuthenticationPrincipal CustomPrincipal principal
     ) {
-        UUID playerId = UUID.fromString(principal.subjectId());
+        // Convert Keycloak subject ID to platform player ID
+        var externalRef = be.kdg.sillysealplatform.social.domain.ExternalPlayerReference.of(principal.subjectId());
+        var playerProjection = loadPlayerProjectionPort.findByExternalReference(externalRef)
+                .orElseThrow(() -> new IllegalArgumentException("Player not found for subject ID: " + principal.subjectId()));
+
+        UUID playerId = playerProjection.id().value();
 
         var friends = listFriendsQuery.listFriendsForPlayer(playerId).stream()
                 .map(this::toResponse)
                 .toList();
-
-        if (friends.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
 
         return ResponseEntity.ok(friends);
     }
