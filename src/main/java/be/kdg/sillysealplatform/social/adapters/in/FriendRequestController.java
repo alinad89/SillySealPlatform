@@ -57,7 +57,12 @@ public class FriendRequestController {
             @AuthenticationPrincipal CustomPrincipal principal,
             @PathVariable("id") UUID friendRequestId
     ) {
-        UUID receiverId = UUID.fromString(principal.subjectId());
+        // Convert Keycloak subject ID to platform player ID
+        var externalRef = be.kdg.sillysealplatform.social.domain.ExternalPlayerReference.of(principal.subjectId());
+        var receiverProjection = loadPlayerProjectionPort.findByExternalReference(externalRef)
+                .orElseThrow(() -> new IllegalArgumentException("Player not found for subject ID: " + principal.subjectId()));
+
+        UUID receiverId = receiverProjection.id().value();
 
         var command = new AcceptFriendRequestCommand(
                 friendRequestId,
@@ -73,15 +78,16 @@ public class FriendRequestController {
     public ResponseEntity<List<FriendRequestListItemResponse>> listIncoming(
             @AuthenticationPrincipal CustomPrincipal principal
     ) {
-        UUID receiverId = UUID.fromString(principal.subjectId());
+        // Convert Keycloak subject ID to platform player ID
+        var externalRef = be.kdg.sillysealplatform.social.domain.ExternalPlayerReference.of(principal.subjectId());
+        var receiverProjection = loadPlayerProjectionPort.findByExternalReference(externalRef)
+                .orElseThrow(() -> new IllegalArgumentException("Player not found for subject ID: " + principal.subjectId()));
+
+        UUID receiverId = receiverProjection.id().value();
 
         var requests = listIncomingFriendRequestsQuery.listForReceiver(receiverId).stream()
                 .map(this::toResponse)
                 .toList();
-
-        if (requests.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
 
         return ResponseEntity.ok(requests);
     }

@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.social.core;
 
+import be.kdg.sillysealplatform.social.domain.ExternalPlayerReference;
 import be.kdg.sillysealplatform.social.domain.FriendRequest;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
 import be.kdg.sillysealplatform.social.ports.in.SendFriendRequestUseCase;
@@ -20,15 +21,17 @@ public class SendFriendRequestUseCaseImpl implements SendFriendRequestUseCase {
 
     @Override
     public FriendRequest handle(FriendRequestCommand cmd) {
-        var sender = PlayerId.of(cmd.sender());
-        var receiver = PlayerId.of(cmd.receiver());
+        // cmd.sender() is Keycloak subject ID (external reference) from JWT token
+        // cmd.receiver() is Platform player ID from frontend search results
+        var senderExternalRef = ExternalPlayerReference.of(cmd.sender().toString());
+        var receiverId = PlayerId.of(cmd.receiver());
 
-        var senderProjection = loadPlayerProjectionPort.findById(sender)
+        var senderProjection = loadPlayerProjectionPort.findByExternalReference(senderExternalRef)
                 .orElseThrow(() -> new IllegalArgumentException("Sender not found"));
-        var receiverProjection = loadPlayerProjectionPort.findById(receiver)
+        var receiverProjection = loadPlayerProjectionPort.findById(receiverId)
                 .orElseThrow(() -> new IllegalArgumentException("Receiver not found"));
 
-        var friendRequest = FriendRequest.issue(sender, receiver);
+        var friendRequest = FriendRequest.issue(senderProjection.id(), receiverProjection.id());
         return saveFriendRequestPort.save(friendRequest);
     }
 }
