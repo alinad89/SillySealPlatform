@@ -25,8 +25,8 @@ public class CreatePurchaseSessionUseCaseImpl implements CreatePurchaseSessionUs
         var loadedPlayer = loadPlayerPort.loadPlayerBySub(command.sub());
         var loadedGame = loadGamePort.loadById(command.gameId());
         var loadedLibrary = loadGameLibraryPort.loadByOwner(loadedPlayer.getId());
-        if (loadedLibrary.isGameInGameLibrary(loadedGame.id())) {
-            throw new GameAlreadyInGameLibraryException("Game is already in a game library");
+        if (loadedLibrary.isGameAcquired(loadedGame.id())) {
+            throw new GameAlreadyInGameLibraryException("Game is already in the game library");
         }
         return gamePaymentPort.createPaymentLink(loadedGame,loadedPlayer);
     }

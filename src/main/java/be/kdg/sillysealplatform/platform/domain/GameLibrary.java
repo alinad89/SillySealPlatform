@@ -41,7 +41,7 @@ public class GameLibrary {
     public void addGame(Game game, GameHistory history, boolean paid) {
         log.debug("Adding game {}", game);
 
-        if (isGameInGameLibrary(game.id())) {
+        if (isGameAcquired(game.id())) {
             throw new GameAlreadyInGameLibraryException("The game is already in the library");
         }
 
@@ -75,7 +75,7 @@ public class GameLibrary {
                 .orElseThrow(() -> new GameIsNotPresentInLibrary("This user doesn't own this game to mark it as favourite"));
     }
 
-    public boolean isGameInGameLibrary(GameId gameId) {
+    public boolean isGameAcquired(GameId gameId) {
         return this.getGames()
                 .stream()
                 .anyMatch(g -> g.game().id().equals(gameId));
