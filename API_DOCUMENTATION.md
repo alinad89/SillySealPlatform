@@ -619,16 +619,17 @@ Change status of lobby
 - **Possible action values:** `START_GAME`
 - **Possible error codes:** `401`, `403`, `500`
 
-#### PATCH `/api/lobbies/me/with-ai` - change my current lobby mode (e.g. PvP, PvE)
+#### PATCH `/api/lobbies/me/ai-type` - change my current lobby mode (e.g. PvP, PvE)
 
 Change mode of lobby
 - **Auth:** JWT required
 - **Request body:**
 ``` json
 {
-	withAi: boolean
+	"desiredMode": "string"
 }
 ```
+- **DesiredMode possible values:** `PVE_WITH_ML`, `PVE_WITH_MCTS`,`PVP`
 - **Response:** 204
 - **Possible error codes:** `401`, `403`, `500`
 

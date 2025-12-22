@@ -28,8 +28,8 @@ public class Lobby {
         this(LobbyId.random(), game, status, aiType, key);
     }
 
-    protected static Lobby create(Game game, AiType aiType) {
-        return new Lobby(game, LobbyStatus.WAITING, aiType, LobbyKey.random6());
+    protected static Lobby create(Game game) {
+        return new Lobby(game, LobbyStatus.WAITING, AiType.NONE, LobbyKey.random6());
     }
 
     public static Lobby rehydrate(LobbyId lobbyId, Game game, LobbyStatus status, AiType aiType,
@@ -47,10 +47,18 @@ public class Lobby {
         this.status = LobbyStatus.FINISHED;
     }
 
+    @Deprecated
     protected void setPveMode() {
-        this.withAi = true;
+        this.setPveModeWithMl();
+    }
+
+    protected void setPveModeWithMl() {
+        this.aiType = AiType.ML;
+    }
+    protected void setPveModeWithMcts() {
+        this.aiType = AiType.MCTS;
     }
     protected void setPvpMode() {
-        this.withAi = false;
+        this.aiType = AiType.NONE;
     }
 }

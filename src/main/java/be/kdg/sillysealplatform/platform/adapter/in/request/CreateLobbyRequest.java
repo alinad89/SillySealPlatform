@@ -4,7 +4,6 @@ import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.common.events.SelfPlayDifficulty;
 
 public record CreateLobbyRequest(
-        String gameId,
-        AiType aiType
+        String gameId
 ) {
 }

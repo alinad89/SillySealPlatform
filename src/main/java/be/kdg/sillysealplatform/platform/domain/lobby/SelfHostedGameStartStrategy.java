@@ -16,26 +16,26 @@ public class SelfHostedGameStartStrategy implements GameStartStrategy {
         membership.getLobby().startGame();
 
         if (membership.getLobby().getAiType() != AiType.NONE) {
-            // PvE game - determine aiDifficulty based on aiType
-            String aiDifficulty = switch (membership.getLobby().getAiType()) {
-                case MCTS -> membership.getLobby().getAiDifficulty().name();
-                case ML -> "ML";
-                default -> throw new IllegalStateException("Invalid AI type for PvE: " + membership.getLobby().getAiType());
-            };
-
-            eventRegister.accept(new LobbyOfOnePlayerIsReadyToPlayPveEvent(
-                    membership.getMember().getSub(),
-                    membership.getMember().getId().id(),
-                    aiDifficulty
-            ));
+            constructPveEvent(eventRegister, membership);
         } else {
-            // PvP game
-            eventRegister.accept(new LobbyOfTwoPlayersIsReadyToPlayPvPEvent(
-                    membership.getLobby().getId().id(),
-                    membership.getMember().getSub(),
-                    membership.getOtherParticipants().getFirst().getSub()
-            ));
+            constructPvpEvent(eventRegister, membership);
         }
+    }
+
+    private void constructPveEvent(Consumer<DomainEvent> eventRegister, LobbyMembership membership) {
+        eventRegister.accept(new LobbyOfOnePlayerIsReadyToPlayPveEvent(
+                membership.getMember().getSub(),
+                membership.getLobby().getId().id(),
+                membership.getLobby().getAiType().name()
+        ));
+    }
+
+    private void constructPvpEvent(Consumer<DomainEvent> eventRegister, LobbyMembership membership) {
+        eventRegister.accept(new LobbyOfTwoPlayersIsReadyToPlayPvPEvent(
+                membership.getLobby().getId().id(),
+                membership.getMember().getSub(),
+                membership.getOtherParticipants().getFirst().getSub()
+        ));
     }
 
     private void startingGameChecks(LobbyMembership membership) {

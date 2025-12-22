@@ -12,10 +12,7 @@ import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
 import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.port.in.*;
-import be.kdg.sillysealplatform.platform.port.in.command.CreateLobbyCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPveCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPvpCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
+import be.kdg.sillysealplatform.platform.port.in.command.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -34,7 +31,9 @@ public class LobbyController {
     private final StartGameUseCase startGameUseCase;
     private final GetMyLobbyQuery getMyLobbyQuery;
     private final LeaveLobbyUseCase leaveLobbyUseCase;
-    private final SetLobbyModeToPveUseCase setLobbyModeToPveUseCase;
+
+    private final SetLobbyModeToPveWithMCTSUseCase setLobbyModeToPveWithMCTSUseCase;
+    private final SetLobbyModeToPveWithMLUseCase setLobbyModeToPveWithMLUseCase;
     private final SetLobbyModeToPvpUseCase setLobbyModeToPvpUseCase;
 
     @PostMapping
@@ -42,8 +41,7 @@ public class LobbyController {
                                                            @RequestBody CreateLobbyRequest request) {
         Lobby l = createLobbyUseCase.handle(new CreateLobbyCommand(
                 user.subjectId(),
-                new GameId(UUID.fromString(request.gameId())),
-                request.aiType()
+                new GameId(UUID.fromString(request.gameId()))
         ));
         return ResponseEntity.status(HttpStatus.CREATED).body(new NewLobbyResponse(l.getId().id().toString(),
                 l.getKey().value()));
@@ -75,13 +73,15 @@ public class LobbyController {
         return ResponseEntity.accepted().build();
     }
 
-    @PatchMapping("/me/with-ai")
+    @PatchMapping("/me/ai-type")
     public ResponseEntity<Void> changeGameMode(@AuthenticationPrincipal CustomPrincipal user,
                                                @RequestBody ChangeLobbyModeRequest request) {
-        if (request.withAi()) {
-            setLobbyModeToPveUseCase.handle(new SetLobbyModeToPveCommand(user.subjectId()));
-        } else {
-            setLobbyModeToPvpUseCase.handle(new SetLobbyModeToPvpCommand(user.subjectId()));
+        switch (request.desiredMode()) {
+            case PVP -> setLobbyModeToPvpUseCase.handle(new SetLobbyModeToPvpCommand(user.subjectId()));
+            case PVE_WITH_ML -> setLobbyModeToPveWithMLUseCase.handle(
+                    new SetLobbyModeToPveWithMLCommand(user.subjectId()));
+            case PVE_WITH_MCTS -> setLobbyModeToPveWithMCTSUseCase.handle(
+                    new SetLobbyModeToPveWithMCTSCommand(user.subjectId()));
         }
         return ResponseEntity.noContent().build();
     }

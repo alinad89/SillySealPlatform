@@ -12,7 +12,6 @@ import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 @Getter
 public class LobbyMembership {
@@ -49,11 +48,11 @@ public class LobbyMembership {
         return new LobbyMembership(id, lobby, member, otherParticipants, link, isOwner);
     }
 
-    public void createLobby(Game game, AiType aiType) {
+    public void createLobby(Game game) {
         if (lobby != null) {
             throw new PlayerAlreadyInLobbyException("This player already has a lobby");
         }
-        this.lobby = Lobby.create(game, aiType);
+        this.lobby = Lobby.create(game);
         this.isOwner = true;
     }
 
@@ -99,9 +98,18 @@ public class LobbyMembership {
         this.otherParticipants = new ArrayList<>();
     }
 
+    @Deprecated
     public void setLobbyToPveMode() {
         this.lobby.setPveMode();
     }
+    public void setLobbyToPveModeWithMl() {
+        this.lobby.setPveModeWithMl();
+    }
+
+    public void setLobbyToPveModeWithMcts() {
+        this.lobby.setPveModeWithMcts();
+    }
+
     public void setLobbyToPvpMode() {
         this.lobby.setPvpMode();
     }

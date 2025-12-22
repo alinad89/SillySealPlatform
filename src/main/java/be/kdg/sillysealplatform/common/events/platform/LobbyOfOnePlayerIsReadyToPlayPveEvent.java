@@ -11,18 +11,18 @@ public record LobbyOfOnePlayerIsReadyToPlayPveEvent(
         LocalDateTime eventPit,
         String playerId,
         UUID lobbyId,
-        String aiDifficulty
+        String aiMode
 ) implements DomainEvent {
 
-    public LobbyOfOnePlayerIsReadyToPlayPveEvent(String playerId, UUID lobbyId, String aiDifficulty) {
-        this(LocalDateTime.now(), playerId, lobbyId, aiDifficulty);
+    public LobbyOfOnePlayerIsReadyToPlayPveEvent(String playerId, UUID lobbyId, String aiMode) {
+        this(LocalDateTime.now(), playerId, lobbyId, aiMode);
     }
 
-    public LobbyOfOnePlayerIsReadyToPlayPveEvent(LocalDateTime eventPit, String playerId, UUID lobbyId, String aiDifficulty) {
+    public LobbyOfOnePlayerIsReadyToPlayPveEvent(LocalDateTime eventPit, String playerId, UUID lobbyId, String aiMode) {
         this.eventPit = eventPit;
         this.playerId = playerId;
         this.lobbyId = lobbyId;
-        this.aiDifficulty = aiDifficulty;
+        this.aiMode = aiMode;
     }
 
     @Override
