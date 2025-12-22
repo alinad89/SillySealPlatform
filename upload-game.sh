@@ -12,8 +12,8 @@ CLIENT_ID="game-gateway"
 CLIENT_SECRET="h7nOsIsu18hCl7YNkkzKuOC3czkUGl2t"
 
 # Admin user (for /api/admins)
-ADMIN_USERNAME="test"
-ADMIN_PASSWORD="test"
+ADMIN_USERNAME="administrator"
+ADMIN_PASSWORD="admin"
 
 # Developer user (for /api/developers, /api/games, status changes)
 DEV_USERNAME="developer"
