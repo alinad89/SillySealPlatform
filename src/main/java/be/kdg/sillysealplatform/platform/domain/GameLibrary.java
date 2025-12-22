@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.platform.domain;
 
+import be.kdg.sillysealplatform.platform.domain.exceptions.GameAlreadyInGameLibraryException;
 import be.kdg.sillysealplatform.platform.domain.exceptions.GameIsNotPresentInLibrary;
 import be.kdg.sillysealplatform.platform.domain.exceptions.NonFreeGameCannotBeAddedToLibraryException;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
@@ -39,6 +40,11 @@ public class GameLibrary {
 
     public void addGame(Game game, GameHistory history, boolean paid) {
         log.debug("Adding game {}", game);
+
+        if (isGameAcquired(game.id())) {
+            throw new GameAlreadyInGameLibraryException("The game is already in the library");
+        }
+
         if (game.price().amount().compareTo(BigDecimal.ZERO) == 0 || paid) {
             var convertedGame = new OwnedGame(game,false,new ArrayList<>(),history.getId());
             this.getGames().add(convertedGame);
@@ -67,6 +73,12 @@ public class GameLibrary {
                 .filter(g -> g.game().id().equals(gameId))
                 .findFirst()
                 .orElseThrow(() -> new GameIsNotPresentInLibrary("This user doesn't own this game to mark it as favourite"));
+    }
+
+    public boolean isGameAcquired(GameId gameId) {
+        return this.getGames()
+                .stream()
+                .anyMatch(g -> g.game().id().equals(gameId));
     }
 
     public void unlockAchievement(GameId gameId, String achievementKey) {

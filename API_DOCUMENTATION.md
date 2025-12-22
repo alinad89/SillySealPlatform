@@ -637,12 +637,13 @@ Change mode of lobby
 
 Retrieve all games for the platform
 
-- **Auth**: none
+- **Auth**: optional (JWT)
 - **Parameters:** `searchQuery`, `filterBy=tags`,
 - **Response:**
   - `200 OK` – list of games
   - `204 No Content` – no games
 
+Unauthenticated response:
 ```json
 [
   {
@@ -656,6 +657,25 @@ Retrieve all games for the platform
     "tags": ["String"],
     "version": "String",
     "priceAmount": "BigDecimal"
+  }
+]
+```
+
+Authenticated response (includes ownership):
+```json
+[
+  {
+    "id": "String",
+    "name": "String",
+    "description": "String",
+    "thumbnailUrl": "String",
+    "coverImageUrl": "String",
+    "rules": "String",
+    "shortDescription": "String",
+    "tags": ["String"],
+    "version": "String",
+    "priceAmount": "BigDecimal",
+    "owned": "boolean"
   }
 ]
 ```
