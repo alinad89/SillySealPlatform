@@ -245,7 +245,8 @@ def create_game(token, game_data):
         "rules": game_data["rules"],
         "tags": game_data["tags"],
         "version": game_data["version"],
-        "url": game_data["url"]
+        "url": game_data["url"],
+        "priceUnits": 0
     }
 
     # Prepare multipart form data
