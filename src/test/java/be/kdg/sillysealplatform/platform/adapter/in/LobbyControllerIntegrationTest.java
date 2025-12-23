@@ -228,6 +228,7 @@ class LobbyControllerIntegrationTest {
                 lobbyId,
                 "LOBBY1",
                 LobbyStatus.WAITING,
+                AiType.NONE,
                 gameView,
                 List.of(playerView),
                 true,
@@ -241,6 +242,7 @@ class LobbyControllerIntegrationTest {
                 .andExpect(jsonPath("$.lobbyId").value(lobbyId.toString()))
                 .andExpect(jsonPath("$.lobbyKey").value("LOBBY1"))
                 .andExpect(jsonPath("$.status").value(LobbyStatus.WAITING.name()))
+                .andExpect(jsonPath("$.aiType").value(AiType.NONE.name()))
                 .andExpect(jsonPath("$.game.id").value(gameId.toString()))
                 .andExpect(jsonPath("$.game.name").value("Game Name"))
                 .andExpect(jsonPath("$.otherParticipants[0].id").value(playerId.toString()))

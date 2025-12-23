@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.platform.adapter.in.response;
 
+import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 import be.kdg.sillysealplatform.platform.port.in.view.MyLobbyView;
 
@@ -10,6 +11,7 @@ public record MyLobbyResponse(
         UUID lobbyId,
         String lobbyKey,
         LobbyStatus status,
+        AiType aiType,
         GameResponse game,
         List<PlayerResponse> otherParticipants,
         boolean isOwner,
@@ -46,6 +48,7 @@ public record MyLobbyResponse(
                 view.lobbyId(),
                 view.lobbyKey(),
                 view.status(),
+                view.aiType(),
                 game,
                 participants,
                 view.isOwner(),
