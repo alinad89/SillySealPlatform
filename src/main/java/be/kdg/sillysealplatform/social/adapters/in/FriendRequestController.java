@@ -6,11 +6,14 @@ import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendRequestLis
 import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendRequestResponse;
 import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendRequestUserResponse;
 import be.kdg.sillysealplatform.social.domain.FriendRequest;
+import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
 import be.kdg.sillysealplatform.social.ports.in.AcceptFriendRequestUseCase;
+import be.kdg.sillysealplatform.social.ports.in.RemoveFriendUseCase;
 import be.kdg.sillysealplatform.social.ports.in.SendFriendRequestUseCase;
 import be.kdg.sillysealplatform.social.ports.in.command.AcceptFriendRequestCommand;
 import be.kdg.sillysealplatform.social.ports.in.command.FriendRequestCommand;
 import be.kdg.sillysealplatform.social.ports.in.ListIncomingFriendRequestsQuery;
+import be.kdg.sillysealplatform.social.ports.in.command.RemoveFriendCommand;
 import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -30,6 +33,7 @@ public class FriendRequestController {
     private final AcceptFriendRequestUseCase acceptFriendRequestUseCase;
     private final ListIncomingFriendRequestsQuery listIncomingFriendRequestsQuery;
     private final LoadPlayerProjectionPort loadPlayerProjectionPort;
+    private final RemoveFriendUseCase removeFriendUseCase;
 
     @PostMapping
     public ResponseEntity<FriendRequestResponse> sendFriendRequest(
@@ -92,6 +96,21 @@ public class FriendRequestController {
         return ResponseEntity.ok(requests);
     }
 
+    @DeleteMapping("{playerId}")
+    public ResponseEntity<Void> removeFriend(
+            @AuthenticationPrincipal CustomPrincipal principal,
+            @PathVariable String playerId
+    ){
+        String sub = principal.subjectId();
+        PlayerId playerToBeRemoved = PlayerId.of(UUID.fromString(playerId));
+        removeFriendUseCase.handle(
+                new RemoveFriendCommand(
+                        sub,
+                        playerToBeRemoved
+                )
+        );
+        return ResponseEntity.status(204).build();
+    }
 
     private FriendRequestListItemResponse toResponse(FriendRequest request) {
         var senderProjection = loadPlayerProjectionPort.findById(request.sender())
