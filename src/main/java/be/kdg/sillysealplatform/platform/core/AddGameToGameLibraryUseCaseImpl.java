@@ -12,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -19,7 +21,7 @@ public class AddGameToGameLibraryUseCaseImpl implements AddGameToGameLibraryUseC
 
     private final LoadGameLibraryPort loadGameLibraryPort;
     private final LoadGamePort loadGamePort;
-    private final SaveGameLibraryPort saveGameLibraryPort;
+    private final List<SaveGameLibraryPort> saveGameLibraryPorts;
     private final LoadPlayerPort loadPlayerPort;
     private final SaveGameHistoryPort saveGameHistoryPort;
 
@@ -32,6 +34,8 @@ public class AddGameToGameLibraryUseCaseImpl implements AddGameToGameLibraryUseC
         var gameHistoryStorage = GameHistory.create();
         saveGameHistoryPort.save(gameHistoryStorage);
         loadedGameLibrary.addGame(loadedGame, gameHistoryStorage, false);
-        saveGameLibraryPort.save(loadedGameLibrary);
+        for (SaveGameLibraryPort saveGameLibraryPort : saveGameLibraryPorts) {
+            saveGameLibraryPort.save(loadedGameLibrary);
+        }
     }
 }

@@ -19,7 +19,7 @@ ADMIN_PASSWORD="admin"
 DEV_USERNAME="developer"
 DEV_PASSWORD="developer"
 
-GAME_API_BASE="http://localhost:8082/api"   # change to 8081/8082 if needed
+GAME_API_BASE="http://localhost:8080/api"   # change to 8081/8082 if needed
 
 # Files (relative to current directory)
 THUMBNAIL_FILE="./thumbnail.png"
