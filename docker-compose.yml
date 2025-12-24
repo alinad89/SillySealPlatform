@@ -8,6 +8,8 @@ services:
       - dev-postgres
       - app_rabbitmq
       - idp_keycloak
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://dev-postgres:5432/platform_db
       SPRING_DATASOURCE_USERNAME: postgres
@@ -20,11 +22,15 @@ services:
       KEYCLOAK_SERVER_URL: http://idp_keycloak:8080
       KEYCLOAK_REALM: sillyseal
       KEYCLOAK_CLIENT_ID: spring-admin
-      KEYCLOAK_CLIENT_SECRET: change-me
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://idp_keycloak:8080/realms/sillyseal
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://idp_keycloak:8080/realms/sillyseal/protocol/openid-connect/certs
+      KEYCLOAK_CLIENT_SECRET: DtM9e5gtLLxgF6RHvccajF2dVaYzRlr6
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8180/realms/sillyseal
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://host.docker.internal:8180/realms/sillyseal/protocol/openid-connect/certs
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET}
+      RECOMMENDATION_SERVICE_URL: http://host.docker.internal:6611
     ports:
-      - "8080:8080"
+      - "8080:8082"
     networks:
       - default
       - sillyseal-kc
