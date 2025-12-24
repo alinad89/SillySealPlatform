@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.platform.port.in.view;
 
+import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
 
 import java.util.List;
@@ -9,6 +10,7 @@ public record MyLobbyView(
         UUID lobbyId,
         String lobbyKey,
         LobbyStatus status,
+        AiType aiType,
         GameView game,
         List<PlayerView> otherParticipants,
         boolean isOwner,

@@ -26,5 +26,7 @@ public class DeveloperJpaEntity {
     @Column(nullable = false, unique = true)
     private String email;
 
+    @Column(name = "api_key", nullable = false)
+    private UUID apiKey;
 
 }

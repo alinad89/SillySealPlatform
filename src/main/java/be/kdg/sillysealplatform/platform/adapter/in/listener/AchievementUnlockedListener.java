@@ -19,7 +19,7 @@ public class AchievementUnlockedListener {
 
     @RabbitListener(queues = RabbitMQSetup.ACHIEVEMENT_UNLOCKED_QUEUE)
     public void on(AchievementUnlockedEvent event) {
-        achievementUnlockedProjector.project(new UnlockAchievementCommand(event.achievementKey(),event.subjectId(),
-                new GameId(UUID.fromString(event.gameKey()))));
+        achievementUnlockedProjector.project(new UnlockAchievementCommand(event.achievementName(),event.subjectId(),
+                new GameId(UUID.fromString(event.developerApiKey()))));
     }
 }

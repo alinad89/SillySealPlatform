@@ -59,6 +59,7 @@ public class GetMyLobbyQueryImpl implements GetMyLobbyQuery {
                 membership.getLobby().getId().id(),
                 membership.getLobby().getKey().value(),
                 membership.getLobby().getStatus(),
+                membership.getLobby().getAiType(),
                 gameView,
                 otherParticipantsView,
                 membership.isOwner(),
