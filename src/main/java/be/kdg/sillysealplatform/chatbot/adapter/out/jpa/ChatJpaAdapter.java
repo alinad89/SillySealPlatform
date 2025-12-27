@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.chatbot.adapter.out.jpa;
 
 import be.kdg.sillysealplatform.chatbot.adapter.out.jpa.mapper.ChatJpaMapper;
-import be.kdg.sillysealplatform.chatbot.adapter.out.repository.ChatRepository;
-import be.kdg.sillysealplatform.chatbot.adapter.out.repository.UserRepository;
+import be.kdg.sillysealplatform.chatbot.adapter.out.repository.ChatJpaRepository;
+import be.kdg.sillysealplatform.chatbot.adapter.out.repository.UserJpaRepository;
 import be.kdg.sillysealplatform.chatbot.domain.Chat;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
@@ -19,26 +19,26 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ChatJpaAdapter implements SaveChatPort, LoadChatPort {
 
-    private final ChatRepository chatRepository;
-    private final UserRepository userRepository;
+    private final ChatJpaRepository chatJpaRepository;
+    private final UserJpaRepository userJpaRepository;
 
     @Override
     public Chat save(Chat chat) {
-        var userEntity = userRepository.findById(chat.getUser().id())
+        var userEntity = userJpaRepository.findById(chat.getUser().id())
                 .orElseThrow(() -> new IllegalStateException("Chatbot user %s not found; register the user before creating chats".formatted(chat.getUser().id())));
-        var chatEntity = chatRepository.save(ChatJpaMapper.toJpa(chat,userEntity));
+        var chatEntity = chatJpaRepository.save(ChatJpaMapper.toJpa(chat,userEntity));
         return ChatJpaMapper.fromJpa(chatEntity);
     }
 
     @Override
     public Chat findById(ChatId chatId) {
 
-        return ChatJpaMapper.fromJpa(chatRepository.findById(chatId.id()).orElseThrow());
+        return ChatJpaMapper.fromJpa(chatJpaRepository.findById(chatId.id()).orElseThrow());
     }
 
     @Override
     public List<Chat> findAllByUserId(UserId userId) {
-        return chatRepository.findAllByUserUserId(userId.id()).stream()
+        return chatJpaRepository.findAllByUserUserId(userId.id()).stream()
                 .map(ChatJpaMapper::fromJpa)
                 .toList();
     }

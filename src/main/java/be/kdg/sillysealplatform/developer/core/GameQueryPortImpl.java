@@ -3,8 +3,8 @@ package be.kdg.sillysealplatform.developer.core;
 import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.domain.GameId;
 import be.kdg.sillysealplatform.developer.domain.exception.GameNotFoundException;
-import be.kdg.sillysealplatform.developer.ports.in.query.GameQueryPort;
-import be.kdg.sillysealplatform.developer.ports.out.LoadGamePort;
+import be.kdg.sillysealplatform.developer.port.in.query.GameQueryPort;
+import be.kdg.sillysealplatform.developer.port.out.LoadGamePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

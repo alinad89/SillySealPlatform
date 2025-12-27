@@ -1,0 +1,8 @@
+package be.kdg.sillysealplatform.social.adapter.in.dto.request;
+
+import java.util.UUID;
+
+public record SendFriendRequestDto(
+        UUID receiverId
+) {
+}

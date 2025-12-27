@@ -2,7 +2,7 @@ package be.kdg.sillysealplatform.chessanticorruption.domain.policy;
 
 import be.kdg.sillysealplatform.chessanticorruption.domain.messages.GameRegisteredMessage;
 import be.kdg.sillysealplatform.chessanticorruption.domain.value.ExternalAchievement;
-import be.kdg.sillysealplatform.common.events.ExternalGameSubmittedEvent;
+import be.kdg.sillysealplatform.common.events.developer.ExternalGameSubmittedEvent;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;

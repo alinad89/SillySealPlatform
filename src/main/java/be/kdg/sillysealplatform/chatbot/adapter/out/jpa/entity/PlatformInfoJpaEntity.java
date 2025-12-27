@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 @Table(schema = "chatbot")
 @Getter
 @NoArgsConstructor
+@Deprecated
 public class PlatformInfoJpaEntity {
     @Id
     private Long id =1L;

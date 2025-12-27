@@ -1,12 +1,12 @@
 package be.kdg.sillysealplatform.support;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.AdministratorJpaEntity;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.DeveloperJpaEntity;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.GameJpaEntity;
-import be.kdg.sillysealplatform.developer.adapters.out.repository.AdminJpaRepository;
-import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRepository;
-import be.kdg.sillysealplatform.developer.adapters.out.repository.GameJpaRepository;
+import be.kdg.sillysealplatform.developer.adapter.out.entity.AdministratorJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.entity.DeveloperJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.entity.GameJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.repository.AdminJpaRepository;
+import be.kdg.sillysealplatform.developer.adapter.out.repository.DeveloperJpaRepository;
+import be.kdg.sillysealplatform.developer.adapter.out.repository.GameJpaRepository;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.developer.domain.GameTags;
 import lombok.RequiredArgsConstructor;

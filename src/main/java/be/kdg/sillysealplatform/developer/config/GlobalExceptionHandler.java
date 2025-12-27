@@ -1,7 +1,7 @@
 // be/kdg/sillysealplatform/developer/config/GlobalExceptionHandler.java
 package be.kdg.sillysealplatform.developer.config;
 
-import be.kdg.sillysealplatform.developer.adapters.in.dto.response.ErrorResponseDto;
+import be.kdg.sillysealplatform.developer.adapter.in.dto.response.ErrorResponseDto;
 import be.kdg.sillysealplatform.developer.domain.exception.DeveloperNotFoundException;
 import be.kdg.sillysealplatform.developer.domain.exception.GameAccessNotAllowedException;
 import be.kdg.sillysealplatform.developer.domain.exception.GameNotFoundException;

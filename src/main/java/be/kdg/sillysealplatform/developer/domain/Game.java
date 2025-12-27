@@ -1,17 +1,16 @@
 package be.kdg.sillysealplatform.developer.domain;
 
 import be.kdg.sillysealplatform.common.events.*;
+import be.kdg.sillysealplatform.common.events.developer.*;
 import be.kdg.sillysealplatform.common.events.platform.AchievementEventPayload;
 import be.kdg.sillysealplatform.common.events.platform.GamePricePayload;
 import be.kdg.sillysealplatform.common.events.platform.GamePublishedEvent;
 import be.kdg.sillysealplatform.developer.domain.exception.*;
 import lombok.Getter;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.UUID;
 
 @Getter

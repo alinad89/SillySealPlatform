@@ -1,0 +1,19 @@
+package be.kdg.sillysealplatform.common.events.developer;
+
+import be.kdg.sillysealplatform.common.events.DomainEvent;
+import org.springframework.modulith.events.Externalized;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Externalized("sillyseal.events::developer.game.marked.online.without.backend.v1")
+public record GameMarkedOnlineWithoutBackendBundle(
+        UUID gameId,
+        String gameName,
+        LocalDateTime eventPit
+) implements DomainEvent {
+
+    public GameMarkedOnlineWithoutBackendBundle(UUID gameId, String gameName) {
+        this(gameId, gameName, LocalDateTime.now());
+    }
+}

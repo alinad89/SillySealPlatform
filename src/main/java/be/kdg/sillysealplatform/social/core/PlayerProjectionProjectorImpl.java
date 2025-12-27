@@ -3,9 +3,9 @@ package be.kdg.sillysealplatform.social.core;
 import be.kdg.sillysealplatform.social.domain.PlayerProjection;
 import be.kdg.sillysealplatform.social.domain.ExternalPlayerReference;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
-import be.kdg.sillysealplatform.social.ports.in.PlayerProjectionProjector;
-import be.kdg.sillysealplatform.social.ports.in.command.ProjectPlayerProjectionCommand;
-import be.kdg.sillysealplatform.social.ports.out.playerProjection.SavePlayerProjectionPort;
+import be.kdg.sillysealplatform.social.port.in.PlayerProjectionProjector;
+import be.kdg.sillysealplatform.social.port.in.command.ProjectPlayerProjectionCommand;
+import be.kdg.sillysealplatform.social.port.out.playerProjection.SavePlayerProjectionPort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

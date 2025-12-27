@@ -1,9 +1,9 @@
 package be.kdg.sillysealplatform.developer.core;
 
 import be.kdg.sillysealplatform.developer.domain.Administrator;
-import be.kdg.sillysealplatform.developer.ports.in.CreateAdminUseCase;
-import be.kdg.sillysealplatform.developer.ports.in.command.CreateAdminCommand;
-import be.kdg.sillysealplatform.developer.ports.out.SaveAdminPort;
+import be.kdg.sillysealplatform.developer.port.in.CreateAdminUseCase;
+import be.kdg.sillysealplatform.developer.port.in.command.CreateAdminCommand;
+import be.kdg.sillysealplatform.developer.port.out.SaveAdminPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

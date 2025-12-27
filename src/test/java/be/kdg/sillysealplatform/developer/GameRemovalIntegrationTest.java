@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.developer;
 
-import be.kdg.sillysealplatform.developer.adapters.out.entity.DeveloperJpaEntity;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.GameJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.entity.DeveloperJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.entity.GameJpaEntity;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.support.TestHelper;
 import org.junit.jupiter.api.AfterEach;

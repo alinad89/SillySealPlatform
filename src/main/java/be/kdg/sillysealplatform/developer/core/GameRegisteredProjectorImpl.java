@@ -1,11 +1,11 @@
 package be.kdg.sillysealplatform.developer.core;
 
 import be.kdg.sillysealplatform.developer.domain.*;
-import be.kdg.sillysealplatform.developer.ports.in.GameRegisteredProjector;
-import be.kdg.sillysealplatform.developer.ports.in.command.RegisteredGameCommand;
-import be.kdg.sillysealplatform.developer.ports.out.IdentityRolePort;
-import be.kdg.sillysealplatform.developer.ports.out.SaveDeveloperPort;
-import be.kdg.sillysealplatform.developer.ports.out.SaveGamePort;
+import be.kdg.sillysealplatform.developer.port.in.GameRegisteredProjector;
+import be.kdg.sillysealplatform.developer.port.in.command.RegisteredGameCommand;
+import be.kdg.sillysealplatform.developer.port.out.IdentityRolePort;
+import be.kdg.sillysealplatform.developer.port.out.SaveDeveloperPort;
+import be.kdg.sillysealplatform.developer.port.out.SaveGamePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

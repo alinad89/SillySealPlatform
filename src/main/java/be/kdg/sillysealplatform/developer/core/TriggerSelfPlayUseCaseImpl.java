@@ -6,12 +6,12 @@ import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.developer.domain.exception.AdminNotFoundException;
 import be.kdg.sillysealplatform.developer.domain.exception.GameNotFoundException;
 import be.kdg.sillysealplatform.developer.domain.exception.InvalidGameStatusException;
-import be.kdg.sillysealplatform.developer.ports.in.TriggerSelfPlayUseCase;
-import be.kdg.sillysealplatform.developer.ports.in.command.TriggerSelfPlayCommand;
-import be.kdg.sillysealplatform.developer.ports.out.LoadAdminPort;
-import be.kdg.sillysealplatform.developer.ports.out.LoadGamePort;
-import be.kdg.sillysealplatform.developer.ports.out.SaveAdminPort;
-import be.kdg.sillysealplatform.developer.ports.out.SaveGamePort;
+import be.kdg.sillysealplatform.developer.port.in.TriggerSelfPlayUseCase;
+import be.kdg.sillysealplatform.developer.port.in.command.TriggerSelfPlayCommand;
+import be.kdg.sillysealplatform.developer.port.out.LoadAdminPort;
+import be.kdg.sillysealplatform.developer.port.out.LoadGamePort;
+import be.kdg.sillysealplatform.developer.port.out.SaveAdminPort;
+import be.kdg.sillysealplatform.developer.port.out.SaveGamePort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
