@@ -20,7 +20,8 @@ public final class GameFactory {
             String coverImageUrl,
             String backendBundleUrl,
             DeveloperId developerId,
-            GamePrice price
+            GamePrice price,
+            DeveloperApiKey developerApiKey
     ) {
         boolean isExternal = backendBundleUrl == null || backendBundleUrl.isEmpty();
         return new Game(
@@ -36,7 +37,8 @@ public final class GameFactory {
                 backendBundleUrl,
                 developerId,
                 isExternal,
-                price
+                price,
+                developerApiKey
         );
     }
     public static Game registerWithAchievements(
@@ -66,7 +68,8 @@ public final class GameFactory {
                 coverImageUrl,
                 backendBundleUrl,
                 developerId,
-                price
+                price,
+                DeveloperApiKey.generateForExternalGame()
         );
 
         for (Achievement ach : achievementsToAdd) {
@@ -97,7 +100,8 @@ public final class GameFactory {
             LocalDateTime createdAt,
             LocalDateTime updatedAt,
             List<Achievement> achievements,
-            GamePrice price
+            GamePrice price,
+            DeveloperApiKey developerApiKey
     ) {
         return new Game(
                 id,
@@ -116,7 +120,8 @@ public final class GameFactory {
                 backendBundleUrl,
                 developerId,
                 achievements,
-                price
+                price,
+                developerApiKey
         );
     }
 

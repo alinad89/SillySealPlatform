@@ -47,7 +47,8 @@ public class TestHelper {
         DeveloperJpaEntity developer = new DeveloperJpaEntity(
                 UUID.randomUUID(),
                 name,
-                email
+                email,
+                UUID.randomUUID()
         );
         return developerRepository.saveAndFlush(developer);
     }
@@ -71,6 +72,7 @@ public class TestHelper {
         GameJpaEntity game = new GameJpaEntity(
                 UUID.randomUUID(),
                 developerId,
+                UUID.randomUUID(),
                 BigDecimal.ZERO,
                 name,
                 description,
@@ -137,4 +139,3 @@ public class TestHelper {
         });
     }
 }
-

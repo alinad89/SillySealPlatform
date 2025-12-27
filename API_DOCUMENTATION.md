@@ -65,6 +65,26 @@ Save a user from Keycloak as a developer.
 
 ---
 
+#### GET `/api/developers/me/api-key` – Get current api key
+
+Retrieve an api key for a new game
+
+- **Auth:** JWT required
+- **Response:**
+  - `200 OK`
+
+```json
+{
+  "currentApiKey": "string"
+}
+```
+
+- **Possible error codes:** `401`, `403`, `500`
+
+
+
+---
+
 ### Games
 
 #### POST `/api/games` – Add a game
@@ -418,7 +438,8 @@ Get information for chatbot about the platform
 - **Auth:** JWT required
 - **Response:** `200 OK`
 ```json
-{
+{a,
+  
 	gameplayInfo: String,
 	navigationInfo: String,
 	accountManagement: String
@@ -595,7 +616,7 @@ Get my lobby
 		url: String
 	
 	},
-	withAi: boolean,
+	aiType: String,
 	status: String,
 	key: String (will be displayed to user and used by other players to join the lobby)
 }

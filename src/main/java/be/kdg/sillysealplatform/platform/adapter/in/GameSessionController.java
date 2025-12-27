@@ -28,7 +28,7 @@ public class GameSessionController {
     private final FetchGameSessionForSpecificGamePort fetchGameSessionForSpecificGamePort;
     private final FetchGameSessionsForSpecificGamePort fetchGameSessionsForSpecificGamePort;
 
-    @GetMapping("/games/{gameId}/game-sessions")
+    @GetMapping({"/games/{gameId}/game-sessions", "/games/{gameId}/game-sessions/me"})
     public ResponseEntity<List<GameSessionResponse>> getGameSessions(@AuthenticationPrincipal CustomPrincipal principal,
                                                                      @PathVariable("gameId") String gameId) {
         List<GameSession> gameSessions = fetchGameSessionsForSpecificGamePort.handle(new FetchGameSessionsQuery(principal.subjectId(), new GameId(UUID.fromString(gameId))));

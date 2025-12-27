@@ -4,8 +4,10 @@ import be.kdg.sillysealplatform.platform.domain.Player;
 import be.kdg.sillysealplatform.platform.port.out.SavePlayerPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+@Order(0)
 @Component
 @RequiredArgsConstructor
 public class PlayerEventPublisher implements SavePlayerPort {
@@ -15,7 +17,6 @@ public class PlayerEventPublisher implements SavePlayerPort {
     @Override
     public Player save(Player player) {
         player.pullEvents().forEach(eventPublisher::publishEvent);
-        System.out.println("EVENTS TO PUBLISH = " + player.pullEvents());
         return player;
     }
 }

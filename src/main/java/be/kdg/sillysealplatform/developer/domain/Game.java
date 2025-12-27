@@ -25,6 +25,7 @@ public class Game {
     private String version;
     private List<GameTags> tags = new ArrayList<>();
     private String url;
+    private DeveloperApiKey apiKey;
 
     private String thumbnailUrl;
     private String coverImageUrl;
@@ -53,7 +54,8 @@ public class Game {
             String backendBundleUrl,
             DeveloperId developerId,
             boolean isExternal,
-            GamePrice price
+            GamePrice price,
+            DeveloperApiKey developerApiKey
     ) {
         this(
                 new GameId(UUID.randomUUID()),
@@ -72,7 +74,8 @@ public class Game {
                 backendBundleUrl,
                 developerId,
                 new ArrayList<>(),
-                price
+                price,
+                developerApiKey
         );
         if (isExternal) {
             List<String> tagStrings = this.tags.stream()
@@ -125,7 +128,8 @@ public class Game {
             String backendBundleUrl,
             DeveloperId developerId,
             List<Achievement> achievements,
-            GamePrice price
+            GamePrice price,
+            DeveloperApiKey developerApiKey
     ) {
         this.id = id;
         this.name = name;
@@ -144,6 +148,7 @@ public class Game {
         this.developerId = developerId;
         this.achievements = achievements != null ? new ArrayList<>(achievements) : new ArrayList<>();
         this.price = price;
+        this.apiKey = developerApiKey;
     }
 
 
@@ -312,7 +317,9 @@ public class Game {
             String iconUrl
     ) {
         ensureOwnedBy(developerId);
-
+        if (achievements.stream().anyMatch(a -> a.getName().equals(name))) {
+            throw new AchievementAlreadyExistException("Achievement with this name already exists.");
+        }
 //        if (this.status != GameStatus.IN_DEVELOPMENT) {
 //            throw new AchievementModificationNotAllowedException(this.id, this.status);
 //        }

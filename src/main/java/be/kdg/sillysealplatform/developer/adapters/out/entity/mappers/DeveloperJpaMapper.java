@@ -2,6 +2,7 @@ package be.kdg.sillysealplatform.developer.adapters.out.entity.mappers;
 
 import be.kdg.sillysealplatform.developer.adapters.out.entity.DeveloperJpaEntity;
 import be.kdg.sillysealplatform.developer.domain.Developer;
+import be.kdg.sillysealplatform.developer.domain.DeveloperApiKey;
 import be.kdg.sillysealplatform.developer.domain.DeveloperId;
 
 import java.util.ArrayList;
@@ -20,7 +21,8 @@ public class DeveloperJpaMapper {
         return Developer.rehydrate(
                 new DeveloperId(entity.getId()),
                 entity.getName(),
-                entity.getEmail()
+                entity.getEmail(),
+                entity.getApiKey() != null ? new DeveloperApiKey(entity.getApiKey()) : null
         );
     }
 
@@ -33,10 +35,13 @@ public class DeveloperJpaMapper {
         var developerId = developer.getId() != null ? developer.getId().id() : null;
 
 
-         return new DeveloperJpaEntity(
-                 developerId,
-                 developer.getName(),
-                 developer.getEmail()
-         );
+        var apiKey = developer.getCurrentApiKey() != null ? developer.getCurrentApiKey().key() : null;
+
+        return new DeveloperJpaEntity(
+                developerId,
+                developer.getName(),
+                developer.getEmail(),
+                apiKey
+        );
     }
 }
