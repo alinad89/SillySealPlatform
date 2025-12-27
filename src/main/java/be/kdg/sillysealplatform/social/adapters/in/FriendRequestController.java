@@ -8,12 +8,14 @@ import be.kdg.sillysealplatform.social.adapters.in.dto.response.FriendRequestUse
 import be.kdg.sillysealplatform.social.domain.FriendRequest;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
 import be.kdg.sillysealplatform.social.ports.in.AcceptFriendRequestUseCase;
+import be.kdg.sillysealplatform.social.ports.in.DeclineFriendRequestUseCase;
 import be.kdg.sillysealplatform.social.ports.in.RemoveFriendUseCase;
 import be.kdg.sillysealplatform.social.ports.in.SendFriendRequestUseCase;
 import be.kdg.sillysealplatform.social.ports.in.command.AcceptFriendRequestCommand;
 import be.kdg.sillysealplatform.social.ports.in.command.FriendRequestCommand;
 import be.kdg.sillysealplatform.social.ports.in.ListIncomingFriendRequestsQuery;
 import be.kdg.sillysealplatform.social.ports.in.command.RemoveFriendCommand;
+import be.kdg.sillysealplatform.social.ports.in.command.FriendRequestDeclinedCommand;
 import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -33,6 +35,7 @@ public class FriendRequestController {
     private final AcceptFriendRequestUseCase acceptFriendRequestUseCase;
     private final ListIncomingFriendRequestsQuery listIncomingFriendRequestsQuery;
     private final LoadPlayerProjectionPort loadPlayerProjectionPort;
+    private final DeclineFriendRequestUseCase declineFriendRequestUseCase;
     private final RemoveFriendUseCase removeFriendUseCase;
 
     @PostMapping
@@ -78,6 +81,21 @@ public class FriendRequestController {
         return ResponseEntity.noContent().build();
     }
 
+    @PatchMapping("/{id}/declined")
+    public ResponseEntity<Void> decline(
+            @AuthenticationPrincipal CustomPrincipal principal,
+            @PathVariable("id") UUID friendRequestId
+    ) {
+        String sub = principal.subjectId();
+        declineFriendRequestUseCase.handle(
+                new FriendRequestDeclinedCommand(
+                        sub,
+                        friendRequestId
+                )
+        );
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping("/me")
     public ResponseEntity<List<FriendRequestListItemResponse>> listIncoming(
             @AuthenticationPrincipal CustomPrincipal principal
@@ -111,6 +129,7 @@ public class FriendRequestController {
         );
         return ResponseEntity.status(204).build();
     }
+
 
     private FriendRequestListItemResponse toResponse(FriendRequest request) {
         var senderProjection = loadPlayerProjectionPort.findById(request.sender())
