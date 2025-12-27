@@ -18,7 +18,6 @@ public class MessageFromChatbotEventListener {
     private final ChatbotMessageProjector chatbotMessageProjector;
 
     @RabbitListener(queues = CHATBOT_MESSAGE_SENT_QUEUE)
-    @EventListener
     public void onMessageFromChatbotSent(MessageFromChatbotSentEvent event) {
         var command = new ProjectChatbotMessageCommand(
                 new ChatId(event.chatId()),

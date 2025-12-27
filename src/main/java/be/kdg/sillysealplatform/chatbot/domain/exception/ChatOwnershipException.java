@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.chatbot.domain;
+package be.kdg.sillysealplatform.chatbot.domain.exception;
 
 public class ChatOwnershipException extends RuntimeException {
     public ChatOwnershipException(String chatId, String ownerId) {

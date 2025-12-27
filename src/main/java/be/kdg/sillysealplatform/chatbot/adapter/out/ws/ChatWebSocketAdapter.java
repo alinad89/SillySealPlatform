@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.chatbot.adapter.out;
+package be.kdg.sillysealplatform.chatbot.adapter.out.ws;
 
 import be.kdg.sillysealplatform.chatbot.domain.Chat;
 import be.kdg.sillysealplatform.chatbot.port.out.chat.SaveChatPort;

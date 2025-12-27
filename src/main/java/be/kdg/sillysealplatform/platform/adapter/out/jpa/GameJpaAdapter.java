@@ -9,11 +9,13 @@ import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.port.out.LoadGamePort;
 import be.kdg.sillysealplatform.platform.port.out.SaveGamePort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Objects;
 
+@Order(1)
 @Component("platformGameJpaAdapter")
 @RequiredArgsConstructor
 public class GameJpaAdapter implements LoadGamePort, SaveGamePort {

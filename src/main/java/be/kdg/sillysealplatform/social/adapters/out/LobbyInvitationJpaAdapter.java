@@ -8,11 +8,13 @@ import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
 import be.kdg.sillysealplatform.social.ports.out.lobbyInvitation.LoadLobbyInvitationPort;
 import be.kdg.sillysealplatform.social.ports.out.lobbyInvitation.SaveLobbyInvitationPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 
+@Order(1)
 @Component
 @RequiredArgsConstructor
 public class LobbyInvitationJpaAdapter implements LoadLobbyInvitationPort, SaveLobbyInvitationPort {

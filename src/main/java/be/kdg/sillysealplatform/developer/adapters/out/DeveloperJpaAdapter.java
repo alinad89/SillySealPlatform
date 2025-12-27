@@ -7,10 +7,12 @@ import be.kdg.sillysealplatform.developer.domain.DeveloperId;
 import be.kdg.sillysealplatform.developer.ports.out.LoadDeveloperPort;
 import be.kdg.sillysealplatform.developer.ports.out.SaveDeveloperPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
+@Order(1)
 @Component
 @RequiredArgsConstructor
 public class DeveloperJpaAdapter implements LoadDeveloperPort, SaveDeveloperPort {

@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.developer.adapters.in.dto.request;
+package be.kdg.sillysealplatform.chatbot.adapter.in.request;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.chatbot.domain;
 
+import be.kdg.sillysealplatform.chatbot.domain.exception.ChatOwnershipException;
 import be.kdg.sillysealplatform.chatbot.domain.value.Message;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;

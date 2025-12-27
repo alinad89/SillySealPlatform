@@ -21,6 +21,7 @@ public class PostMessageUseCaseImpl implements PostMessageUseCase {
     @Override
     public Chat handle(PostMessageCommand command) {
         var chat = loadChatPort.findById(command.chatId());
+        chat.ensureOwnership(command.user());
         chat.postMessage(command.messageContent());
         saveChatPorts.forEach(p -> p.save(chat));
         return chat;

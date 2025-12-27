@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.chatbot.adapter.out.entity;
+package be.kdg.sillysealplatform.chatbot.adapter.out.jpa.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -13,23 +13,24 @@ import java.util.UUID;
 @Table(schema = "chatbot")
 @NoArgsConstructor
 @Getter
-public class ChatEntity {
+public class ChatJpaEntity {
     @Id
     private UUID id;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    private UserEntity user;
+    private UserJpaEntity user;
 
     private String chatName;
 
     @ElementCollection
     @CollectionTable(schema = "chatbot", name = "chat_messages", joinColumns = @JoinColumn(name = "chat_id"))
+    @OrderBy("time ASC")
     private List<MessageEmbeddable> messages = new ArrayList<>();
 
-    public ChatEntity(UUID id,
-                      UserEntity user,
-                      String chatName,
-                      List<MessageEmbeddable> messages) {
+    public ChatJpaEntity(UUID id,
+                         UserJpaEntity user,
+                         String chatName,
+                         List<MessageEmbeddable> messages) {
         this.id = id;
         this.user = user;
         this.chatName = chatName;

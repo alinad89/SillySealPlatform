@@ -7,11 +7,13 @@ import be.kdg.sillysealplatform.social.domain.ids.FriendRequestId;
 import be.kdg.sillysealplatform.social.ports.out.friendRequest.LoadFriendRequestPort;
 import be.kdg.sillysealplatform.social.ports.out.friendRequest.SaveFriendRequestPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 
+@Order(1)
 @Component
 @RequiredArgsConstructor
 public class FriendRequestJpaAdapter implements LoadFriendRequestPort, SaveFriendRequestPort {

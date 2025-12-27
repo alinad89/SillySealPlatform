@@ -1,6 +1,6 @@
-package be.kdg.sillysealplatform.chatbot.adapter.out;
+package be.kdg.sillysealplatform.chatbot.adapter.out.jpa;
 
-import be.kdg.sillysealplatform.chatbot.adapter.out.mapper.PlatformInfoMapper;
+import be.kdg.sillysealplatform.chatbot.adapter.out.jpa.mapper.PlatformInfoJpaMapper;
 import be.kdg.sillysealplatform.chatbot.adapter.out.repository.PlatformInfoRepository;
 import be.kdg.sillysealplatform.chatbot.domain.PlatformInfo;
 import be.kdg.sillysealplatform.chatbot.port.out.platform.LoadPlatformInfoPort;
@@ -19,7 +19,7 @@ public class LoadPlatformInfoJpaAdapter implements LoadPlatformInfoPort {
         }
 
         return platformInfoRepository.findById(1L)
-                .map(PlatformInfoMapper::fromJpa)
+                .map(PlatformInfoJpaMapper::fromJpa)
                 .orElseGet(PlatformInfo::init);
     }
 

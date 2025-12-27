@@ -8,10 +8,12 @@ import be.kdg.sillysealplatform.developer.domain.AdministratorId;
 import be.kdg.sillysealplatform.developer.ports.out.LoadAdminPort;
 import be.kdg.sillysealplatform.developer.ports.out.SaveAdminPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+@Order(1)
 @Service
 @RequiredArgsConstructor
 public class AdminJpaAdapter implements LoadAdminPort, SaveAdminPort {

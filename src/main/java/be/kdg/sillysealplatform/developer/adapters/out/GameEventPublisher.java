@@ -5,8 +5,10 @@ import be.kdg.sillysealplatform.developer.domain.GameId;
 import be.kdg.sillysealplatform.developer.ports.out.DeleteGamePort;
 import be.kdg.sillysealplatform.developer.ports.out.SaveGamePort;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+@Order(2)
 @Component
 public class GameEventPublisher implements SaveGamePort, DeleteGamePort {
     private final ApplicationEventPublisher applicationEventPublisher;

@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.chatbot.adapter.out.entity;
+package be.kdg.sillysealplatform.chatbot.adapter.out.jpa.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -12,12 +12,12 @@ import java.util.UUID;
 @Table(schema = "chatbot")
 @NoArgsConstructor
 @Getter
-public class UserEntity {
+public class UserJpaEntity {
     @Id
     private UUID userId;
     private String username;
 
-    public UserEntity(UUID userId, String username) {
+    public UserJpaEntity(UUID userId, String username) {
         this.userId = userId;
         this.username = username;
     }

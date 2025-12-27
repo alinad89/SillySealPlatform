@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-@Order(2)
+@Order(1)
 @Component
 @RequiredArgsConstructor
 public class LobbyMembershipJpaAdapter implements LoadLobbyMembershipPort, SaveLobbyMembershipPort {

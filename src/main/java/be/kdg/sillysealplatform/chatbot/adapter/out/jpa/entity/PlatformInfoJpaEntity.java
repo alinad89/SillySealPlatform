@@ -1,17 +1,14 @@
-package be.kdg.sillysealplatform.chatbot.adapter.out.entity;
+package be.kdg.sillysealplatform.chatbot.adapter.out.jpa.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
-
-import java.util.UUID;
 
 @Entity
 @Table(schema = "chatbot")
 @Getter
 @NoArgsConstructor
-public class PlatformInfoEntity {
+public class PlatformInfoJpaEntity {
     @Id
     private Long id =1L;
 
@@ -20,7 +17,7 @@ public class PlatformInfoEntity {
         this.id = 1L;
     }
 
-    public PlatformInfoEntity(String gameplayInfo, String navigationInfo, String accountManagementInfo) {
+    public PlatformInfoJpaEntity(String gameplayInfo, String navigationInfo, String accountManagementInfo) {
         this.gameplayInfo = gameplayInfo;
         this.navigationInfo = navigationInfo;
         this.accountManagementInfo = accountManagementInfo;

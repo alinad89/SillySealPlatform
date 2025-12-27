@@ -7,7 +7,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-@Order(0)
+@Order(2)
 @Component
 @RequiredArgsConstructor
 public class PlayerEventPublisher implements SavePlayerPort {

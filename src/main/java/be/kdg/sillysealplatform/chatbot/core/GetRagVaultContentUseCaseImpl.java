@@ -1,6 +1,6 @@
 package be.kdg.sillysealplatform.chatbot.core;
 
-import be.kdg.sillysealplatform.chatbot.adapter.out.dto.RagVaultContentResponse;
+import be.kdg.sillysealplatform.chatbot.adapter.out.chatbotservice.dto.RagVaultContentResponse;
 import be.kdg.sillysealplatform.chatbot.port.out.rag.RagVaultPort;
 import be.kdg.sillysealplatform.chatbot.port.in.GetRagVaultContentUseCase;
 import lombok.RequiredArgsConstructor;

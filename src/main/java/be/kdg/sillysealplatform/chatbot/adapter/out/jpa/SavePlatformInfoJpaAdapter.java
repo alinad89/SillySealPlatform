@@ -1,12 +1,14 @@
-package be.kdg.sillysealplatform.chatbot.adapter.out;
+package be.kdg.sillysealplatform.chatbot.adapter.out.jpa;
 
-import be.kdg.sillysealplatform.chatbot.adapter.out.mapper.PlatformInfoMapper;
+import be.kdg.sillysealplatform.chatbot.adapter.out.jpa.mapper.PlatformInfoJpaMapper;
 import be.kdg.sillysealplatform.chatbot.adapter.out.repository.PlatformInfoRepository;
 import be.kdg.sillysealplatform.chatbot.domain.PlatformInfo;
 import be.kdg.sillysealplatform.chatbot.port.out.platform.SavePlatformInfoPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Repository;
 
+@Order(1)
 @Repository
 @RequiredArgsConstructor
 public class SavePlatformInfoJpaAdapter implements SavePlatformInfoPort {
@@ -18,6 +20,6 @@ public class SavePlatformInfoJpaAdapter implements SavePlatformInfoPort {
         if (PlatformInfo.isInitialized()) {
             return PlatformInfo.getInstance();
         }
-        return PlatformInfoMapper.fromJpa(platformInfoRepository.save(PlatformInfoMapper.toJpa(platformInfo)));
+        return PlatformInfoJpaMapper.fromJpa(platformInfoRepository.save(PlatformInfoJpaMapper.toJpa(platformInfo)));
     }
 }

@@ -1,9 +1,9 @@
 package be.kdg.sillysealplatform.chatbot.port.out.rag;
 
-import be.kdg.sillysealplatform.chatbot.adapter.out.dto.RagVaultAddResponse;
-import be.kdg.sillysealplatform.chatbot.adapter.out.dto.RagVaultContentResponse;
+import be.kdg.sillysealplatform.chatbot.core.view.RagVaultAddView;
+import be.kdg.sillysealplatform.chatbot.core.view.RagVaultContentView;
 
 public interface RagVaultPort {
-    RagVaultContentResponse getVaultContent();
-    RagVaultAddResponse addContentToVault(String content, boolean autoChunk);
+    RagVaultContentView getVaultContent();
+    RagVaultAddView addContentToVault(String content, boolean autoChunk);
 }

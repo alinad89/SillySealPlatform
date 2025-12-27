@@ -11,11 +11,13 @@ import be.kdg.sillysealplatform.developer.ports.out.DeleteGamePort;
 import be.kdg.sillysealplatform.developer.ports.out.LoadGamePort;
 import be.kdg.sillysealplatform.developer.ports.out.SaveGamePort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
 
+@Order(1)
 @Component
 @RequiredArgsConstructor
 public class GameJpaAdapter implements SaveGamePort, LoadGamePort , DeleteGamePort {
