@@ -21,7 +21,7 @@ import java.util.Set;
 import java.util.UUID;
 
 @Entity
-@Table(name = "game_projections")
+@Table(name = "game_projections", schema = "platform")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -51,7 +51,7 @@ public class GameProjectionJpaEntity {
     private BigDecimal price;
 
     @ElementCollection
-    @CollectionTable(name = "game_projection_tags", joinColumns = @JoinColumn(name = "game_id"))
+    @CollectionTable(schema = "platform", name = "game_projection_tags", joinColumns = @JoinColumn(name = "game_id"))
     @Column(name = "tag")
     @Enumerated(EnumType.STRING)
     private Set<GameTags> tags = new HashSet<>();
@@ -68,7 +68,7 @@ public class GameProjectionJpaEntity {
     private boolean external;
 
     @ElementCollection
-    @CollectionTable(name = "game_projection_achievements", joinColumns = @JoinColumn(name = "game_id"))
+    @CollectionTable(schema = "platform", name = "game_projection_achievements", joinColumns = @JoinColumn(name = "game_id"))
     private Set<ProjectionAchievementEmbeddable> achievements = new HashSet<>();
 
     @Embeddable

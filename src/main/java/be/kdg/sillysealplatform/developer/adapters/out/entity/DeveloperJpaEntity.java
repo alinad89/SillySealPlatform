@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "developers")
+@Table(name = "developers", schema = "developer")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor

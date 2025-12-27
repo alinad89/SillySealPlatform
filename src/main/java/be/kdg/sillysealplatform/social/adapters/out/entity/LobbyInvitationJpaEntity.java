@@ -9,7 +9,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "lobby_invitations")
+@Table(name = "lobby_invitations", schema = "social")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor

@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 import java.util.UUID;
 
 @Entity
-@Table(name = "player_projections")
+@Table(name = "player_projections", schema = "social")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor

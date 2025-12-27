@@ -8,7 +8,7 @@ import lombok.Setter;
 import java.util.UUID;
 
 @Entity
-@Table(name = "administrators")
+@Table(name = "administrators", schema = "developer")
 @Getter
 @Setter
 @NoArgsConstructor

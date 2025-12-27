@@ -15,7 +15,7 @@ import java.util.Set;
 import java.util.UUID;
 
 @Entity
-@Table(name = "game_libraries")
+@Table(name = "game_libraries", schema = "platform")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor

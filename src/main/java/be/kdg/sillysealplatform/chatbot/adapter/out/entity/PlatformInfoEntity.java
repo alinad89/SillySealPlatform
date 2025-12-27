@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import java.util.UUID;
 
 @Entity
+@Table(schema = "chatbot")
 @Getter
 @NoArgsConstructor
 public class PlatformInfoEntity {

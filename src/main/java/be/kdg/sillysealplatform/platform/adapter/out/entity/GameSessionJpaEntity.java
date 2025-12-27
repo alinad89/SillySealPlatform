@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "game_sessions")
+@Table(name = "game_sessions", schema = "platform")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor

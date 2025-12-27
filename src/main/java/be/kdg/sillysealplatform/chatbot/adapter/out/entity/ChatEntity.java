@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
+@Table(schema = "chatbot")
 @NoArgsConstructor
 @Getter
 public class ChatEntity {
@@ -22,7 +23,7 @@ public class ChatEntity {
     private String chatName;
 
     @ElementCollection
-    @CollectionTable(name = "chat_messages", joinColumns = @JoinColumn(name = "chat_id"))
+    @CollectionTable(schema = "chatbot", name = "chat_messages", joinColumns = @JoinColumn(name = "chat_id"))
     private List<MessageEmbeddable> messages = new ArrayList<>();
 
     public ChatEntity(UUID id,

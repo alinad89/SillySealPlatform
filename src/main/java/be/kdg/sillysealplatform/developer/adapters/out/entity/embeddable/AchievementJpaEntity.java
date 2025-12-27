@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 import java.util.UUID;
 
 @Entity
-@Table(name = "game_achievements")
+@Table(name = "game_achievements", schema = "developer")
 @Getter
 @NoArgsConstructor
 public class AchievementJpaEntity {

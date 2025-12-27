@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "games")
+@Table(name = "games", schema = "developer")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -49,7 +49,7 @@ public class GameJpaEntity {
     private String version;
 
     @ElementCollection
-    @CollectionTable(name = "game_tags", joinColumns = @JoinColumn(name = "game_id"))
+    @CollectionTable(schema = "developer", name = "game_tags", joinColumns = @JoinColumn(name = "game_id"))
     @Column(name = "tag")
     @Enumerated(EnumType.STRING)
     private List<GameTags> tags = new ArrayList<>();

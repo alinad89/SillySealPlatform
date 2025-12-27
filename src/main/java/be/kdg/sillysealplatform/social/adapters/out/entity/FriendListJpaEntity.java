@@ -10,7 +10,7 @@ import java.util.Set;
 import java.util.UUID;
 
 @Entity
-@Table(name = "friend_lists")
+@Table(name = "friend_lists", schema = "social")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -23,7 +23,7 @@ public class FriendListJpaEntity {
     private UUID ownerId;
 
     @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "friend_list_friends", joinColumns = @JoinColumn(name = "friend_list_id"))
+    @CollectionTable(schema = "social", name = "friend_list_friends", joinColumns = @JoinColumn(name = "friend_list_id"))
     @Column(name = "friend_id")
     private Set<UUID> friendIds = new HashSet<>();
 }
