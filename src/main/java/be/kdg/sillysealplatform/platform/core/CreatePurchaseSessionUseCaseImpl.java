@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.exceptions.GameAlreadyInGameLibraryException;
-import be.kdg.sillysealplatform.platform.port.in.CreatePurchaseSessionUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.CreatePurchaseSessionCommand;
+import be.kdg.sillysealplatform.platform.port.in.usecase.CreatePurchaseSessionUseCase;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.CreatePurchaseSessionCommand;
 import be.kdg.sillysealplatform.platform.port.out.GamePaymentPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadGameLibraryPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadGamePort;

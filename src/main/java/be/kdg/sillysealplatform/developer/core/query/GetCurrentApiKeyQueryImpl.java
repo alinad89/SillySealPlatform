@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.developer.core.query;
 
 import be.kdg.sillysealplatform.developer.domain.value.DeveloperApiKey;
 import be.kdg.sillysealplatform.developer.domain.value.id.ExternalUserReference;
-import be.kdg.sillysealplatform.developer.port.in.GetCurrentApiKeyQuery;
-import be.kdg.sillysealplatform.developer.port.in.query.CurrentApiKeyQuery;
+import be.kdg.sillysealplatform.developer.port.in.dto.querydto.CurrentApiKeyQuery;
+import be.kdg.sillysealplatform.developer.port.in.query.GetCurrentApiKeyQuery;
 import be.kdg.sillysealplatform.developer.port.out.LoadDeveloperPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

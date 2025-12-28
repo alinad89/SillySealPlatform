@@ -450,6 +450,47 @@ Get information for chatbot about the platform
 
 ---
 
+#### GET `/api/platform-info/rag-vault` – Get RAG vault content
+
+Get RAG vault content for the platform.
+
+- **Auth:** JWT required
+- **Response:** `200 OK`
+```json
+{
+	content: ["String"],
+	totalChunks: 0
+}
+```
+
+- **Possible error codes:** `400`, `401`, `403`, `500`
+
+---
+
+#### POST `/api/platform-info/rag-vault` – Add RAG vault content
+
+Add content to the RAG vault.
+
+- **Auth:** JWT required
+- **Request body:**
+```json
+{
+	content: "String",
+	auto_chunk: false
+}
+```
+- **Response:** `200 OK`
+```json
+{
+	chunksAdded: 0,
+	message: "String"
+}
+```
+
+- **Possible error codes:** `400`, `401`, `403`, `500`
+
+---
+
 ### Chatbot
 #### GET `/api/chats/{id}` - Get chat by id
 

@@ -2,7 +2,7 @@ package be.kdg.sillysealplatform.platform.adapter.in.listener;
 
 import be.kdg.sillysealplatform.common.events.platform.AchievementUnlockedEvent;
 import be.kdg.sillysealplatform.platform.port.in.AchievementUnlockedProjector;
-import be.kdg.sillysealplatform.platform.port.in.command.UnlockAchievementCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.UnlockAchievementCommand;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.social.core;
 
 import be.kdg.sillysealplatform.social.domain.ExternalPlayerReference;
 import be.kdg.sillysealplatform.social.domain.ids.FriendRequestId;
-import be.kdg.sillysealplatform.social.port.in.DeclineFriendRequestUseCase;
-import be.kdg.sillysealplatform.social.port.in.command.FriendRequestDeclinedCommand;
+import be.kdg.sillysealplatform.social.port.in.usecase.DeclineFriendRequestUseCase;
+import be.kdg.sillysealplatform.social.port.in.dto.command.FriendRequestDeclinedCommand;
 import be.kdg.sillysealplatform.social.port.out.friendRequest.LoadFriendRequestPort;
 import be.kdg.sillysealplatform.social.port.out.friendRequest.SaveFriendRequestPort;
 import be.kdg.sillysealplatform.social.port.out.playerProjection.LoadPlayerProjectionPort;

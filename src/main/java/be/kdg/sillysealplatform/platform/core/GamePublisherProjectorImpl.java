@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.value.Game;
-import be.kdg.sillysealplatform.platform.port.in.GamePublishedProjector;
-import be.kdg.sillysealplatform.platform.port.in.command.RegisterGameCommand;
+import be.kdg.sillysealplatform.platform.port.in.projector.GamePublishedProjector;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.RegisterGameCommand;
 import be.kdg.sillysealplatform.platform.port.out.SaveGamePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

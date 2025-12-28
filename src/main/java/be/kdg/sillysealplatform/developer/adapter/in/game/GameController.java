@@ -10,8 +10,8 @@ import be.kdg.sillysealplatform.developer.domain.value.id.AdministratorId;
 import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
 import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
 import be.kdg.sillysealplatform.developer.domain.value.GamePrice;
-import be.kdg.sillysealplatform.developer.port.in.*;
-import be.kdg.sillysealplatform.developer.port.in.command.*;
+import be.kdg.sillysealplatform.developer.port.in.dto.command.*;
+import be.kdg.sillysealplatform.developer.port.in.usecase.*;
 import be.kdg.sillysealplatform.developer.port.in.query.GameQueryPort;
 import be.kdg.sillysealplatform.developer.port.in.query.ListDeveloperGamesQuery;
 import be.kdg.sillysealplatform.developer.port.out.media.FileStoragePort;
@@ -341,7 +341,7 @@ public class GameController {
         System.out.println("[SELFPLAY DEBUG] Received difficulties - P1: " +
             request.playerOneDifficulty() + ", P2: " + request.playerTwoDifficulty());
 
-        var command = new be.kdg.sillysealplatform.developer.port.in.command.TriggerSelfPlayCommand(
+        var command = new be.kdg.sillysealplatform.developer.port.in.dto.command.TriggerSelfPlayCommand(
                 gameId,
                 adminId,
                 request.episodes(),
@@ -363,4 +363,3 @@ public class GameController {
         return principal.roles() != null && principal.roles().contains(role);
     }
 }
-

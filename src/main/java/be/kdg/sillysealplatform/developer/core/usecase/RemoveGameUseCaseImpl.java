@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.developer.core.usecase;
 
 import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.domain.exception.GameNotFoundException;
-import be.kdg.sillysealplatform.developer.port.in.RemoveGameUseCase;
-import be.kdg.sillysealplatform.developer.port.in.command.RemoveGameCommand;
+import be.kdg.sillysealplatform.developer.port.in.dto.command.RemoveGameCommand;
+import be.kdg.sillysealplatform.developer.port.in.usecase.RemoveGameUseCase;
 import be.kdg.sillysealplatform.developer.port.out.DeleteGamePort;
 import be.kdg.sillysealplatform.developer.port.out.LoadGamePort;
 import lombok.RequiredArgsConstructor;

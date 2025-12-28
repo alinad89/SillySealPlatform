@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.developer.adapter.in;
 
 import be.kdg.sillysealplatform.common.events.developer.ExternalGameSubmittedEvent;
-import be.kdg.sillysealplatform.developer.port.in.GameRegisteredProjector;
-import be.kdg.sillysealplatform.developer.port.in.command.RegisteredGameCommand;
+import be.kdg.sillysealplatform.developer.port.in.dto.command.RegisteredGameCommand;
+import be.kdg.sillysealplatform.developer.port.in.projector.GameRegisteredProjector;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;

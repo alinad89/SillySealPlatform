@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.developer.core.usecase;
 
 import be.kdg.sillysealplatform.developer.domain.Administrator;
 import be.kdg.sillysealplatform.developer.domain.value.id.ExternalUserReference;
-import be.kdg.sillysealplatform.developer.port.in.CreateAdminUseCase;
-import be.kdg.sillysealplatform.developer.port.in.command.CreateAdminCommand;
+import be.kdg.sillysealplatform.developer.port.in.dto.command.CreateAdminCommand;
+import be.kdg.sillysealplatform.developer.port.in.usecase.CreateAdminUseCase;
 import be.kdg.sillysealplatform.developer.port.out.SaveAdminPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

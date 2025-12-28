@@ -2,9 +2,9 @@ package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.history.ResultRetrievalFilteringStrategyFactory;
 import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
-import be.kdg.sillysealplatform.platform.port.in.GameEventProjector;
-import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameEndedCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.ProjectGameStartedCommand;
+import be.kdg.sillysealplatform.platform.port.in.projector.GameEventProjector;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.ProjectGameEndedCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.ProjectGameStartedCommand;
 import be.kdg.sillysealplatform.platform.port.out.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

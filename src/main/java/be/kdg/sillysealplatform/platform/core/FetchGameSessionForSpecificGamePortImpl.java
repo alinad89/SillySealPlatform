@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.GameSession;
-import be.kdg.sillysealplatform.platform.port.in.FetchGameSessionForSpecificGamePort;
-import be.kdg.sillysealplatform.platform.port.in.query.FetchGameSessionQuery;
+import be.kdg.sillysealplatform.platform.port.in.query.FetchGameSessionForSpecificGamePort;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.FetchGameSessionQuery;
 import be.kdg.sillysealplatform.platform.port.out.LoadGameHistoryPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadGameLibraryPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;

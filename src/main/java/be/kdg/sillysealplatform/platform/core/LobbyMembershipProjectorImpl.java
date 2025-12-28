@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.Player;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
-import be.kdg.sillysealplatform.platform.port.in.LobbyMembershipProjector;
-import be.kdg.sillysealplatform.platform.port.in.command.ProjectPlayerJoinedLobbyCommand;
+import be.kdg.sillysealplatform.platform.port.in.projector.LobbyMembershipProjector;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.ProjectPlayerJoinedLobbyCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadLobbyMembershipPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;

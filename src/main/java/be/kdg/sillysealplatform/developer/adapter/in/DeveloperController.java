@@ -5,10 +5,10 @@ import be.kdg.sillysealplatform.developer.adapter.in.dto.response.CurrentApiKeyR
 import be.kdg.sillysealplatform.developer.adapter.in.dto.response.DeveloperResponse;
 import be.kdg.sillysealplatform.developer.domain.Developer;
 import be.kdg.sillysealplatform.developer.domain.value.id.ExternalUserReference;
-import be.kdg.sillysealplatform.developer.port.in.GetCurrentApiKeyQuery;
-import be.kdg.sillysealplatform.developer.port.in.command.CreateDeveloperCommand;
-import be.kdg.sillysealplatform.developer.port.in.CreateDeveloperUseCase;
-import be.kdg.sillysealplatform.developer.port.in.query.CurrentApiKeyQuery;
+import be.kdg.sillysealplatform.developer.port.in.dto.command.CreateDeveloperCommand;
+import be.kdg.sillysealplatform.developer.port.in.dto.querydto.CurrentApiKeyQuery;
+import be.kdg.sillysealplatform.developer.port.in.query.GetCurrentApiKeyQuery;
+import be.kdg.sillysealplatform.developer.port.in.usecase.CreateDeveloperUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.Player;
-import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
+import be.kdg.sillysealplatform.platform.port.in.usecase.StartGameUseCase;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.StartGameCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadLobbyMembershipPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;
@@ -28,4 +28,3 @@ public class StartGameUseCaseImpl implements StartGameUseCase {
         saveLobbyMembershipPorts.forEach(p -> p.save(membership));
     }
 }
-

@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.developer.core.usecase;
 
 import be.kdg.sillysealplatform.developer.domain.Developer;
-import be.kdg.sillysealplatform.developer.port.in.command.CreateDeveloperCommand;
-import be.kdg.sillysealplatform.developer.port.in.CreateDeveloperUseCase;
+import be.kdg.sillysealplatform.developer.port.in.dto.command.CreateDeveloperCommand;
+import be.kdg.sillysealplatform.developer.port.in.usecase.CreateDeveloperUseCase;
 import be.kdg.sillysealplatform.developer.port.out.IdentityRolePort;
 import be.kdg.sillysealplatform.developer.port.out.SaveDeveloperPort;
 import lombok.RequiredArgsConstructor;

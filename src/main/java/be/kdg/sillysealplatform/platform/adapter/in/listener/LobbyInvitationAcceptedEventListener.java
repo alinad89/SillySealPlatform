@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.platform.adapter.in.listener;
 
 import be.kdg.sillysealplatform.common.events.social.LobbyInvitationAcceptedEvent;
-import be.kdg.sillysealplatform.platform.port.in.LobbyInvitationAcceptedProjector;
-import be.kdg.sillysealplatform.platform.port.in.command.ProjectLobbyInvitationAcceptedCommand;
+import be.kdg.sillysealplatform.platform.port.in.projector.LobbyInvitationAcceptedProjector;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.ProjectLobbyInvitationAcceptedCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;

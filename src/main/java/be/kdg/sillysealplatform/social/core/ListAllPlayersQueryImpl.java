@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.social.core;
 
 import be.kdg.sillysealplatform.social.domain.PlayerProjection;
-import be.kdg.sillysealplatform.social.port.in.ListAllPlayersQuery;
+import be.kdg.sillysealplatform.social.port.in.query.ListAllPlayersQuery;
 import be.kdg.sillysealplatform.social.port.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

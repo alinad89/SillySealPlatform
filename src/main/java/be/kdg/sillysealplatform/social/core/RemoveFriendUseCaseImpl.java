@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.social.core;
 
 import be.kdg.sillysealplatform.social.domain.ExternalPlayerReference;
-import be.kdg.sillysealplatform.social.port.in.RemoveFriendUseCase;
-import be.kdg.sillysealplatform.social.port.in.command.RemoveFriendCommand;
+import be.kdg.sillysealplatform.social.port.in.usecase.RemoveFriendUseCase;
+import be.kdg.sillysealplatform.social.port.in.dto.command.RemoveFriendCommand;
 import be.kdg.sillysealplatform.social.port.out.friendList.LoadFriendListPort;
 import be.kdg.sillysealplatform.social.port.out.friendList.SaveFriendListPort;
 import be.kdg.sillysealplatform.social.port.out.playerProjection.LoadPlayerProjectionPort;

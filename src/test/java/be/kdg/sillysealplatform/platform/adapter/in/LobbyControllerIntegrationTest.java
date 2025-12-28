@@ -21,11 +21,11 @@ import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPveWithMCTSUseCas
 import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPveWithMLUseCase;
 import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPvpUseCase;
 import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.CreateLobbyCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPveWithMLCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPvpCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
-import be.kdg.sillysealplatform.platform.port.in.view.MyLobbyView;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.CreateLobbyCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.SetLobbyModeToPveWithMLCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.SetLobbyModeToPvpCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.StartGameCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.view.MyLobbyView;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

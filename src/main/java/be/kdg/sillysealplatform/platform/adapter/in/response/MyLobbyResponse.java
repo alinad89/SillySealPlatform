@@ -2,7 +2,7 @@ package be.kdg.sillysealplatform.platform.adapter.in.response;
 
 import be.kdg.sillysealplatform.platform.domain.enums.AiType;
 import be.kdg.sillysealplatform.platform.domain.enums.LobbyStatus;
-import be.kdg.sillysealplatform.platform.port.in.view.MyLobbyView;
+import be.kdg.sillysealplatform.platform.port.in.dto.view.MyLobbyView;
 
 import java.util.List;
 import java.util.UUID;

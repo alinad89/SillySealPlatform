@@ -5,10 +5,10 @@ import be.kdg.sillysealplatform.platform.adapter.in.response.GameSessionResponse
 import be.kdg.sillysealplatform.platform.domain.GameSession;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.domain.value.GameSessionId;
-import be.kdg.sillysealplatform.platform.port.in.FetchGameSessionForSpecificGamePort;
-import be.kdg.sillysealplatform.platform.port.in.FetchGameSessionsForSpecificGamePort;
-import be.kdg.sillysealplatform.platform.port.in.query.FetchGameSessionQuery;
-import be.kdg.sillysealplatform.platform.port.in.query.FetchGameSessionsQuery;
+import be.kdg.sillysealplatform.platform.port.in.query.FetchGameSessionForSpecificGamePort;
+import be.kdg.sillysealplatform.platform.port.in.query.FetchGameSessionsForSpecificGamePort;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.FetchGameSessionQuery;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.FetchGameSessionsQuery;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
