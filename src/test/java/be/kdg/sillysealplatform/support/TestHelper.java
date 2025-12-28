@@ -48,6 +48,7 @@ public class TestHelper {
                 UUID.randomUUID(),
                 name,
                 email,
+                UUID.randomUUID().toString(),
                 UUID.randomUUID()
         );
         return developerRepository.saveAndFlush(developer);

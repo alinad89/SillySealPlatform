@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.chatbot.core.query.rag;
 
+import be.kdg.sillysealplatform.chatbot.domain.PlatformInfo;
 import be.kdg.sillysealplatform.chatbot.port.in.dto.view.RagVaultContentView;
 import be.kdg.sillysealplatform.chatbot.port.out.platform.LoadPlatformInfoPort;
 import be.kdg.sillysealplatform.chatbot.port.in.query.GetPlatformInfoQuery;
@@ -15,7 +16,7 @@ public class GetPlatformInfoQueryImpl implements GetPlatformInfoQuery {
     private final LoadPlatformInfoPort loadPlatformInfoPort;
 
     @Override
-    public RagVaultContentView getVaultContent() {
+    public PlatformInfo handle() {
         return loadPlatformInfoPort.load();
     }
 }

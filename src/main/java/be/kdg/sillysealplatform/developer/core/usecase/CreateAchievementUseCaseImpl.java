@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.developer.core.usecase;
 
 import be.kdg.sillysealplatform.developer.domain.value.Achievement;
-import be.kdg.sillysealplatform.developer.domain.Game;
+import be.kdg.sillysealplatform.developer.domain.game.Game;
 import be.kdg.sillysealplatform.developer.domain.exception.GameNotFoundException;
 import be.kdg.sillysealplatform.developer.port.in.dto.command.CreateAchievementCommand;
 import be.kdg.sillysealplatform.developer.port.in.usecase.CreateAchievementUseCase;

@@ -1,4 +1,4 @@
-package be.kdg.sillysealplatform.developer.domain.value;
+package be.kdg.sillysealplatform.developer.domain.game;
 
 import java.math.BigDecimal;
 

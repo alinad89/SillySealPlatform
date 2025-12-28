@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.developer.port.in.query;
 
 import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
-import be.kdg.sillysealplatform.developer.domain.Game;
+import be.kdg.sillysealplatform.developer.domain.game.Game;
 
 import java.util.List;
 

@@ -72,13 +72,13 @@ class DeveloperRegistrationIntegrationTest {
         mockMvc.perform(post("/api/developers")
                         .with(csrf())
                         .with(authentication(authenticationToken)))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id").value(developerId.toString()));
+                .andExpect(status().isCreated());
 
-        DeveloperJpaEntity saved = developerRepository.findById(developerId)
+        DeveloperJpaEntity saved = developerRepository.findByExternalReference(developerId.toString())
                 .orElseThrow();
         assertEquals(email, saved.getEmail());
         assertEquals(name, saved.getName());
+        assertEquals(developerId.toString(), saved.getExternalReference());
     }
 
     @Test

@@ -1,6 +1,6 @@
 package be.kdg.sillysealplatform.developer.adapter.out.publisher;
 
-import be.kdg.sillysealplatform.developer.domain.Game;
+import be.kdg.sillysealplatform.developer.domain.game.Game;
 import be.kdg.sillysealplatform.developer.port.out.DeleteGamePort;
 import be.kdg.sillysealplatform.developer.port.out.SaveGamePort;
 import org.springframework.context.ApplicationEventPublisher;

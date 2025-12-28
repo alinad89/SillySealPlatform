@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.developer.core.usecase;
 
-import be.kdg.sillysealplatform.developer.domain.value.GameFactory;
+import be.kdg.sillysealplatform.developer.domain.game.GameFactory;
 import be.kdg.sillysealplatform.developer.domain.exception.DeveloperNotFoundException;
-import be.kdg.sillysealplatform.developer.domain.Game;
+import be.kdg.sillysealplatform.developer.domain.game.Game;
 import be.kdg.sillysealplatform.developer.port.in.dto.command.CreateGameCommand;
 import be.kdg.sillysealplatform.developer.port.in.usecase.RegisterGameUseCase;
 import be.kdg.sillysealplatform.developer.port.out.LoadDeveloperPort;

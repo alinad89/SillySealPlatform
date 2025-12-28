@@ -1,10 +1,12 @@
-package be.kdg.sillysealplatform.developer.domain;
+package be.kdg.sillysealplatform.developer.domain.game;
 
 import be.kdg.sillysealplatform.common.events.*;
 import be.kdg.sillysealplatform.common.events.developer.*;
 import be.kdg.sillysealplatform.common.events.platform.AchievementEventPayload;
 import be.kdg.sillysealplatform.common.events.platform.GamePricePayload;
 import be.kdg.sillysealplatform.common.events.platform.GamePublishedEvent;
+import be.kdg.sillysealplatform.developer.domain.GameStatus;
+import be.kdg.sillysealplatform.developer.domain.GameTags;
 import be.kdg.sillysealplatform.developer.domain.exception.*;
 import be.kdg.sillysealplatform.developer.domain.value.*;
 import be.kdg.sillysealplatform.developer.domain.value.id.AchievementId;
@@ -15,7 +17,6 @@ import lombok.Getter;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 @Getter
 public class Game {

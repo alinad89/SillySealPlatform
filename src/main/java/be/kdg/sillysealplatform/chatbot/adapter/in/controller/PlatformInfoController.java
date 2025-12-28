@@ -31,6 +31,6 @@ public class PlatformInfoController {
     public ResponseEntity<RagVaultAddResponse> addRagVaultContent(@RequestBody AddRagContentRequest request) {
         AddRagContentCommand command = new AddRagContentCommand(request.content(), request.autoChunk());
         var rag = addPlatformInfoUseCase.handle(command);
-        return ResponseEntity.ok(new RagVaultAddResponse(rag.getTotalChunk(), ""));
+        return ResponseEntity.ok(new RagVaultAddResponse(rag.getTotalChunk(), "Operation successful."));
     }
 }

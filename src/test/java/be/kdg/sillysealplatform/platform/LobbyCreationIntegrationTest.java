@@ -115,7 +115,7 @@ class LobbyCreationIntegrationTest {
                         .content(objectMapper.writeValueAsString(new CreateLobbyPayload(missingGameId.toString()))))
                 .andExpect(status().isInternalServerError());
 
-        Long lobbyCount = jdbcTemplate.queryForObject("select count(*) from lobbies", Long.class);
+        Long lobbyCount = jdbcTemplate.queryForObject("select count(*) from platform.lobbies", Long.class);
         assertEquals(0L, lobbyCount != null ? lobbyCount : 0L);
     }
 

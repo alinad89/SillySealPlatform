@@ -20,6 +20,11 @@ public class AddPlatformInfoUseCaseImpl implements AddPlatformInfoUseCase {
     @Override
     public PlatformInfo handle(AddRagContentCommand command) {
         var rag= PlatformInfo.getInstance();
+        if (command.autoChunk()) {
+            rag.turnOnAutoChunk();
+        } else {
+            rag.turnOffAutoChunk();
+        }
         rag.replaceRagVaultContent(List.of(command.content()));
         return savePlatformInfoPort.save(rag);
     }

@@ -20,18 +20,15 @@ public class SavePlatformInfoRestAdapter implements SavePlatformInfoPort {
 
     @Override
     public PlatformInfo save(PlatformInfo platformInfo) {
-//        log.debug("Updating RAG vault content (replacing old content): autoChunk={}", );
+        var concatenatedContent = String.join(" ", platformInfo.getContent());
+        var request = new RagVaultAddRequest(concatenatedContent, platformInfo.isAutoChunk());
 
-//        var request = new RagVaultAddRequest(platformInfo.getContent(), autoChunk);
-//
-//        var response = ragServiceClient.put()
-//                .uri("/api/vault/update")
-//                .contentType(MediaType.APPLICATION_JSON)
-//                .body(request)
-//                .retrieve()
-//                .body(RagVaultAddResponse.class);
-//        var rag = PlatformInfo.getInstance();
-//        rag.replaceRagVaultContent(response.message());
+        var response = ragServiceClient.put()
+                .uri("/api/vault/update")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(request)
+                .retrieve()
+                .body(RagVaultAddResponse.class);
         return PlatformInfo.getInstance();
     }
 }

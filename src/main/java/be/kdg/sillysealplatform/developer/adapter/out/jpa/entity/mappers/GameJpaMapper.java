@@ -2,7 +2,9 @@ package be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.mappers;
 
 import be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.GameJpaEntity;
 import be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.embeddable.AchievementJpaEntity;
-import be.kdg.sillysealplatform.developer.domain.*;
+import be.kdg.sillysealplatform.developer.domain.game.Game;
+import be.kdg.sillysealplatform.developer.domain.game.GameFactory;
+import be.kdg.sillysealplatform.developer.domain.game.GamePrice;
 import be.kdg.sillysealplatform.developer.domain.value.*;
 import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
 import be.kdg.sillysealplatform.developer.domain.value.id.GameId;

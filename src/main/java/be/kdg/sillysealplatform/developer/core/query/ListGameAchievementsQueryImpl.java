@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.developer.core.query;
 
 import be.kdg.sillysealplatform.developer.domain.value.Achievement;
-import be.kdg.sillysealplatform.developer.domain.Game;
+import be.kdg.sillysealplatform.developer.domain.game.Game;
 import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
 import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
 import be.kdg.sillysealplatform.developer.domain.exception.GameNotFoundException;

@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.developer.core.usecase;
 
 import be.kdg.sillysealplatform.developer.domain.Administrator;
-import be.kdg.sillysealplatform.developer.domain.Game;
+import be.kdg.sillysealplatform.developer.domain.game.Game;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.developer.domain.exception.AdminNotFoundException;
 import be.kdg.sillysealplatform.developer.domain.exception.GameNotFoundException;

@@ -4,7 +4,7 @@ import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.platform.domain.GameLibrary;
 import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
 import be.kdg.sillysealplatform.platform.domain.value.*;
-import be.kdg.sillysealplatform.platform.port.in.GameLibraryQuery;
+import be.kdg.sillysealplatform.platform.port.in.query.GameLibraryQuery;
 import be.kdg.sillysealplatform.platform.port.in.dto.querydto.QueryGameLibraryForUser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

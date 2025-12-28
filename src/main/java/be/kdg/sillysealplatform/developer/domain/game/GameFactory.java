@@ -1,8 +1,9 @@
-package be.kdg.sillysealplatform.developer.domain.value;
+package be.kdg.sillysealplatform.developer.domain.game;
 
-import be.kdg.sillysealplatform.developer.domain.Game;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.developer.domain.GameTags;
+import be.kdg.sillysealplatform.developer.domain.value.Achievement;
+import be.kdg.sillysealplatform.developer.domain.value.DeveloperApiKey;
 import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
 import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
 

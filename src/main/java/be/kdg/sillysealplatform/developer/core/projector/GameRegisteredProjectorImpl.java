@@ -1,9 +1,10 @@
 package be.kdg.sillysealplatform.developer.core.projector;
 
 import be.kdg.sillysealplatform.developer.domain.*;
+import be.kdg.sillysealplatform.developer.domain.game.Game;
 import be.kdg.sillysealplatform.developer.domain.value.Achievement;
-import be.kdg.sillysealplatform.developer.domain.value.GameFactory;
-import be.kdg.sillysealplatform.developer.domain.value.GamePrice;
+import be.kdg.sillysealplatform.developer.domain.game.GameFactory;
+import be.kdg.sillysealplatform.developer.domain.game.GamePrice;
 import be.kdg.sillysealplatform.developer.domain.value.id.ExternalUserReference;
 import be.kdg.sillysealplatform.developer.port.in.projector.GameRegisteredProjector;
 import be.kdg.sillysealplatform.developer.port.in.dto.command.RegisteredGameCommand;

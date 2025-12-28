@@ -1,6 +1,6 @@
 package be.kdg.sillysealplatform.developer.adapter.in.dto.response;
 
-import be.kdg.sillysealplatform.developer.domain.Game;
+import be.kdg.sillysealplatform.developer.domain.game.Game;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.developer.domain.GameTags;
 
