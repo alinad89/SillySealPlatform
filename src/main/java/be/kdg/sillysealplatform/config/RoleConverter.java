@@ -6,6 +6,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -15,6 +16,12 @@ public class RoleConverter implements Converter<Jwt, Collection<GrantedAuthority
     public Collection<GrantedAuthority> convert(Jwt jwt) {
         final Map<String, Object> realmAccess =
                 (Map<String, Object>) jwt.getClaims().get("realm_access");
+
+        // Handle missing realm_access or roles claims gracefully
+        if (realmAccess == null || realmAccess.get("roles") == null) {
+            return Collections.emptyList();
+        }
+
         return ((List<String>) realmAccess.get("roles")).stream()
                 .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
