@@ -55,7 +55,7 @@ public class ChatController {
             @PathVariable UUID id,
             @RequestBody PostChatMessageRequest request) {
         UserId userId = toUserId(principal);
-        Chat chat = postMessageUseCase.handle(new PostMessageCommand(userId, request.message(), new ChatId(id)));
+        Chat chat = postMessageUseCase.handle(new PostMessageCommand(userId, request.message(), ChatId.of(id)));
         return ResponseEntity.status(HttpStatus.CREATED).body(new ChatIdResponse(chat.getChatId().id().toString()));
     }
 
@@ -73,7 +73,7 @@ public class ChatController {
     public ResponseEntity<ChatContentResponse> getChatContent(@AuthenticationPrincipal CustomPrincipal principal,
             @PathVariable UUID id) {
         UserId userId = toUserId(principal);
-        Chat chat = getChatQuery.handle(new GetChatContentQueryDto(userId, new ChatId(id)));
+        Chat chat = getChatQuery.handle(new GetChatContentQueryDto(userId, ChatId.of(id)));
         return ResponseEntity.status(HttpStatus.OK).body(new ChatContentResponse(
                 chat.getChatId().id().toString(),
                 chat.getChatName(),
@@ -85,6 +85,6 @@ public class ChatController {
 
 
     private UserId toUserId(CustomPrincipal principal) {
-        return new UserId(UUID.fromString(principal.subjectId()));
+        return UserId.of(UUID.fromString(principal.subjectId()));
     }
 }

@@ -31,7 +31,7 @@ public class AcceptLobbyInvitationUseCaseImpl implements AcceptLobbyInvitationUs
                 ExternalPlayerReference.of(command.receiverExternalReference())
         ).orElseThrow(() -> new IllegalArgumentException("Receiver player not found"));
 
-        var invitationId = new LobbyInvitationId(command.invitationId());
+        var invitationId = LobbyInvitationId.of(command.invitationId());
         var receiverId = PlayerId.of(receiverProjection.id().value());
 
         log.info("Accepting invitation {} by receiver {}", invitationId.value(), receiverId.value());

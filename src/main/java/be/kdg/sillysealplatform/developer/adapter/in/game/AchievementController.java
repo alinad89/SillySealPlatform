@@ -5,9 +5,9 @@ import be.kdg.sillysealplatform.developer.adapter.in.dto.request.CreateAchieveme
 import be.kdg.sillysealplatform.developer.adapter.in.dto.request.UpdateAchievementRequest;
 import be.kdg.sillysealplatform.developer.adapter.in.dto.response.AchievementListItemResponse;
 import be.kdg.sillysealplatform.developer.adapter.in.dto.response.AchievementResponse;
-import be.kdg.sillysealplatform.developer.domain.AchievementId;
-import be.kdg.sillysealplatform.developer.domain.DeveloperId;
-import be.kdg.sillysealplatform.developer.domain.GameId;
+import be.kdg.sillysealplatform.developer.domain.value.id.AchievementId;
+import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
 import be.kdg.sillysealplatform.developer.port.in.CreateAchievementUseCase;
 import be.kdg.sillysealplatform.developer.port.in.RemoveAchievementUseCase;
 import be.kdg.sillysealplatform.developer.port.in.UpdateAchievementUseCase;
@@ -50,9 +50,9 @@ public class AchievementController {
     ) throws IOException {
 
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
+                DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
 
-        GameId gameId = new GameId(UUID.fromString(id));
+        GameId gameId = GameId.of(UUID.fromString(id));
 
         String iconUrl = imageStoragePort.store(
                 icon.getInputStream(),
@@ -92,10 +92,10 @@ public class AchievementController {
     ) throws IOException {
 
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
+                DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
 
-        GameId gameId = new GameId(UUID.fromString(id));
-        AchievementId achievementId = new AchievementId(UUID.fromString(achId));
+        GameId gameId = GameId.of(UUID.fromString(id));
+        AchievementId achievementId = AchievementId.of(UUID.fromString(achId));
 
         String iconUrl = null;
 
@@ -127,9 +127,9 @@ public class AchievementController {
             @PathVariable("id") String id
     ) {
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
+                DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
 
-        GameId gameId = new GameId(UUID.fromString(id));
+        GameId gameId = GameId.of(UUID.fromString(id));
 
         var achievements = listGameAchievementsQuery.list(gameId, developerId);
 
@@ -154,11 +154,11 @@ public class AchievementController {
             @PathVariable("achievementId") String achievementId
     ) {
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
+                DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
 
         RemoveAchievementCommand command = new RemoveAchievementCommand(
-                new GameId(UUID.fromString(id)),
-                new AchievementId(UUID.fromString(achievementId)),
+                GameId.of(UUID.fromString(id)),
+                AchievementId.of(UUID.fromString(achievementId)),
                 developerId
         );
 

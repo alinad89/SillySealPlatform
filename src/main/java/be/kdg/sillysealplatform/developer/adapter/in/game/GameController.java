@@ -6,11 +6,14 @@ import be.kdg.sillysealplatform.developer.adapter.in.dto.request.*;
 import be.kdg.sillysealplatform.developer.adapter.in.dto.response.*;
 import be.kdg.sillysealplatform.developer.domain.*;
 import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatusChangeException;
+import be.kdg.sillysealplatform.developer.domain.value.id.AdministratorId;
+import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
+import be.kdg.sillysealplatform.developer.domain.value.GamePrice;
 import be.kdg.sillysealplatform.developer.port.in.*;
 import be.kdg.sillysealplatform.developer.port.in.command.*;
 import be.kdg.sillysealplatform.developer.port.in.query.GameQueryPort;
 import be.kdg.sillysealplatform.developer.port.in.query.ListDeveloperGamesQuery;
-import be.kdg.sillysealplatform.developer.port.in.query.ListGameAchievementsQuery;
 import be.kdg.sillysealplatform.developer.port.out.media.FileStoragePort;
 import be.kdg.sillysealplatform.developer.port.out.media.ImageStoragePort;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +25,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -55,7 +57,7 @@ public class GameController {
     ) throws IOException {
 
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
+                DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
 
         // --- upload images ---
         String thumbnailUrl = imageStoragePort.store(
@@ -133,8 +135,8 @@ public class GameController {
     ) throws IOException {
 
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
-        GameId gameId = new GameId(UUID.fromString(id));
+                DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
+        GameId gameId = GameId.of(UUID.fromString(id));
 
         // Only generate URLs when new files are uploaded.
         String thumbnailUrl = null;
@@ -202,7 +204,7 @@ public class GameController {
             @PathVariable("id") String id,
             @RequestBody ChangeGameStatusRequest request
     ) {
-        GameId gameId = new GameId(UUID.fromString(id));
+        GameId gameId = GameId.of(UUID.fromString(id));
         UUID userUuid = UUID.fromString(customPrincipal.subjectId());
 
         boolean isAdmin = hasRole(customPrincipal, "admin");
@@ -214,7 +216,7 @@ public class GameController {
             }
 
             AdministratorId adminId =
-                    new AdministratorId(userUuid);
+                    AdministratorId.of(userUuid);
             MarkGameOnlineCommand command = new MarkGameOnlineCommand(gameId, adminId);
             markGameOnlineUseCase.markGameOnline(command);
             return ResponseEntity.noContent().build();
@@ -226,7 +228,7 @@ public class GameController {
             }
 
             DeveloperId developerId =
-                    new DeveloperId(userUuid);
+                    DeveloperId.of(userUuid);
             MarkGameReadyForPublishingCommand command =
                     new MarkGameReadyForPublishingCommand(gameId, developerId);
             markGameReadyForPublishingUseCase.markGameReadyForPublishing(command);
@@ -240,7 +242,7 @@ public class GameController {
 
             // Admin rejecting the game
             AdministratorId adminId =
-                    new AdministratorId(userUuid);
+                    AdministratorId.of(userUuid);
             RejectGameCommand command = new RejectGameCommand(gameId, adminId);
             rejectGameUseCase.reject(command);
             return ResponseEntity.noContent().build();
@@ -278,7 +280,7 @@ public class GameController {
             @PathVariable("id") String id
     ) {
         // TODO: This also should be checking ownership
-        GameId gameId = new GameId(UUID.fromString(id));
+        GameId gameId = GameId.of(UUID.fromString(id));
         var game = gameQueryPort.getGameDetails(gameId);
 
         return ResponseEntity.ok(GameDetailsResponse.fromDomain(game));
@@ -290,10 +292,10 @@ public class GameController {
             @AuthenticationPrincipal CustomPrincipal customPrincipal,
             @PathVariable("id") String id
     ) {
-        GameId gameId = new GameId(UUID.fromString(id));
+        GameId gameId = GameId.of(UUID.fromString(id));
 
         DeveloperId developerId =
-                new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
+                DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
 
         removeGameUseCase.removeGame(
                 new RemoveGameCommand(gameId, developerId)
@@ -310,7 +312,7 @@ public class GameController {
             games = gameQueryPort.listGames();
         } else {
             DeveloperId developerId =
-                    new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
+                    DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
             games = listDeveloperGamesQuery.listGamesForDeveloper(developerId);
         }
         var body = games.stream()
@@ -331,9 +333,9 @@ public class GameController {
             @PathVariable("id") String id,
             @RequestBody TriggerSelfPlayRequest request
     ) {
-        GameId gameId = new GameId(UUID.fromString(id));
+        GameId gameId = GameId.of(UUID.fromString(id));
         AdministratorId adminId =
-                new AdministratorId(UUID.fromString(customPrincipal.subjectId()));
+                AdministratorId.of(UUID.fromString(customPrincipal.subjectId()));
 
         // Log received difficulties for debugging
         System.out.println("[SELFPLAY DEBUG] Received difficulties - P1: " +

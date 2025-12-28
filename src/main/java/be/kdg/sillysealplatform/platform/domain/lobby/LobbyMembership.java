@@ -28,7 +28,7 @@ public class LobbyMembership {
             "http://localhost:8081/games/";
 
     private LobbyMembership(Player member) {
-        this(LobbyMembershipId.random(), null, member, new ArrayList<>(), "", false);
+        this(LobbyMembershipId.generate(), null, member, new ArrayList<>(), "", false);
     }
 
     private LobbyMembership(LobbyMembershipId id, Lobby lobby, Player member, List<Player> otherParticipants, String link, boolean isOwner) {

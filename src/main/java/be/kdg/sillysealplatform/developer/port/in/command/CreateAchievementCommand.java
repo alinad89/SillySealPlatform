@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.developer.port.in.command;
 
-import be.kdg.sillysealplatform.developer.domain.DeveloperId;
-import be.kdg.sillysealplatform.developer.domain.GameId;
+import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
 
 public record CreateAchievementCommand(
         GameId gameId,

@@ -7,6 +7,7 @@ import be.kdg.sillysealplatform.chatbot.domain.Chat;
 import be.kdg.sillysealplatform.chatbot.domain.value.Message;
 import be.kdg.sillysealplatform.chatbot.domain.value.User;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
+import be.kdg.sillysealplatform.chatbot.domain.value.id.ExternalUserReference;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
 
 import java.util.List;
@@ -20,13 +21,14 @@ public class ChatJpaMapper {
         UserJpaEntity userJpaEntity = entity.getUser();
 
         User user = new User(
-                new UserId(userJpaEntity.getUserId()),
+                UserId.of(userJpaEntity.getUserId()),
+                ExternalUserReference.of(userJpaEntity.getExternalReference()),
                 userJpaEntity.getUsername()
         );
 
         return Chat.rehydrate(
-                new ChatId(entity.getId()),
-                new UserId(user.userId().id()),
+                ChatId.of(entity.getId()),
+                UserId.of(user.userId().id()),
                 messages,
                 entity.getChatName()
         );

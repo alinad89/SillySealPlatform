@@ -7,7 +7,12 @@ public record FriendRequestId(UUID value) {
         if (value == null) throw new IllegalArgumentException("FriendRequestId cannot be null");
     }
 
-    public static FriendRequestId random() {
+    public static FriendRequestId generate() {
         return new FriendRequestId(UUID.randomUUID());
     }
+
+    public static FriendRequestId of(UUID id) {
+        return new FriendRequestId(id);
+    }
+
 }

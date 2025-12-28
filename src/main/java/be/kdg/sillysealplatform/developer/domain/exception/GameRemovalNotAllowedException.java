@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.developer.domain.exception;
 
-import be.kdg.sillysealplatform.developer.domain.DeveloperId;
-import be.kdg.sillysealplatform.developer.domain.GameId;
+import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import lombok.Getter;
 

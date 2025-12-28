@@ -174,12 +174,12 @@ class LobbyControllerIntegrationTest {
         UUID lobbyId = UUID.fromString("00000000-0000-0000-0000-000000000002");
         Lobby lobby = Lobby.rehydrate(
                 LobbyId.of(lobbyId),
-                new Game(new GameId(gameId), "Test Game", "desc", "", "", "", "", "", List.of(), List.of(), "", false, new GamePrice(BigDecimal.ZERO)),
+                new Game(GameId.of(gameId), "Test Game", "desc", "", "", "", "", "", List.of(), List.of(), "", false, new GamePrice(BigDecimal.ZERO)),
                 LobbyStatus.WAITING,
                 AiType.NONE,
                 LobbyKey.from("ABC123")
         );
-        when(createLobbyUseCase.handle(new CreateLobbyCommand(USER_ID, new GameId(gameId)))).thenReturn(lobby);
+        when(createLobbyUseCase.handle(new CreateLobbyCommand(USER_ID, GameId.of(gameId)))).thenReturn(lobby);
 
         CreateLobbyRequest request = new CreateLobbyRequest(gameId.toString());
 
@@ -192,7 +192,7 @@ class LobbyControllerIntegrationTest {
                 .andExpect(jsonPath("$.lobbyId").value(lobbyId.toString()))
                 .andExpect(jsonPath("$.key").value("ABC123"));
 
-        verify(createLobbyUseCase).handle(new CreateLobbyCommand(USER_ID, new GameId(gameId)));
+        verify(createLobbyUseCase).handle(new CreateLobbyCommand(USER_ID, GameId.of(gameId)));
     }
 
     @Test

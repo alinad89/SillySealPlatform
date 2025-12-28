@@ -29,7 +29,7 @@ public class Chat {
     }
 
     private Chat(UserId user, Message message) {
-        this(new ChatId(UUID.randomUUID()), user, List.of(message), "");
+        this(ChatId.generate(), user, List.of(message), "");
     }
 
     public static Chat create(UserId user, String messageContent) {

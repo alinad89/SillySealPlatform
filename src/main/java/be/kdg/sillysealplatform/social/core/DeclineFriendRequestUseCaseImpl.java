@@ -27,7 +27,7 @@ public class DeclineFriendRequestUseCaseImpl implements DeclineFriendRequestUseC
                 .orElseThrow(() -> new IllegalArgumentException("Player not found for subject ID: " + cmd.sub()));
         var receiverId = receiverProjection.id();
 
-        var friendRequestId = new FriendRequestId(cmd.friendRequestId());
+        var friendRequestId = FriendRequestId.of(cmd.friendRequestId());
         var friendRequest = loadFriendRequestPort.findById(friendRequestId)
                 .orElseThrow(() -> new IllegalArgumentException("Friend request not found"));
 

@@ -30,7 +30,7 @@ public class GamePurchaseController {
             ) {
         log.debug("Creating purchase session for game {}", gameId);
         var generatedPaymentUrl =
-                createPurchaseSessionUseCase.handle(new CreatePurchaseSessionCommand(new GameId(UUID.fromString(gameId)),
+                createPurchaseSessionUseCase.handle(new CreatePurchaseSessionCommand(GameId.of(UUID.fromString(gameId)),
                 principal.subjectId()));
         log.debug("Created purchase session: {}", generatedPaymentUrl);
         return ResponseEntity.ok(new PaymentSessionCreatedResponse(generatedPaymentUrl));

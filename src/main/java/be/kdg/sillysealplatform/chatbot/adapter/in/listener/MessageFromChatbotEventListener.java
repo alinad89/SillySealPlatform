@@ -19,7 +19,7 @@ public class MessageFromChatbotEventListener {
     @RabbitListener(queues = CHATBOT_MESSAGE_SENT_QUEUE)
     public void onMessageFromChatbotSent(MessageFromChatbotSentEvent event) {
         var command = new ProjectChatbotMessageCommand(
-                new ChatId(event.chatId()),
+                ChatId.of(event.chatId()),
                 event.chatName(),
                 event.text()
         );

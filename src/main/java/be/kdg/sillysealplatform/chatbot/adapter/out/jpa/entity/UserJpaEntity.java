@@ -16,9 +16,11 @@ public class UserJpaEntity {
     @Id
     private UUID userId;
     private String username;
+    private String externalReference;
 
-    public UserJpaEntity(UUID userId, String username) {
+    public UserJpaEntity(UUID userId, String username, String externalReference) {
         this.userId = userId;
         this.username = username;
+        this.externalReference = externalReference;
     }
 }

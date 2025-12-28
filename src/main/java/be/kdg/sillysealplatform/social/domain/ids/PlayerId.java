@@ -7,6 +7,10 @@ public record PlayerId(UUID value) {
         if (value == null) throw new IllegalArgumentException("PlayerId cannot be null");
     }
 
+    public static PlayerId generate() {
+        return new PlayerId(UUID.randomUUID());
+    }
+
     public static PlayerId of(UUID id) {
         return new PlayerId(id);
     }

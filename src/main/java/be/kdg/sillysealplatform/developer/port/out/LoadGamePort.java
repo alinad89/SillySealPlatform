@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.developer.port.out;
 
-import be.kdg.sillysealplatform.developer.domain.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
 import be.kdg.sillysealplatform.developer.domain.Game;
-import be.kdg.sillysealplatform.developer.domain.GameId;
+import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
 
 import java.util.List;
 import java.util.Optional;

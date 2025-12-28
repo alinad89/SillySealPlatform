@@ -5,7 +5,12 @@ import java.util.UUID;
 public record GameSessionId(
         UUID id
 ) {
-    public static GameSessionId random() {
+    public static GameSessionId generate() {
         return new GameSessionId(UUID.randomUUID());
     }
+
+    public static GameSessionId of(UUID id) {
+        return new GameSessionId(id);
+    }
+
 }

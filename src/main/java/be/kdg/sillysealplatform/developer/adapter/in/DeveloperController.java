@@ -4,7 +4,7 @@ import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.developer.adapter.in.dto.response.CurrentApiKeyResponse;
 import be.kdg.sillysealplatform.developer.adapter.in.dto.response.DeveloperResponse;
 import be.kdg.sillysealplatform.developer.domain.Developer;
-import be.kdg.sillysealplatform.developer.domain.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.value.id.ExternalUserReference;
 import be.kdg.sillysealplatform.developer.port.in.GetCurrentApiKeyQuery;
 import be.kdg.sillysealplatform.developer.port.in.command.CreateDeveloperCommand;
 import be.kdg.sillysealplatform.developer.port.in.CreateDeveloperUseCase;
@@ -15,8 +15,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/developers")
@@ -29,10 +27,13 @@ public class DeveloperController {
     @PostMapping
     public ResponseEntity<DeveloperResponse> createDeveloper(@AuthenticationPrincipal CustomPrincipal customPrincipal) {
 
-        DeveloperId developerId = new DeveloperId(UUID.fromString(customPrincipal.subjectId()));
         String name  = customPrincipal.username();
         String email = customPrincipal.email();
-        CreateDeveloperCommand command = new CreateDeveloperCommand(developerId, name, email);
+        CreateDeveloperCommand command = new CreateDeveloperCommand(
+                ExternalUserReference.of(customPrincipal.subjectId()),
+                name,
+                email
+        );
 
         Developer developer = createDeveloperUseCase.createDeveloper(command);
         return ResponseEntity.status(HttpStatus.CREATED)

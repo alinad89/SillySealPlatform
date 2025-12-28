@@ -25,13 +25,13 @@ public class LobbyMembershipProjectorImpl implements LobbyMembershipProjector {
     @Override
     public void project(ProjectPlayerJoinedLobbyCommand command) {
         // Load the lobby owner's membership
-        var ownerMembership = loadLobbyMembershipPort.loadByPlayerId(new PlayerId(command.lobbyOwnerId()));
+        var ownerMembership = loadLobbyMembershipPort.loadByPlayerId(PlayerId.of(command.lobbyOwnerId()));
 
         // Load the joining player
-        Player joiningPlayer = loadPlayerPort.loadPlayerById(new PlayerId(command.playerId()));
+        Player joiningPlayer = loadPlayerPort.loadPlayerById(PlayerId.of(command.playerId()));
 
         // Load the joining player's membership
-        var joinerMembership = loadLobbyMembershipPort.loadByPlayerId(new PlayerId(command.playerId()));
+        var joinerMembership = loadLobbyMembershipPort.loadByPlayerId(PlayerId.of(command.playerId()));
 
         // Join the lobby
         joinerMembership.joinLobby(ownerMembership.getLobby(), ownerMembership.getMember());

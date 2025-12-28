@@ -16,6 +16,6 @@ public class PlayerRegisteredProjectorImpl implements PlayerRegisteredProjector 
 
     @Override
     public void project(ProjectPlayerRegisteredCommand cmd) {
-        saveUserPort.save(new User(cmd.id(),cmd.username()));
+        saveUserPort.save(new User(cmd.id(), cmd.externalReference(), cmd.username()));
     }
 }

@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.developer;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.config.TestConfig;
-import be.kdg.sillysealplatform.developer.adapter.out.entity.DeveloperJpaEntity;
-import be.kdg.sillysealplatform.developer.adapter.out.repository.DeveloperJpaRepository;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.DeveloperJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.repository.DeveloperJpaRepository;
 import be.kdg.sillysealplatform.support.TestHelper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

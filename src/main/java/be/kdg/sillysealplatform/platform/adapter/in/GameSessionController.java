@@ -31,7 +31,7 @@ public class GameSessionController {
     @GetMapping({"/games/{gameId}/game-sessions", "/games/{gameId}/game-sessions/me"})
     public ResponseEntity<List<GameSessionResponse>> getGameSessions(@AuthenticationPrincipal CustomPrincipal principal,
                                                                      @PathVariable("gameId") String gameId) {
-        List<GameSession> gameSessions = fetchGameSessionsForSpecificGamePort.handle(new FetchGameSessionsQuery(principal.subjectId(), new GameId(UUID.fromString(gameId))));
+        List<GameSession> gameSessions = fetchGameSessionsForSpecificGamePort.handle(new FetchGameSessionsQuery(principal.subjectId(), GameId.of(UUID.fromString(gameId))));
         if(gameSessions.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
@@ -44,8 +44,8 @@ public class GameSessionController {
                                                               @PathVariable("id") String id) {
         var fetchedGameSession = fetchGameSessionForSpecificGamePort.handle(new FetchGameSessionQuery(
                 principal.subjectId(),
-                new GameId(UUID.fromString(gameId)),
-                new GameSessionId(UUID.fromString(id))
+                GameId.of(UUID.fromString(gameId)),
+                GameSessionId.of(UUID.fromString(id))
         ));
         return ResponseEntity.ok(GameSessionResponse.from(fetchedGameSession));
     }

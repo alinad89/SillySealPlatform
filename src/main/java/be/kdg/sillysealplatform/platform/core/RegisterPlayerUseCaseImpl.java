@@ -1,6 +1,7 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.Player;
+import be.kdg.sillysealplatform.platform.domain.value.ExternalPlayerReference;
 import be.kdg.sillysealplatform.platform.port.in.RegisterPlayerUseCase;
 import be.kdg.sillysealplatform.platform.port.in.command.RegisterPlayerCommand;
 import be.kdg.sillysealplatform.platform.port.out.SaveGameLibraryPort;
@@ -22,7 +23,11 @@ public class RegisterPlayerUseCaseImpl implements RegisterPlayerUseCase {
 
     @Override
     public Player registerPlayer(RegisterPlayerCommand command) {
-        var createdPlayerWithGameLibrary = Player.create(command.username(), command.email(), command.sub());
+        var createdPlayerWithGameLibrary = Player.create(
+                command.username(),
+                command.email(),
+                ExternalPlayerReference.of(command.sub())
+        );
         var createdPlayer = createdPlayerWithGameLibrary.player();
 
         for (SavePlayerPort savePlayerPort : savePlayerPorts) {

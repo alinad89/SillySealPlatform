@@ -63,8 +63,8 @@ public class StripeWebhookAdapter {
             log.debug("📦 Session ID from payload: {}", sessionId);
 
             Session session = Session.retrieve(sessionId);
-            PlayerId playerId = new PlayerId(UUID.fromString(session.getMetadata().get("playerId")));
-            GameId gameId = new GameId(UUID.fromString(session.getMetadata().get("gameId")));
+            PlayerId playerId = PlayerId.of(UUID.fromString(session.getMetadata().get("playerId")));
+            GameId gameId = GameId.of(UUID.fromString(session.getMetadata().get("gameId")));
             confirmGamePurchaseUseCase.handle(new ConfirmGamePurchaseCommand(playerId, gameId));
 
         } catch (Exception e) {

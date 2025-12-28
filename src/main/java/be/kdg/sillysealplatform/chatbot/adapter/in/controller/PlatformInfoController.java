@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+// TODO: fix this flow
 @RestController
 @RequestMapping("/api/platform-info")
 @RequiredArgsConstructor
@@ -21,15 +22,15 @@ public class PlatformInfoController {
     @GetMapping("/rag-vault")
     @PreAuthorize("hasAuthority('admin')")
     public ResponseEntity<RagVaultContentResponse> getRagVaultContent() {
-        var view = getPlatformInfoQuery.getVaultContent();
-        return ResponseEntity.ok(new RagVaultContentResponse(view.content(), view.totalChunks()));
+        var rag = getPlatformInfoQuery.handle();
+        return ResponseEntity.ok(new RagVaultContentResponse(rag.getContent(), rag.getTotalChunk()));
     }
 
     @PostMapping("/rag-vault")
     @PreAuthorize("hasAuthority('admin')")
     public ResponseEntity<RagVaultAddResponse> addRagVaultContent(@RequestBody AddRagContentRequest request) {
         AddRagContentCommand command = new AddRagContentCommand(request.content(), request.autoChunk());
-        var view = addPlatformInfoUseCase.addContent(command);
-        return ResponseEntity.ok(new RagVaultAddResponse(view.chunksAdded(), view.message()));
+        var rag = addPlatformInfoUseCase.handle(command);
+        return ResponseEntity.ok(new RagVaultAddResponse(rag.getTotalChunk(), ""));
     }
 }

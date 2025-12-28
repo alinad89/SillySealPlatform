@@ -26,7 +26,7 @@ public class AcceptFriendRequestUseCaseImpl implements AcceptFriendRequestUseCas
     @Override
     public void handle(AcceptFriendRequestCommand command) {
         var receiverId = PlayerId.of(command.receiverId());
-        var friendRequestId = new FriendRequestId(command.friendRequestId());
+        var friendRequestId = FriendRequestId.of(command.friendRequestId());
 
         var friendRequest = loadFriendRequestPort.findById(friendRequestId)
                 .orElseThrow(() -> new IllegalArgumentException("Friend request not found"));

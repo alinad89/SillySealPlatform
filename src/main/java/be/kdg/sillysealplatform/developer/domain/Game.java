@@ -6,6 +6,10 @@ import be.kdg.sillysealplatform.common.events.platform.AchievementEventPayload;
 import be.kdg.sillysealplatform.common.events.platform.GamePricePayload;
 import be.kdg.sillysealplatform.common.events.platform.GamePublishedEvent;
 import be.kdg.sillysealplatform.developer.domain.exception.*;
+import be.kdg.sillysealplatform.developer.domain.value.*;
+import be.kdg.sillysealplatform.developer.domain.value.id.AchievementId;
+import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
@@ -57,7 +61,7 @@ public class Game {
             DeveloperApiKey developerApiKey
     ) {
         this(
-                new GameId(UUID.randomUUID()),
+                GameId.generate(),
                 name,
                 description,
                 rules,

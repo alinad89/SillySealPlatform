@@ -3,7 +3,7 @@ package be.kdg.sillysealplatform.developer.adapter.in;
 import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.developer.adapter.in.dto.response.AdminResponse;
 import be.kdg.sillysealplatform.developer.domain.Administrator;
-import be.kdg.sillysealplatform.developer.domain.AdministratorId;
+import be.kdg.sillysealplatform.developer.domain.value.id.AdministratorId;
 import be.kdg.sillysealplatform.developer.port.in.CreateAdminUseCase;
 import be.kdg.sillysealplatform.developer.port.in.command.CreateAdminCommand;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +29,7 @@ public class AdminController {
     @PreAuthorize("hasAuthority('admin')")
     public ResponseEntity<AdminResponse> createAdministrator(@AuthenticationPrincipal CustomPrincipal customPrincipal) {
 
-        AdministratorId administratorId = new AdministratorId(UUID.fromString(customPrincipal.subjectId()));
+        AdministratorId administratorId = AdministratorId.of(UUID.fromString(customPrincipal.subjectId()));
 
         String email = customPrincipal.email();
         String sub = customPrincipal.subjectId();

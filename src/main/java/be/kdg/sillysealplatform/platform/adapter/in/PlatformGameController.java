@@ -71,7 +71,7 @@ public class PlatformGameController {
     public ResponseEntity<PlatformGameDetailsResponse> getGameById(
             @PathVariable("id") String id
     ) {
-        GameId gameId = new GameId(UUID.fromString(id));
+        GameId gameId = GameId.of(UUID.fromString(id));
         var game = getPlatformGameQuery.get(new FindPlatformGameQuery(gameId));
 
         return ResponseEntity.ok(PlatformGameDetailsResponse.fromDomain(game));

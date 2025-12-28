@@ -42,7 +42,7 @@ public class GameLibraryController {
     @PatchMapping("/me/games")
     public ResponseEntity<Void> addGame(@AuthenticationPrincipal CustomPrincipal principal,
                                         @RequestBody AddGameToGameLibraryRequest request) {
-        addGameToGameLibraryUseCase.handle(new AddGameToGameLibraryCommand(new GameId(UUID.fromString(request.gameId())),
+        addGameToGameLibraryUseCase.handle(new AddGameToGameLibraryCommand(GameId.of(UUID.fromString(request.gameId())),
                 principal.subjectId()));
         return ResponseEntity.noContent().build();
     }
@@ -53,9 +53,9 @@ public class GameLibraryController {
                                                    @RequestBody ChangeFavouriteStatusRequest request) {
         switch (request.action()) {
             case MARK_AS_FAVOURITE -> addGameToFavouriteUseCase.handle(new AddGameToFavouriteCommand(
-                    new GameId(UUID.fromString(gameId)),principal.subjectId()));
+                    GameId.of(UUID.fromString(gameId)),principal.subjectId()));
             case REMOVE_FROM_FAVOURITE -> removeGameFromFavouriteUseCase.handle(new RemoveGameFromFavouriteCommand(
-                    new GameId(UUID.fromString(gameId)),principal.subjectId()
+                    GameId.of(UUID.fromString(gameId)),principal.subjectId()
             ));
         }
         return ResponseEntity.noContent().build();
