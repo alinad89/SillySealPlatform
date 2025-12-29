@@ -104,7 +104,7 @@ public class TestHelper {
 
     public UsernamePasswordAuthenticationToken createDeveloperAuthentication(DeveloperJpaEntity developer) {
         CustomPrincipal principal = new CustomPrincipal(
-                developer.getId().toString(),
+                developer.getExternalReference(),
                 Set.of("developer"),
                 developer.getEmail(),
                 developer.getName()
@@ -119,7 +119,7 @@ public class TestHelper {
 
     public Authentication createAdminAuthentication(AdministratorJpaEntity admin) {
         CustomPrincipal principal = new CustomPrincipal(
-                admin.getId().toString(),
+                admin.getSub(),
                 Set.of("admin"),
                 admin.getEmail(),
                 admin.getSub()

@@ -28,8 +28,8 @@ public class MarkGameOnlineUseCaseImpl implements MarkGameOnlineUseCase {
     @Override
     public void markGameOnline(MarkGameOnlineCommand command) {
 
-        loadAdminPort.findById(command.adminId())
-                .orElseThrow(() -> new AdminNotFoundException(command.adminId()));
+        loadAdminPort.findByExternalReference(command.adminReference())
+                .orElseThrow(() -> new RuntimeException("Admin not found with external reference: " + command.adminReference().sub()));
 
         Game game = loadGamePort.load(command.gameId())
                 .orElseThrow(() -> new GameNotFoundException(command.gameId()));

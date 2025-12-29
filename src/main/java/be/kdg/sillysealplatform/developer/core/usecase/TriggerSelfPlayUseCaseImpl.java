@@ -48,8 +48,8 @@ public class TriggerSelfPlayUseCaseImpl implements TriggerSelfPlayUseCase {
             );
         }
 
-        Administrator admin = loadAdminPort.findById(command.adminId())
-                .orElseThrow(() -> new AdminNotFoundException(command.adminId()));
+        Administrator admin = loadAdminPort.findByExternalReference(command.adminReference())
+                .orElseThrow(() -> new RuntimeException("Admin not found with external reference: " + command.adminReference().sub()));
 
         game.requestSelfPlay(
                 command.episodes(),
