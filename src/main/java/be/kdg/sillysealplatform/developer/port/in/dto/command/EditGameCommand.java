@@ -1,6 +1,6 @@
 package be.kdg.sillysealplatform.developer.port.in.dto.command;
 
-import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.value.id.ExternalUserReference;
 import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
 import be.kdg.sillysealplatform.developer.domain.GameTags;
 
@@ -8,7 +8,7 @@ import java.util.List;
 
 public record EditGameCommand(
         GameId gameId,
-        DeveloperId developerId, // from JWT
+        ExternalUserReference developerReference, // from JWT
 
         String description,
         String rules,

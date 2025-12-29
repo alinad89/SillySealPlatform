@@ -5,6 +5,7 @@ import be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.mappers.AdminJp
 import be.kdg.sillysealplatform.developer.adapter.out.jpa.repository.AdminJpaRepository;
 import be.kdg.sillysealplatform.developer.domain.Administrator;
 import be.kdg.sillysealplatform.developer.domain.value.id.AdministratorId;
+import be.kdg.sillysealplatform.developer.domain.value.id.ExternalUserReference;
 import be.kdg.sillysealplatform.developer.port.out.LoadAdminPort;
 import be.kdg.sillysealplatform.developer.port.out.SaveAdminPort;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +25,12 @@ public class AdminJpaAdapter implements LoadAdminPort, SaveAdminPort {
     @Override
     public Optional<Administrator> findById(AdministratorId id) {
         return repository.findById(id.id())
+                .map(AdminJpaMapper::toDomain);
+    }
+
+    @Override
+    public Optional<Administrator> findByExternalReference(ExternalUserReference externalReference) {
+        return repository.findBySub(externalReference.sub())
                 .map(AdminJpaMapper::toDomain);
     }
 

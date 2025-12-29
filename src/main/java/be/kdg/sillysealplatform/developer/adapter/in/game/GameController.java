@@ -8,6 +8,7 @@ import be.kdg.sillysealplatform.developer.domain.exception.UnsupportedGameStatus
 import be.kdg.sillysealplatform.developer.domain.game.Game;
 import be.kdg.sillysealplatform.developer.domain.value.id.AdministratorId;
 import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.value.id.ExternalUserReference;
 import be.kdg.sillysealplatform.developer.domain.value.id.GameId;
 import be.kdg.sillysealplatform.developer.domain.game.GamePrice;
 import be.kdg.sillysealplatform.developer.port.in.dto.command.*;
@@ -56,8 +57,8 @@ public class GameController {
             @RequestPart(value = "backendFiles", required = false) MultipartFile backendFiles
     ) throws IOException {
 
-        DeveloperId developerId =
-                DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
+        ExternalUserReference developerReference =
+                ExternalUserReference.of(customPrincipal.subjectId());
 
         // --- upload images ---
         String thumbnailUrl = imageStoragePort.store(
@@ -98,7 +99,7 @@ public class GameController {
         }
 
         CreateGameCommand command = new CreateGameCommand(
-                developerId,
+                developerReference,
                 metadata.name(),
                 metadata.description(),
                 metadata.shortDescription(),
@@ -134,8 +135,8 @@ public class GameController {
             @RequestPart(required = false) MultipartFile frontendFiles
     ) throws IOException {
 
-        DeveloperId developerId =
-                DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
+        ExternalUserReference developerReference =
+                ExternalUserReference.of(customPrincipal.subjectId());
         GameId gameId = GameId.of(UUID.fromString(id));
 
         // Only generate URLs when new files are uploaded.
@@ -181,7 +182,7 @@ public class GameController {
 
         EditGameCommand command = new EditGameCommand(
                 gameId,
-                developerId,
+                developerReference,
                 metadata.description(),
                 metadata.rules(),
                 metadata.shortDescription(),
@@ -205,7 +206,6 @@ public class GameController {
             @RequestBody ChangeGameStatusRequest request
     ) {
         GameId gameId = GameId.of(UUID.fromString(id));
-        UUID userUuid = UUID.fromString(customPrincipal.subjectId());
 
         boolean isAdmin = hasRole(customPrincipal, "admin");
         boolean isDeveloper = hasRole(customPrincipal, "developer");
@@ -215,9 +215,9 @@ public class GameController {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
             }
 
-            AdministratorId adminId =
-                    AdministratorId.of(userUuid);
-            MarkGameOnlineCommand command = new MarkGameOnlineCommand(gameId, adminId);
+            ExternalUserReference adminReference =
+                    ExternalUserReference.of(customPrincipal.subjectId());
+            MarkGameOnlineCommand command = new MarkGameOnlineCommand(gameId, adminReference);
             markGameOnlineUseCase.markGameOnline(command);
             return ResponseEntity.noContent().build();
         }
@@ -227,10 +227,10 @@ public class GameController {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
             }
 
-            DeveloperId developerId =
-                    DeveloperId.of(userUuid);
+            ExternalUserReference developerReference =
+                    ExternalUserReference.of(customPrincipal.subjectId());
             MarkGameReadyForPublishingCommand command =
-                    new MarkGameReadyForPublishingCommand(gameId, developerId);
+                    new MarkGameReadyForPublishingCommand(gameId, developerReference);
             markGameReadyForPublishingUseCase.markGameReadyForPublishing(command);
             return ResponseEntity.noContent().build();
         }
@@ -241,9 +241,9 @@ public class GameController {
             }
 
             // Admin rejecting the game
-            AdministratorId adminId =
-                    AdministratorId.of(userUuid);
-            RejectGameCommand command = new RejectGameCommand(gameId, adminId);
+            ExternalUserReference adminReference =
+                    ExternalUserReference.of(customPrincipal.subjectId());
+            RejectGameCommand command = new RejectGameCommand(gameId, adminReference);
             rejectGameUseCase.reject(command);
             return ResponseEntity.noContent().build();
         }
@@ -294,11 +294,11 @@ public class GameController {
     ) {
         GameId gameId = GameId.of(UUID.fromString(id));
 
-        DeveloperId developerId =
-                DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
+        ExternalUserReference developerReference =
+                ExternalUserReference.of(customPrincipal.subjectId());
 
         removeGameUseCase.removeGame(
-                new RemoveGameCommand(gameId, developerId)
+                new RemoveGameCommand(gameId, developerReference)
         );
         return ResponseEntity.noContent().build();
     }
@@ -311,9 +311,9 @@ public class GameController {
         if (customPrincipal.roles().contains("admin")) {
             games = gameQueryPort.listGames();
         } else {
-            DeveloperId developerId =
-                    DeveloperId.of(UUID.fromString(customPrincipal.subjectId()));
-            games = listDeveloperGamesQuery.listGamesForDeveloper(developerId);
+            ExternalUserReference developerReference =
+                    ExternalUserReference.of(customPrincipal.subjectId());
+            games = listDeveloperGamesQuery.listGamesForDeveloper(developerReference);
         }
         var body = games.stream()
                 .map(DeveloperGameListItemResponse::fromDomain)
@@ -334,8 +334,8 @@ public class GameController {
             @RequestBody TriggerSelfPlayRequest request
     ) {
         GameId gameId = GameId.of(UUID.fromString(id));
-        AdministratorId adminId =
-                AdministratorId.of(UUID.fromString(customPrincipal.subjectId()));
+        ExternalUserReference adminReference =
+                ExternalUserReference.of(customPrincipal.subjectId());
 
         // Log received difficulties for debugging
         System.out.println("[SELFPLAY DEBUG] Received difficulties - P1: " +
@@ -343,7 +343,7 @@ public class GameController {
 
         var command = new be.kdg.sillysealplatform.developer.port.in.dto.command.TriggerSelfPlayCommand(
                 gameId,
-                adminId,
+                adminReference,
                 request.episodes(),
                 SelfPlayDifficulty.valueOf(
                         request.playerOneDifficulty().name()

@@ -17,7 +17,9 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -67,9 +69,11 @@ public class MarkGameOnlineIntegrationTest {
         mockMvc.perform(
                         patch("/api/games/{id}/status", readyGame.getId())
                                 .with(authentication(testHelper.createAdminAuthentication(admin)))
+                                .with(csrf())
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(body)
                 )
+                .andDo(print())
                 .andExpect(status().isNoContent());
 
         GameJpaEntity updated = testHelper.findGameById(readyGame.getId());
@@ -85,6 +89,7 @@ public class MarkGameOnlineIntegrationTest {
         mockMvc.perform(
                         patch("/api/games/{id}/status", readyGame.getId())
                                 .with(authentication(testHelper.createDeveloperAuthentication(developer)))
+                                .with(csrf())
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(body)
                 )
@@ -110,6 +115,7 @@ public class MarkGameOnlineIntegrationTest {
         mockMvc.perform(
                         patch("/api/games/{id}/status", inDevGame.getId())
                                 .with(authentication(testHelper.createAdminAuthentication(admin)))
+                                .with(csrf())
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(body)
                 )

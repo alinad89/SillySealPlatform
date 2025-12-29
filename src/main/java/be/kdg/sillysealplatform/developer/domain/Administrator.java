@@ -20,11 +20,9 @@ public class Administrator {
         this.reference = reference;
     }
 
-    public static Administrator create(AdministratorId id, String email, ExternalUserReference reference) {
+    public static Administrator create(String email, ExternalUserReference reference) {
         Administrator admin = new Administrator(email, reference);
-        admin.id = (id != null)
-                ? id
-                : AdministratorId.generate();
+        admin.id = AdministratorId.generate();
         return admin;
     }
 

@@ -25,14 +25,14 @@ public class MarkGameReadyForPublishingUseCaseImpl implements MarkGameReadyForPu
     public void markGameReadyForPublishing(MarkGameReadyForPublishingCommand command) {
 
         // ensure developer exists
-        loadDeveloperPort.findById(command.developerId())
-                .orElseThrow(() -> new DeveloperNotFoundException(command.developerId()));
+        var developer = loadDeveloperPort.findByExternalReference(command.developerReference())
+                .orElseThrow(() -> new RuntimeException("Developer not found with external reference: " + command.developerReference().sub()));
 
         Game game = loadGamePort.load(command.gameId())
                 .orElseThrow(() -> new GameNotFoundException(command.gameId()));
 
         // pass the acting developer id into the domain method
-        game.markReadyForPublishing(command.developerId());
+        game.markReadyForPublishing(developer.getId());
 
         saveGamePorts.forEach(port -> port.save(game));
     }

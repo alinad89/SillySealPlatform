@@ -29,13 +29,11 @@ public class AdminController {
     @PreAuthorize("hasAuthority('admin')")
     public ResponseEntity<AdminResponse> createAdministrator(@AuthenticationPrincipal CustomPrincipal customPrincipal) {
 
-        AdministratorId administratorId = AdministratorId.of(UUID.fromString(customPrincipal.subjectId()));
-
         String email = customPrincipal.email();
         String sub = customPrincipal.subjectId();
 
         CreateAdminCommand command =
-                new CreateAdminCommand(administratorId,email, sub);
+                new CreateAdminCommand(email, sub);
 
         Administrator admin = createAdminUseCase.createAdministrator(command);
 

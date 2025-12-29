@@ -25,8 +25,8 @@ public class RegisterGameUseCaseImpl implements RegisterGameUseCase {
 
     @Override
     public Game createGame(CreateGameCommand command) {
-        var loadedDeveloper = loadDeveloperPort.findById(command.developerId())
-                .orElseThrow(() -> new DeveloperNotFoundException(command.developerId()));
+        var loadedDeveloper = loadDeveloperPort.findByExternalReference(command.developerReference())
+                .orElseThrow(() -> new RuntimeException("Developer not found with external reference: " + command.developerReference().sub()));
 
 
         Game game = GameFactory.register(
@@ -40,7 +40,7 @@ public class RegisterGameUseCaseImpl implements RegisterGameUseCase {
                 command.thumbnailUrl(),
                 command.coverImageUrl(),
                 command.backendBundleUrl(),
-                command.developerId(),
+                loadedDeveloper.getId(),
                 command.price(),
                 loadedDeveloper.getCurrentApiKey()
         );

@@ -9,17 +9,17 @@ KEYCLOAK_URL="http://localhost:8180"
 REALM="sillyseal"
 
 CLIENT_ID="game-gateway"
-CLIENT_SECRET="h7nOsIsu18hCl7YNkkzKuOC3czkUGl2t"
+CLIENT_SECRET="xZCe0UZTehHO6zMZlfsqi938GBn9LVZF"
 
 # Admin user (for /api/admins)
-ADMIN_USERNAME="administrator"
-ADMIN_PASSWORD="admin"
+ADMIN_USERNAME="test"
+ADMIN_PASSWORD="test"
 
 # Developer user (for /api/developers, /api/games, status changes)
 DEV_USERNAME="developer"
 DEV_PASSWORD="developer"
 
-GAME_API_BASE="http://localhost:8080/api"   # change to 8081/8082 if needed
+GAME_API_BASE="http://localhost:8082/api"   # change to 8081/8082 if needed
 
 # Files (relative to current directory)
 THUMBNAIL_FILE="./thumbnail.png"
@@ -125,7 +125,7 @@ trap 'rm -f "$METADATA_FILE"' EXIT
 
 cat > "$METADATA_FILE" << 'EOF'
 {
-  "name": "Tic Tac Toe (Self-hosted)",
+  "name": "MEOW GAME ",
   "description": "Classic 3x3 Tic Tac Toe game against an AI.",
   "rules": "Place three of your marks in a horizontal, vertical, or diagonal row to win.",
   "shortDescription": "Simple Tic Tac Toe game.",
@@ -226,6 +226,36 @@ fi
 
 echo "Game marked ONLINE."
 
+###################################
+# 5. Fetch Developer API Key      #
+###################################
+
+echo "Fetching developer API key..."
+
+API_KEY_BODY_FILE=$(mktemp)
+API_KEY_CODE=$(
+  curl -s -o "$API_KEY_BODY_FILE" -w '%{http_code}' \
+    -X GET "${GAME_API_BASE}/developers/me/api-key" \
+    -H "Authorization: Bearer ${DEV_ACCESS_TOKEN}"
+)
+
+API_KEY_RESPONSE=$(cat "$API_KEY_BODY_FILE")
+rm -f "$API_KEY_BODY_FILE"
+
+echo "API Key http status: $API_KEY_CODE"
+
+if [[ "$API_KEY_CODE" == 2* ]]; then
+  DEVELOPER_API_KEY=$(echo "$API_KEY_RESPONSE" | jq -r '.key // empty')
+  if [ -n "$DEVELOPER_API_KEY" ] && [ "$DEVELOPER_API_KEY" != "null" ]; then
+    echo "Developer API Key retrieved."
+  else
+    echo "Warning: could not extract API key from response" >&2
+  fi
+else
+  echo "Warning: failed to fetch developer API key (HTTP $API_KEY_CODE)" >&2
+  DEVELOPER_API_KEY=""
+fi
+
 ###########################
 # Final output            #
 ###########################
@@ -233,3 +263,6 @@ echo "Game marked ONLINE."
 echo
 echo "✅ Done! Game is uploaded and online."
 echo "Game ID: ${GAME_ID}"
+if [ -n "$DEVELOPER_API_KEY" ]; then
+  echo "Developer API Key: ${DEVELOPER_API_KEY}"
+fi
