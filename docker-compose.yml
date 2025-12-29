@@ -15,7 +15,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://dev-postgres:5432/platform_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_HIBERNATE_DDL_AUTO: create
       RABBITMQ_HOST: app_rabbitmq
       RABBITMQ_PORT: 5672
       RABBITMQ_USERNAME: user
@@ -23,7 +23,7 @@ services:
       KEYCLOAK_SERVER_URL: http://idp_keycloak:8080
       KEYCLOAK_REALM: sillyseal
       KEYCLOAK_CLIENT_ID: spring-admin
-      KEYCLOAK_CLIENT_SECRET: DtM9e5gtLLxgF6RHvccajF2dVaYzRlr6
+      KEYCLOAK_CLIENT_SECRET: TUgiJphHXjyxr4ue4MwFgA8kVnLWrlC2
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8180/realms/sillyseal
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://idp_keycloak:8080/realms/sillyseal/protocol/openid-connect/certs
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUDIENCES: sillyseal-frontend,account
@@ -55,7 +55,7 @@ services:
       RABBITMQ_DEFAULT_USER: 'user'
       RABBITMQ_DEFAULT_PASS: 'password'
     ports:
-      - "6000:5672" #AMQP
+      - "5672:5672" #AMQP
       - "15000:15672" #MGMT
     volumes:
       - ./rabbitmq/data/:/var/lib/rabbitmq/:Z
