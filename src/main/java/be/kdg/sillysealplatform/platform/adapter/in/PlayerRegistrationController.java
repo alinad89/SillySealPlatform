@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.platform.adapter.in;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.platform.adapter.in.response.PlayerCreatedResponse;
-import be.kdg.sillysealplatform.platform.port.in.RegisterPlayerUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.RegisterPlayerCommand;
+import be.kdg.sillysealplatform.platform.port.in.usecase.RegisterPlayerUseCase;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.RegisterPlayerCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;

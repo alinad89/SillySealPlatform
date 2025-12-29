@@ -31,7 +31,7 @@ public class GameLibrary {
     }
 
     private GameLibrary() {
-        this.id = GameLibraryId.random();
+        this.id = GameLibraryId.generate();
         this.games = new ArrayList<>();
     }
 

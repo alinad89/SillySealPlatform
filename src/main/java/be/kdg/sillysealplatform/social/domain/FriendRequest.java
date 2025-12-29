@@ -32,7 +32,7 @@ public class FriendRequest {
 
     public static FriendRequest issue(PlayerId sender, PlayerId receiver) {
         return new FriendRequest(
-                FriendRequestId.random(),
+                FriendRequestId.generate(),
                 sender,
                 receiver,
                 Instant.now()

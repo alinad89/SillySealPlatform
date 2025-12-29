@@ -1,5 +1,6 @@
 package be.kdg.sillysealplatform.chatbot.domain;
 
+import be.kdg.sillysealplatform.chatbot.domain.exception.ChatOwnershipException;
 import be.kdg.sillysealplatform.chatbot.domain.value.Message;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
@@ -28,7 +29,7 @@ public class Chat {
     }
 
     private Chat(UserId user, Message message) {
-        this(new ChatId(UUID.randomUUID()), user, List.of(message), "");
+        this(ChatId.generate(), user, List.of(message), "");
     }
 
     public static Chat create(UserId user, String messageContent) {

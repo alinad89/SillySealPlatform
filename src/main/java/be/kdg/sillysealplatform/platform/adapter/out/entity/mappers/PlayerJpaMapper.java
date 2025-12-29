@@ -2,6 +2,7 @@ package be.kdg.sillysealplatform.platform.adapter.out.entity.mappers;
 
 import be.kdg.sillysealplatform.platform.adapter.out.entity.PlayerJpaEntity;
 import be.kdg.sillysealplatform.platform.domain.Player;
+import be.kdg.sillysealplatform.platform.domain.value.ExternalPlayerReference;
 import be.kdg.sillysealplatform.platform.domain.value.GameLibraryId;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
 
@@ -16,12 +17,12 @@ public class PlayerJpaMapper {
         }
 
         return Player.rehydrate(
-                new PlayerId(entity.getId()),
+                PlayerId.of(entity.getId()),
                 entity.getUsername(),
                 entity.getEmail(),
-                new GameLibraryId(entity.getGameLibrary()),
+                GameLibraryId.of(entity.getGameLibrary()),
                 entity.getHistory(),
-                entity.getSub()
+                ExternalPlayerReference.of(entity.getSub())
         );
     }
 
@@ -32,7 +33,7 @@ public class PlayerJpaMapper {
 
         return new PlayerJpaEntity(
                 player.getId() != null ? player.getId().id() : null,
-                player.getSub(),
+                player.getExternalReference().value(),
                 player.getUsername(),
                 player.getEmail(),
                 player.getGameLibrary().id(),

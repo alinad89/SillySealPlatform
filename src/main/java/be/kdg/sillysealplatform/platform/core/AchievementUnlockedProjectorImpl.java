@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.platform.core;
 
-import be.kdg.sillysealplatform.platform.port.in.AchievementUnlockedProjector;
-import be.kdg.sillysealplatform.platform.port.in.command.UnlockAchievementCommand;
+import be.kdg.sillysealplatform.platform.port.in.projector.AchievementUnlockedProjector;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.UnlockAchievementCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadGameLibraryPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveGameLibraryPort;

@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.platform.core;
 
-import be.kdg.sillysealplatform.platform.port.in.AddGameToFavouriteUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.AddGameToFavouriteCommand;
+import be.kdg.sillysealplatform.platform.port.in.usecase.AddGameToFavouriteUseCase;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.AddGameToFavouriteCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadGameLibraryPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadGamePort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;

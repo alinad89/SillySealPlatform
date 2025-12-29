@@ -23,7 +23,7 @@ public class GameSession {
     }
 
     private GameSession(GameResult result) {
-        this(GameSessionId.random(), LocalDateTime.now(), result);
+        this(GameSessionId.generate(), LocalDateTime.now(), result);
     }
 
     public static GameSession create(GameResult result) {

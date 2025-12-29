@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.adapter.out.dto.RecommendationResponse;
-import be.kdg.sillysealplatform.platform.port.in.GetPlayerRecommendationsQuery;
-import be.kdg.sillysealplatform.platform.port.in.query.FindPlayerRecommendationsQuery;
+import be.kdg.sillysealplatform.platform.port.in.query.GetPlayerRecommendationsQuery;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.FindPlayerRecommendationsQuery;
 import be.kdg.sillysealplatform.platform.port.out.RecommendationPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

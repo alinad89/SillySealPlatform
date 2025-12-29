@@ -6,11 +6,13 @@ import be.kdg.sillysealplatform.chessanticorruption.domain.LobbyProjection;
 import be.kdg.sillysealplatform.chessanticorruption.port.out.LoadLobbyProjectionPort;
 import be.kdg.sillysealplatform.chessanticorruption.port.out.SaveLobbyProjectionPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 import java.util.UUID;
 
+@Order(1)
 @Component
 @RequiredArgsConstructor
 public class LobbyProjectionAdapter implements SaveLobbyProjectionPort, LoadLobbyProjectionPort {

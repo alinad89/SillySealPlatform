@@ -2,11 +2,11 @@ package be.kdg.sillysealplatform.social.core;
 
 import be.kdg.sillysealplatform.social.domain.LobbyInvitation;
 import be.kdg.sillysealplatform.social.domain.ids.PlayerId;
-import be.kdg.sillysealplatform.social.ports.in.ListIncomingLobbyInvitationsQuery;
-import be.kdg.sillysealplatform.social.ports.in.view.LobbyInvitationUserView;
-import be.kdg.sillysealplatform.social.ports.in.view.LobbyInvitationView;
-import be.kdg.sillysealplatform.social.ports.out.lobbyInvitation.LoadLobbyInvitationPort;
-import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
+import be.kdg.sillysealplatform.social.port.in.query.ListIncomingLobbyInvitationsQuery;
+import be.kdg.sillysealplatform.social.port.in.dto.view.LobbyInvitationUserView;
+import be.kdg.sillysealplatform.social.port.in.dto.view.LobbyInvitationView;
+import be.kdg.sillysealplatform.social.port.out.lobbyInvitation.LoadLobbyInvitationPort;
+import be.kdg.sillysealplatform.social.port.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

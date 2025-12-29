@@ -21,7 +21,7 @@ public class FriendList {
     }
 
     public static FriendList create(PlayerId owner) {
-        return new FriendList(FriendListId.random(), owner);
+        return new FriendList(FriendListId.generate(), owner);
     }
 
     public static FriendList rehydrate(FriendListId id, PlayerId owner, Set<PlayerId> friends) {

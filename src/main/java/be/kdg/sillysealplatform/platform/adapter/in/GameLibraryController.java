@@ -5,14 +5,14 @@ import be.kdg.sillysealplatform.platform.adapter.in.request.AddGameToGameLibrary
 import be.kdg.sillysealplatform.platform.adapter.in.request.ChangeFavouriteStatusRequest;
 import be.kdg.sillysealplatform.platform.adapter.in.response.GameLibraryResponse;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
-import be.kdg.sillysealplatform.platform.port.in.AddGameToFavouriteUseCase;
-import be.kdg.sillysealplatform.platform.port.in.AddGameToGameLibraryUseCase;
-import be.kdg.sillysealplatform.platform.port.in.GameLibraryQuery;
-import be.kdg.sillysealplatform.platform.port.in.RemoveGameFromFavouriteUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.AddGameToFavouriteCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.AddGameToGameLibraryCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.RemoveGameFromFavouriteCommand;
-import be.kdg.sillysealplatform.platform.port.in.query.QueryGameLibraryForUser;
+import be.kdg.sillysealplatform.platform.port.in.query.GameLibraryQuery;
+import be.kdg.sillysealplatform.platform.port.in.usecase.AddGameToFavouriteUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.AddGameToGameLibraryUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.RemoveGameFromFavouriteUseCase;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.AddGameToFavouriteCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.AddGameToGameLibraryCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.RemoveGameFromFavouriteCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.QueryGameLibraryForUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,7 +42,7 @@ public class GameLibraryController {
     @PatchMapping("/me/games")
     public ResponseEntity<Void> addGame(@AuthenticationPrincipal CustomPrincipal principal,
                                         @RequestBody AddGameToGameLibraryRequest request) {
-        addGameToGameLibraryUseCase.handle(new AddGameToGameLibraryCommand(new GameId(UUID.fromString(request.gameId())),
+        addGameToGameLibraryUseCase.handle(new AddGameToGameLibraryCommand(GameId.of(UUID.fromString(request.gameId())),
                 principal.subjectId()));
         return ResponseEntity.noContent().build();
     }
@@ -53,9 +53,9 @@ public class GameLibraryController {
                                                    @RequestBody ChangeFavouriteStatusRequest request) {
         switch (request.action()) {
             case MARK_AS_FAVOURITE -> addGameToFavouriteUseCase.handle(new AddGameToFavouriteCommand(
-                    new GameId(UUID.fromString(gameId)),principal.subjectId()));
+                    GameId.of(UUID.fromString(gameId)),principal.subjectId()));
             case REMOVE_FROM_FAVOURITE -> removeGameFromFavouriteUseCase.handle(new RemoveGameFromFavouriteCommand(
-                    new GameId(UUID.fromString(gameId)),principal.subjectId()
+                    GameId.of(UUID.fromString(gameId)),principal.subjectId()
             ));
         }
         return ResponseEntity.noContent().build();

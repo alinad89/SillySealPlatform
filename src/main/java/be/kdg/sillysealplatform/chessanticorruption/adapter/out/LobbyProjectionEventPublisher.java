@@ -5,10 +5,12 @@ import be.kdg.sillysealplatform.chessanticorruption.port.out.SaveLobbyProjection
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
+@Order(2)
 @Component
 @RequiredArgsConstructor
 @Slf4j

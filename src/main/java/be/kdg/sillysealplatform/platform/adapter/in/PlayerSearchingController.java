@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.platform.adapter.in;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.platform.adapter.in.response.PlayerSearchResponse;
-import be.kdg.sillysealplatform.platform.port.in.SearchPlayersQuery;
-import be.kdg.sillysealplatform.platform.port.in.query.SearchPlayerByUsernameQuery;
+import be.kdg.sillysealplatform.platform.port.in.query.SearchPlayersQuery;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.SearchPlayerByUsernameQuery;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

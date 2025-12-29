@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.platform.core;
 
-import be.kdg.sillysealplatform.platform.port.in.RemoveGameFromFavouriteUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.RemoveGameFromFavouriteCommand;
+import be.kdg.sillysealplatform.platform.port.in.usecase.RemoveGameFromFavouriteUseCase;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.RemoveGameFromFavouriteCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadGameLibraryPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveGameLibraryPort;

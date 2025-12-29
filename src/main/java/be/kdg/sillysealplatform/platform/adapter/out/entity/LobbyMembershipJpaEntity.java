@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "lobby_memberships")
+@Table(name = "lobby_memberships", schema = "platform")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -29,6 +29,7 @@ public class LobbyMembershipJpaEntity {
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
+            schema = "platform",
             name = "lobby_membership_participants",
             joinColumns = @JoinColumn(name = "membership_id"),
             inverseJoinColumns = @JoinColumn(name = "participant_id")

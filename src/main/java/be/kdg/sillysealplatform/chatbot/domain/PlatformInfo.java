@@ -9,33 +9,24 @@ import java.util.List;
 
 @Getter
 public class PlatformInfo {
-    private String gameplayInfo;
-    private String navigationInfo;
-    private String accountManagementInfo;
+    private List<String> content = new ArrayList<>();
+    private int totalChunk;
+    private boolean autoChunk;
     private List<DomainEvent> events = new ArrayList<>();
-
-    private static final String GAMEPLAY_INFO_DEFAULT = "Gameplay info";
-    private static final String NAVIGATION_INFO_DEFAULT = "Navigation info";
-    private static final String ACCOUNT_MANAGEMENT_INFO_DEFAULT = "Account management info";
 
     private static PlatformInfo instance;
 
-    private PlatformInfo(String gameplayInfo,
-                         String navigationInfo,
-                         String accountManagementInfo) {
-        this.setGameplayInfo(gameplayInfo);
-        this.setNavigationInfo(navigationInfo);
-        this.setAccountManagementInfo(accountManagementInfo);
+    private PlatformInfo(List<String> content, int totalChunk, boolean autoChunk) {
+        this.content = content;
+        this.totalChunk = totalChunk;
+        this.autoChunk = autoChunk;
     }
 
-    public static PlatformInfo init(String gameplayInfo,
-                                                 String navigationInfo,
-                                                 String accountManagementInfo) {
+    public static PlatformInfo init(List<String> content, int totalChunk, boolean autoChunk) {
         if (instance != null) {
             throw new IllegalStateException("PlatformInfo already initialized");
         }
-        instance = new PlatformInfo(gameplayInfo, navigationInfo, accountManagementInfo);
-        instance.addEventPlatformInfoUpdated();
+        instance = new PlatformInfo(content,totalChunk,autoChunk);
         return instance;
     }
 
@@ -44,57 +35,42 @@ public class PlatformInfo {
     }
 
     public static PlatformInfo init() {
-        return init(GAMEPLAY_INFO_DEFAULT, NAVIGATION_INFO_DEFAULT, ACCOUNT_MANAGEMENT_INFO_DEFAULT);
+        return init(List.of(),0,false);
     }
 
     public static PlatformInfo getInstance() {
         if (instance == null) {
-            throw new IllegalStateException("PlatformInfo not initialized yet");
+            return PlatformInfo.init();
         }
         return instance;
     }
 
-    // --- domain update methods ---
-    public void changeGameplayInfo(String newGameplayInfo) {
-        setGameplayInfo(newGameplayInfo);
-        instance.addEventPlatformInfoUpdated();
+    public void replaceRagVaultContent(List<String> content) {
+        if (content == null) {
+            throw new IllegalArgumentException("RAG vault content cannot be null");
+        }
+        for (String item : content) {
+            requireNonBlank(item, "RAG vault content item");
+        }
+        this.content = content.isEmpty() ? List.of() : List.copyOf(content);
     }
 
-    public void changeNavigationInfo(String newNavigationInfo) {
-        setNavigationInfo(newNavigationInfo);
-        instance.addEventPlatformInfoUpdated();
+    public void turnOnAutoChunk() {
+        this.autoChunk = true;
     }
 
-    public void changeAccountManagementInfo(String newAccountManagementInfo) {
-        setAccountManagementInfo(newAccountManagementInfo);
-        instance.addEventPlatformInfoUpdated();
+    public void turnOffAutoChunk() {
+        this.autoChunk = false;
     }
 
-    // --- internal invariant-checking setters ---
-    private void setGameplayInfo(String gameplayInfo) {
-        requireNonBlank(gameplayInfo, "Gameplay info");
-        this.gameplayInfo = gameplayInfo;
+    public void updateTotalChunks(int totalChunk) {
+        this.totalChunk = totalChunk;
     }
 
-    private void setNavigationInfo(String navigationInfo) {
-        requireNonBlank(navigationInfo, "Navigation info");
-        this.navigationInfo = navigationInfo;
-    }
-
-    private void setAccountManagementInfo(String accountManagementInfo) {
-        requireNonBlank(accountManagementInfo, "Account management info");
-        this.accountManagementInfo = accountManagementInfo;
-    }
 
     private void requireNonBlank(String value, String label) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(label + " cannot be null or blank");
         }
-    }
-
-    private void addEventPlatformInfoUpdated() {
-        this.getEvents().add(
-                new PlatformInfoUpdatedEvent(this.getGameplayInfo(), this.getNavigationInfo(),
-                        this.getAccountManagementInfo()));
     }
 }

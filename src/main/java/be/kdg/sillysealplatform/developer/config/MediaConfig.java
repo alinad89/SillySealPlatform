@@ -1,9 +1,9 @@
 package be.kdg.sillysealplatform.developer.config;
 
-import be.kdg.sillysealplatform.developer.adapters.out.media.CloudinaryFileStorage;
-import be.kdg.sillysealplatform.developer.adapters.out.media.CloudinaryImageStorage;
-import be.kdg.sillysealplatform.developer.ports.out.media.FileStoragePort;
-import be.kdg.sillysealplatform.developer.ports.out.media.ImageStoragePort;
+import be.kdg.sillysealplatform.developer.adapter.out.media.CloudinaryFileStorage;
+import be.kdg.sillysealplatform.developer.adapter.out.media.CloudinaryImageStorage;
+import be.kdg.sillysealplatform.developer.port.out.media.FileStoragePort;
+import be.kdg.sillysealplatform.developer.port.out.media.ImageStoragePort;
 import com.cloudinary.Cloudinary;
 
 import org.springframework.beans.factory.annotation.Value;

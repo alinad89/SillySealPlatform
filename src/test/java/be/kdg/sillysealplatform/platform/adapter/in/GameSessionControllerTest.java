@@ -5,10 +5,10 @@ import be.kdg.sillysealplatform.platform.domain.GameSession;
 import be.kdg.sillysealplatform.platform.domain.enums.GameResult;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.domain.value.GameSessionId;
-import be.kdg.sillysealplatform.platform.port.in.FetchGameSessionForSpecificGamePort;
-import be.kdg.sillysealplatform.platform.port.in.FetchGameSessionsForSpecificGamePort;
-import be.kdg.sillysealplatform.platform.port.in.query.FetchGameSessionQuery;
-import be.kdg.sillysealplatform.platform.port.in.query.FetchGameSessionsQuery;
+import be.kdg.sillysealplatform.platform.port.in.query.FetchGameSessionForSpecificGamePort;
+import be.kdg.sillysealplatform.platform.port.in.query.FetchGameSessionsForSpecificGamePort;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.FetchGameSessionQuery;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.FetchGameSessionsQuery;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -73,11 +73,11 @@ class GameSessionControllerTest {
     void getGameSessions_returnsSessionsForGame() throws Exception {
         var gameId = UUID.randomUUID();
         var sessions = List.of(
-                GameSession.rehydrate(new GameSessionId(UUID.randomUUID()), LocalDateTime.parse("2024-01-01T10:00:00"), GameResult.WIN),
-                GameSession.rehydrate(new GameSessionId(UUID.randomUUID()), LocalDateTime.parse("2024-01-02T12:30:00"), GameResult.DRAW)
+                GameSession.rehydrate(GameSessionId.generate(), LocalDateTime.parse("2024-01-01T10:00:00"), GameResult.WIN),
+                GameSession.rehydrate(GameSessionId.generate(), LocalDateTime.parse("2024-01-02T12:30:00"), GameResult.DRAW)
         );
 
-        when(fetchGameSessionsForSpecificGamePort.handle(new FetchGameSessionsQuery(principal.subjectId(), new GameId(gameId))))
+        when(fetchGameSessionsForSpecificGamePort.handle(new FetchGameSessionsQuery(principal.subjectId(), GameId.of(gameId))))
                 .thenReturn(sessions);
 
         mockMvc.perform(get("/api/games/{gameId}/game-sessions", gameId)
@@ -98,9 +98,9 @@ class GameSessionControllerTest {
     void getSingleGameSession_returnsSession() throws Exception {
         var gameId = UUID.randomUUID();
         var sessionId = UUID.randomUUID();
-        var session = GameSession.rehydrate(new GameSessionId(sessionId), LocalDateTime.parse("2024-01-03T15:45:00"), GameResult.LOSS);
+        var session = GameSession.rehydrate(GameSessionId.of(sessionId), LocalDateTime.parse("2024-01-03T15:45:00"), GameResult.LOSS);
 
-        when(fetchGameSessionForSpecificGamePort.handle(new FetchGameSessionQuery(principal.subjectId(), new GameId(gameId), new GameSessionId(sessionId))))
+        when(fetchGameSessionForSpecificGamePort.handle(new FetchGameSessionQuery(principal.subjectId(), GameId.of(gameId), GameSessionId.of(sessionId))))
                 .thenReturn(session);
 
         mockMvc.perform(get("/api/games/{gameId}/game-sessions/{id}", gameId, sessionId)

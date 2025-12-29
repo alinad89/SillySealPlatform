@@ -20,7 +20,7 @@ import java.util.Set;
 import java.util.UUID;
 
 @Entity
-@Table(name = "owned_games")
+@Table(name = "owned_games", schema = "platform")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -39,7 +39,7 @@ public class OwnedGameJpaEntity {
     private boolean favourite;
 
     @ElementCollection
-    @CollectionTable(name = "owned_game_achievements", joinColumns = @JoinColumn(name = "owned_game_id"))
+    @CollectionTable(schema = "platform", name = "owned_game_achievements", joinColumns = @JoinColumn(name = "owned_game_id"))
     @Column(name = "achievement_id")
     private Set<UUID> achievementsObtained = new HashSet<>();
 

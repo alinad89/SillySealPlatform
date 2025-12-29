@@ -2,11 +2,11 @@ package be.kdg.sillysealplatform.social.core;
 
 import be.kdg.sillysealplatform.social.domain.ExternalPlayerReference;
 import be.kdg.sillysealplatform.social.domain.ids.FriendRequestId;
-import be.kdg.sillysealplatform.social.ports.in.DeclineFriendRequestUseCase;
-import be.kdg.sillysealplatform.social.ports.in.command.FriendRequestDeclinedCommand;
-import be.kdg.sillysealplatform.social.ports.out.friendRequest.LoadFriendRequestPort;
-import be.kdg.sillysealplatform.social.ports.out.friendRequest.SaveFriendRequestPort;
-import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
+import be.kdg.sillysealplatform.social.port.in.usecase.DeclineFriendRequestUseCase;
+import be.kdg.sillysealplatform.social.port.in.dto.command.FriendRequestDeclinedCommand;
+import be.kdg.sillysealplatform.social.port.out.friendRequest.LoadFriendRequestPort;
+import be.kdg.sillysealplatform.social.port.out.friendRequest.SaveFriendRequestPort;
+import be.kdg.sillysealplatform.social.port.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,7 +27,7 @@ public class DeclineFriendRequestUseCaseImpl implements DeclineFriendRequestUseC
                 .orElseThrow(() -> new IllegalArgumentException("Player not found for subject ID: " + cmd.sub()));
         var receiverId = receiverProjection.id();
 
-        var friendRequestId = new FriendRequestId(cmd.friendRequestId());
+        var friendRequestId = FriendRequestId.of(cmd.friendRequestId());
         var friendRequest = loadFriendRequestPort.findById(friendRequestId)
                 .orElseThrow(() -> new IllegalArgumentException("Friend request not found"));
 

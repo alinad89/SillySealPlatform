@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.GameLibrary;
-import be.kdg.sillysealplatform.platform.port.in.GameLibraryQuery;
-import be.kdg.sillysealplatform.platform.port.in.query.QueryGameLibraryForUser;
+import be.kdg.sillysealplatform.platform.port.in.query.GameLibraryQuery;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.QueryGameLibraryForUser;
 import be.kdg.sillysealplatform.platform.port.out.LoadGameLibraryPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import lombok.RequiredArgsConstructor;

@@ -11,8 +11,14 @@ import be.kdg.sillysealplatform.platform.adapter.in.response.ParticipantDto;
 import be.kdg.sillysealplatform.platform.domain.lobby.Lobby;
 import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
-import be.kdg.sillysealplatform.platform.port.in.*;
-import be.kdg.sillysealplatform.platform.port.in.command.*;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.*;
+import be.kdg.sillysealplatform.platform.port.in.query.GetMyLobbyQuery;
+import be.kdg.sillysealplatform.platform.port.in.usecase.CreateLobbyUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.LeaveLobbyUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.SetLobbyModeToPveWithMCTSUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.SetLobbyModeToPveWithMLUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.SetLobbyModeToPvpUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.StartGameUseCase;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -41,7 +47,7 @@ public class LobbyController {
                                                            @RequestBody CreateLobbyRequest request) {
         Lobby l = createLobbyUseCase.handle(new CreateLobbyCommand(
                 user.subjectId(),
-                new GameId(UUID.fromString(request.gameId()))
+                GameId.of(UUID.fromString(request.gameId()))
         ));
         return ResponseEntity.status(HttpStatus.CREATED).body(new NewLobbyResponse(l.getId().id().toString(),
                 l.getKey().value()));

@@ -1,8 +1,8 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.GameHistory;
-import be.kdg.sillysealplatform.platform.port.in.ConfirmGamePurchaseUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.ConfirmGamePurchaseCommand;
+import be.kdg.sillysealplatform.platform.port.in.usecase.ConfirmGamePurchaseUseCase;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.ConfirmGamePurchaseCommand;
 import be.kdg.sillysealplatform.platform.port.out.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

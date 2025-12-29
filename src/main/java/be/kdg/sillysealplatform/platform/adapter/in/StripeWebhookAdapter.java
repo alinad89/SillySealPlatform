@@ -4,8 +4,8 @@ package be.kdg.sillysealplatform.platform.adapter.in;
 import be.kdg.sillysealplatform.platform.domain.exceptions.PaymentFailedException;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
-import be.kdg.sillysealplatform.platform.port.in.ConfirmGamePurchaseUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.ConfirmGamePurchaseCommand;
+import be.kdg.sillysealplatform.platform.port.in.usecase.ConfirmGamePurchaseUseCase;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.ConfirmGamePurchaseCommand;
 import com.nimbusds.jose.shaded.gson.JsonObject;
 import com.nimbusds.jose.shaded.gson.JsonParser;
 import com.stripe.exception.SignatureVerificationException;
@@ -63,8 +63,8 @@ public class StripeWebhookAdapter {
             log.debug("📦 Session ID from payload: {}", sessionId);
 
             Session session = Session.retrieve(sessionId);
-            PlayerId playerId = new PlayerId(UUID.fromString(session.getMetadata().get("playerId")));
-            GameId gameId = new GameId(UUID.fromString(session.getMetadata().get("gameId")));
+            PlayerId playerId = PlayerId.of(UUID.fromString(session.getMetadata().get("playerId")));
+            GameId gameId = GameId.of(UUID.fromString(session.getMetadata().get("gameId")));
             confirmGamePurchaseUseCase.handle(new ConfirmGamePurchaseCommand(playerId, gameId));
 
         } catch (Exception e) {

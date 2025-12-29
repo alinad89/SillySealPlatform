@@ -1,8 +1,9 @@
 package be.kdg.sillysealplatform.chatbot.adapter.in.listener;
 
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
-import be.kdg.sillysealplatform.chatbot.port.in.PlayerRegisteredProjector;
-import be.kdg.sillysealplatform.chatbot.port.in.command.ProjectPlayerRegisteredCommand;
+import be.kdg.sillysealplatform.chatbot.domain.value.id.ExternalUserReference;
+import be.kdg.sillysealplatform.chatbot.port.in.projector.PlayerRegisteredProjector;
+import be.kdg.sillysealplatform.chatbot.port.in.dto.command.ProjectPlayerRegisteredCommand;
 import be.kdg.sillysealplatform.common.events.platform.PlayerRegisteredEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
@@ -16,7 +17,8 @@ public class PlayerRegisteredListener {
     @EventListener
     public void on(PlayerRegisteredEvent event){
         var command = new ProjectPlayerRegisteredCommand(
-                new UserId(event.playerId()),
+                UserId.of(event.playerId()),
+                ExternalUserReference.of(event.sub()),
                 event.username()
         );
         playerRegisteredProjector.project(command);

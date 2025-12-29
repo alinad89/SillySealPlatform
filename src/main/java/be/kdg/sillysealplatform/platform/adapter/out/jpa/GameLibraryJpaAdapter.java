@@ -8,10 +8,12 @@ import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
 import be.kdg.sillysealplatform.platform.port.out.LoadGameLibraryPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveGameLibraryPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
+@Order(1)
 @Component
 @RequiredArgsConstructor
 public class GameLibraryJpaAdapter implements SaveGameLibraryPort, LoadGameLibraryPort {

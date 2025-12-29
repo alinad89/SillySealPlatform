@@ -4,8 +4,8 @@ import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.platform.domain.GameLibrary;
 import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
 import be.kdg.sillysealplatform.platform.domain.value.*;
-import be.kdg.sillysealplatform.platform.port.in.GameLibraryQuery;
-import be.kdg.sillysealplatform.platform.port.in.query.QueryGameLibraryForUser;
+import be.kdg.sillysealplatform.platform.port.in.query.GameLibraryQuery;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.QueryGameLibraryForUser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,7 +55,7 @@ class GameLibraryControllerIntegrationTest {
 
     @Test
     void shouldReturnGameLibraryForAuthenticatedPlayer() throws Exception {
-        var achievementId = new AchievementId(UUID.randomUUID());
+        var achievementId = AchievementId.generate();
         var achievement = new Achievement(
                 achievementId,
                 "First Win",
@@ -63,7 +63,7 @@ class GameLibraryControllerIntegrationTest {
                 "Win your first match"
         );
 
-        var gameId = new GameId(UUID.randomUUID());
+        var gameId = GameId.generate();
         var game = Game.project(
                 gameId,
                 "Demo Game",
@@ -80,8 +80,8 @@ class GameLibraryControllerIntegrationTest {
                 new GamePrice(BigDecimal.TEN)
         );
 
-        var ownedGame = new OwnedGame(game, true, new ArrayList<>(List.of(achievementId)), GameHistoryId.random());
-        var gameLibrary = GameLibrary.rehydrate(GameLibraryId.random(), new ArrayList<>(List.of(ownedGame)));
+        var ownedGame = new OwnedGame(game, true, new ArrayList<>(List.of(achievementId)), GameHistoryId.generate());
+        var gameLibrary = GameLibrary.rehydrate(GameLibraryId.generate(), new ArrayList<>(List.of(ownedGame)));
 
         QueryGameLibraryForUser query = new QueryGameLibraryForUser(playerSub);
         when(gameLibraryQuery.query(query)).thenReturn(gameLibrary);

@@ -1,12 +1,12 @@
 package be.kdg.sillysealplatform.developer;
 
-import be.kdg.sillysealplatform.developer.adapters.in.dto.request.CreateGameRequest;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.DeveloperJpaEntity;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.GameJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.in.dto.request.CreateGameRequest;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.DeveloperJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.GameJpaEntity;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.developer.domain.GameTags;
-import be.kdg.sillysealplatform.developer.ports.out.media.FileStoragePort;
-import be.kdg.sillysealplatform.developer.ports.out.media.ImageStoragePort;
+import be.kdg.sillysealplatform.developer.port.out.media.FileStoragePort;
+import be.kdg.sillysealplatform.developer.port.out.media.ImageStoragePort;
 import be.kdg.sillysealplatform.support.TestHelper;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterEach;

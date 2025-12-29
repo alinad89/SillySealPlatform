@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.Player;
 import be.kdg.sillysealplatform.platform.domain.lobby.LobbyMembership;
-import be.kdg.sillysealplatform.platform.port.in.GetMyLobbyQuery;
-import be.kdg.sillysealplatform.platform.port.in.view.MyLobbyView;
+import be.kdg.sillysealplatform.platform.port.in.query.GetMyLobbyQuery;
+import be.kdg.sillysealplatform.platform.port.in.dto.view.MyLobbyView;
 import be.kdg.sillysealplatform.platform.port.out.LoadLobbyMembershipPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import lombok.RequiredArgsConstructor;

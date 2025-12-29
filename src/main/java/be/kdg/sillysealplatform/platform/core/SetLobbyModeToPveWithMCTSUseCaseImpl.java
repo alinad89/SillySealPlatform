@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.platform.core;
 
-import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPveWithMCTSUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPveWithMCTSCommand;
+import be.kdg.sillysealplatform.platform.port.in.usecase.SetLobbyModeToPveWithMCTSUseCase;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.SetLobbyModeToPveWithMCTSCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadLobbyMembershipPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;

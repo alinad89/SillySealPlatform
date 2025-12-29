@@ -14,18 +14,18 @@ import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.domain.value.GamePrice;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyId;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyKey;
-import be.kdg.sillysealplatform.platform.port.in.CreateLobbyUseCase;
-import be.kdg.sillysealplatform.platform.port.in.GetMyLobbyQuery;
-import be.kdg.sillysealplatform.platform.port.in.LeaveLobbyUseCase;
-import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPveWithMCTSUseCase;
-import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPveWithMLUseCase;
-import be.kdg.sillysealplatform.platform.port.in.SetLobbyModeToPvpUseCase;
-import be.kdg.sillysealplatform.platform.port.in.StartGameUseCase;
-import be.kdg.sillysealplatform.platform.port.in.command.CreateLobbyCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPveWithMLCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.SetLobbyModeToPvpCommand;
-import be.kdg.sillysealplatform.platform.port.in.command.StartGameCommand;
-import be.kdg.sillysealplatform.platform.port.in.view.MyLobbyView;
+import be.kdg.sillysealplatform.platform.port.in.query.GetMyLobbyQuery;
+import be.kdg.sillysealplatform.platform.port.in.usecase.CreateLobbyUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.LeaveLobbyUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.SetLobbyModeToPveWithMCTSUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.SetLobbyModeToPveWithMLUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.SetLobbyModeToPvpUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.StartGameUseCase;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.CreateLobbyCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.SetLobbyModeToPveWithMLCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.SetLobbyModeToPvpCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.StartGameCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.view.MyLobbyView;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -174,12 +174,12 @@ class LobbyControllerIntegrationTest {
         UUID lobbyId = UUID.fromString("00000000-0000-0000-0000-000000000002");
         Lobby lobby = Lobby.rehydrate(
                 LobbyId.of(lobbyId),
-                new Game(new GameId(gameId), "Test Game", "desc", "", "", "", "", "", List.of(), List.of(), "", false, new GamePrice(BigDecimal.ZERO)),
+                new Game(GameId.of(gameId), "Test Game", "desc", "", "", "", "", "", List.of(), List.of(), "", false, new GamePrice(BigDecimal.ZERO)),
                 LobbyStatus.WAITING,
                 AiType.NONE,
                 LobbyKey.from("ABC123")
         );
-        when(createLobbyUseCase.handle(new CreateLobbyCommand(USER_ID, new GameId(gameId)))).thenReturn(lobby);
+        when(createLobbyUseCase.handle(new CreateLobbyCommand(USER_ID, GameId.of(gameId)))).thenReturn(lobby);
 
         CreateLobbyRequest request = new CreateLobbyRequest(gameId.toString());
 
@@ -192,7 +192,7 @@ class LobbyControllerIntegrationTest {
                 .andExpect(jsonPath("$.lobbyId").value(lobbyId.toString()))
                 .andExpect(jsonPath("$.key").value("ABC123"));
 
-        verify(createLobbyUseCase).handle(new CreateLobbyCommand(USER_ID, new GameId(gameId)));
+        verify(createLobbyUseCase).handle(new CreateLobbyCommand(USER_ID, GameId.of(gameId)));
     }
 
     @Test

@@ -44,7 +44,7 @@ public class LobbyInvitation {
 
     public static LobbyInvitation issue(PlayerId sender, PlayerId receiver, UUID lobbyId) {
         return new LobbyInvitation(
-                LobbyInvitationId.random(),
+                LobbyInvitationId.generate(),
                 sender,
                 receiver,
                 lobbyId,

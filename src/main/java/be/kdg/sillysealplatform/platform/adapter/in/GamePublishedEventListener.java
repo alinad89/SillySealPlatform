@@ -6,8 +6,8 @@ import be.kdg.sillysealplatform.platform.domain.value.Achievement;
 import be.kdg.sillysealplatform.platform.domain.value.AchievementId;
 import be.kdg.sillysealplatform.platform.domain.value.GameId;
 import be.kdg.sillysealplatform.platform.domain.value.GamePrice;
-import be.kdg.sillysealplatform.platform.port.in.GamePublishedProjector;
-import be.kdg.sillysealplatform.platform.port.in.command.RegisterGameCommand;
+import be.kdg.sillysealplatform.platform.port.in.projector.GamePublishedProjector;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.RegisterGameCommand;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -20,7 +20,7 @@ public class GamePublishedEventListener {
     @EventListener
     public void on(GamePublishedEvent event) {
         projector.project(new RegisterGameCommand(
-                new GameId(event.id()),
+                GameId.of(event.id()),
                 event.name(),
                 event.description(),
                 event.thumbnail(),
@@ -29,7 +29,7 @@ public class GamePublishedEventListener {
                 event.shortDescription(),
                 event.tags().stream().map(GameTags::valueOf).toList(),
                 event.version(),
-                event.achievements().stream().map(a -> new Achievement(new AchievementId(a.id()),
+                event.achievements().stream().map(a -> new Achievement(AchievementId.of(a.id()),
                         a.name(),a.iconUrl(),a.instructions())).toList(),
                 event.url(),
                 event.external(),

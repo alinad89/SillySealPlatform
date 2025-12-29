@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 import java.util.UUID;
 
 @Entity
-@Table(name = "lobbies")
+@Table(name = "lobbies", schema = "platform")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor

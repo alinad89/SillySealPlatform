@@ -24,7 +24,7 @@ public class Lobby {
     }
 
     private Lobby(Game game, LobbyStatus status, AiType aiType, LobbyKey key) {
-        this(LobbyId.random(), game, status, aiType, key);
+        this(LobbyId.generate(), game, status, aiType, key);
     }
 
     protected static Lobby create(Game game) {

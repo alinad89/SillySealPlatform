@@ -20,7 +20,7 @@ public class GameHistory {
     }
 
     private GameHistory() {
-        this(GameHistoryId.random(), new ArrayList<>());
+        this(GameHistoryId.generate(), new ArrayList<>());
     }
 
     public static GameHistory create() {

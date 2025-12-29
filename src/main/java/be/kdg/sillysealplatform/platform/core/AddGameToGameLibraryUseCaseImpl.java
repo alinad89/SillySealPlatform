@@ -1,9 +1,9 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.GameHistory;
-import be.kdg.sillysealplatform.platform.port.in.AddGameToGameLibraryUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.AddGameToGameLibraryUseCase;
 import be.kdg.sillysealplatform.platform.port.out.SaveGameHistoryPort;
-import be.kdg.sillysealplatform.platform.port.in.command.AddGameToGameLibraryCommand;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.AddGameToGameLibraryCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadGameLibraryPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadGamePort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;

@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.enums.GameTags;
 import be.kdg.sillysealplatform.platform.domain.value.Game;
-import be.kdg.sillysealplatform.platform.port.in.ListPlatformGamesQuery;
-import be.kdg.sillysealplatform.platform.port.in.query.FindPlatformGamesQuery;
+import be.kdg.sillysealplatform.platform.port.in.query.ListPlatformGamesQuery;
+import be.kdg.sillysealplatform.platform.port.in.dto.querydto.FindPlatformGamesQuery;
 import be.kdg.sillysealplatform.platform.port.out.LoadGamePort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

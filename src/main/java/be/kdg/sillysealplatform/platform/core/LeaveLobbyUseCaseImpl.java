@@ -1,7 +1,7 @@
 package be.kdg.sillysealplatform.platform.core;
 
 import be.kdg.sillysealplatform.platform.domain.Player;
-import be.kdg.sillysealplatform.platform.port.in.LeaveLobbyUseCase;
+import be.kdg.sillysealplatform.platform.port.in.usecase.LeaveLobbyUseCase;
 import be.kdg.sillysealplatform.platform.port.out.LoadLobbyMembershipPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;

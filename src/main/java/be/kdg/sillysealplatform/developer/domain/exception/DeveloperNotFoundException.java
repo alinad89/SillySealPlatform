@@ -1,6 +1,6 @@
 package be.kdg.sillysealplatform.developer.domain.exception;
 
-import be.kdg.sillysealplatform.developer.domain.DeveloperId;
+import be.kdg.sillysealplatform.developer.domain.value.id.DeveloperId;
 
 public class DeveloperNotFoundException extends RuntimeException {
 

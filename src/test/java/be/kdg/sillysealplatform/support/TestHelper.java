@@ -1,12 +1,12 @@
 package be.kdg.sillysealplatform.support;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.AdministratorJpaEntity;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.DeveloperJpaEntity;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.GameJpaEntity;
-import be.kdg.sillysealplatform.developer.adapters.out.repository.AdminJpaRepository;
-import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRepository;
-import be.kdg.sillysealplatform.developer.adapters.out.repository.GameJpaRepository;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.AdministratorJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.DeveloperJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.GameJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.repository.AdminJpaRepository;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.repository.DeveloperJpaRepository;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.repository.GameJpaRepository;
 import be.kdg.sillysealplatform.developer.domain.GameStatus;
 import be.kdg.sillysealplatform.developer.domain.GameTags;
 import lombok.RequiredArgsConstructor;
@@ -48,6 +48,7 @@ public class TestHelper {
                 UUID.randomUUID(),
                 name,
                 email,
+                UUID.randomUUID().toString(),
                 UUID.randomUUID()
         );
         return developerRepository.saveAndFlush(developer);

@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "chess_acl_lobby_projections")
+@Table(name = "chess_acl_lobby_projections", schema = "chessanticorruption")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -30,6 +30,7 @@ public class LobbyProjectionJpaEntity {
 
     @ElementCollection
     @CollectionTable(
+            schema = "chessanticorruption",
             name = "chess_acl_lobby_projection_players",
             joinColumns = @JoinColumn(name = "lobby_id")
     )

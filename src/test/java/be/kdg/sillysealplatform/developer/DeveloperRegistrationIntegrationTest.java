@@ -2,8 +2,8 @@ package be.kdg.sillysealplatform.developer;
 
 import be.kdg.sillysealplatform.config.CustomPrincipal;
 import be.kdg.sillysealplatform.config.TestConfig;
-import be.kdg.sillysealplatform.developer.adapters.out.entity.DeveloperJpaEntity;
-import be.kdg.sillysealplatform.developer.adapters.out.repository.DeveloperJpaRepository;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.entity.DeveloperJpaEntity;
+import be.kdg.sillysealplatform.developer.adapter.out.jpa.repository.DeveloperJpaRepository;
 import be.kdg.sillysealplatform.support.TestHelper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -72,13 +72,13 @@ class DeveloperRegistrationIntegrationTest {
         mockMvc.perform(post("/api/developers")
                         .with(csrf())
                         .with(authentication(authenticationToken)))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id").value(developerId.toString()));
+                .andExpect(status().isCreated());
 
-        DeveloperJpaEntity saved = developerRepository.findById(developerId)
+        DeveloperJpaEntity saved = developerRepository.findByExternalReference(developerId.toString())
                 .orElseThrow();
         assertEquals(email, saved.getEmail());
         assertEquals(name, saved.getName());
+        assertEquals(developerId.toString(), saved.getExternalReference());
     }
 
     @Test

@@ -1,11 +1,11 @@
 package be.kdg.sillysealplatform.social.core;
 
 import be.kdg.sillysealplatform.social.domain.ExternalPlayerReference;
-import be.kdg.sillysealplatform.social.ports.in.RemoveFriendUseCase;
-import be.kdg.sillysealplatform.social.ports.in.command.RemoveFriendCommand;
-import be.kdg.sillysealplatform.social.ports.out.friendList.LoadFriendListPort;
-import be.kdg.sillysealplatform.social.ports.out.friendList.SaveFriendListPort;
-import be.kdg.sillysealplatform.social.ports.out.playerProjection.LoadPlayerProjectionPort;
+import be.kdg.sillysealplatform.social.port.in.usecase.RemoveFriendUseCase;
+import be.kdg.sillysealplatform.social.port.in.dto.command.RemoveFriendCommand;
+import be.kdg.sillysealplatform.social.port.out.friendList.LoadFriendListPort;
+import be.kdg.sillysealplatform.social.port.out.friendList.SaveFriendListPort;
+import be.kdg.sillysealplatform.social.port.out.playerProjection.LoadPlayerProjectionPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

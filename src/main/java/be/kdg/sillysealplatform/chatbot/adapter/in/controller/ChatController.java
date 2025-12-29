@@ -6,28 +6,23 @@ import be.kdg.sillysealplatform.chatbot.adapter.in.response.ChatContentResponse;
 import be.kdg.sillysealplatform.chatbot.adapter.in.response.ChatIdResponse;
 import be.kdg.sillysealplatform.chatbot.adapter.in.response.GeneralChatResponse;
 import be.kdg.sillysealplatform.chatbot.adapter.in.response.MessageResponse;
-import be.kdg.sillysealplatform.chatbot.adapter.out.dto.RagVaultAddResponse;
-import be.kdg.sillysealplatform.chatbot.adapter.out.dto.RagVaultContentResponse;
 import be.kdg.sillysealplatform.chatbot.domain.Chat;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.ChatId;
 import be.kdg.sillysealplatform.chatbot.domain.value.id.UserId;
-import be.kdg.sillysealplatform.chatbot.port.in.CreateChatUseCase;
-import be.kdg.sillysealplatform.chatbot.port.in.GetChatQuery;
-import be.kdg.sillysealplatform.chatbot.port.in.GetChatsQuery;
-import be.kdg.sillysealplatform.chatbot.port.in.PostMessageUseCase;
-import be.kdg.sillysealplatform.chatbot.port.in.command.CreateChatCommand;
-import be.kdg.sillysealplatform.chatbot.port.in.command.PostMessageCommand;
-import be.kdg.sillysealplatform.chatbot.port.in.queries.GetChatContentQuery;
-import be.kdg.sillysealplatform.chatbot.port.in.queries.GetChatsOfUserQuery;
+import be.kdg.sillysealplatform.chatbot.port.in.usecase.CreateChatUseCase;
+import be.kdg.sillysealplatform.chatbot.port.in.query.GetChatQuery;
+import be.kdg.sillysealplatform.chatbot.port.in.query.GetChatsQuery;
+import be.kdg.sillysealplatform.chatbot.port.in.usecase.PostMessageUseCase;
+import be.kdg.sillysealplatform.chatbot.port.in.dto.command.CreateChatCommand;
+import be.kdg.sillysealplatform.chatbot.port.in.dto.command.PostMessageCommand;
+import be.kdg.sillysealplatform.chatbot.port.in.dto.querydto.GetChatContentQueryDto;
+import be.kdg.sillysealplatform.chatbot.port.in.dto.querydto.GetChatsOfUserQueryDto;
 import be.kdg.sillysealplatform.config.CustomPrincipal;
-import be.kdg.sillysealplatform.developer.adapters.in.dto.request.AddRagContentRequest;
-import be.kdg.sillysealplatform.chatbot.port.in.AddRagVaultContentUseCase;
-import be.kdg.sillysealplatform.chatbot.port.in.GetRagVaultContentUseCase;
-import be.kdg.sillysealplatform.chatbot.port.in.command.AddRagContentCommand;
+import be.kdg.sillysealplatform.chatbot.port.in.usecase.AddPlatformInfoUseCase;
+import be.kdg.sillysealplatform.chatbot.port.in.query.GetPlatformInfoQuery;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -43,8 +38,8 @@ public class ChatController {
     private final PostMessageUseCase postMessageUseCase;
     private final GetChatsQuery getChatsQuery;
     private final GetChatQuery getChatQuery;
-    private final GetRagVaultContentUseCase getRagVaultContentUseCase;
-    private final AddRagVaultContentUseCase addRagVaultContentUseCase;
+    private final GetPlatformInfoQuery getPlatformInfoQuery;
+    private final AddPlatformInfoUseCase addPlatformInfoUseCase;
 
     @PostMapping
     public ResponseEntity<ChatIdResponse> createChat(@AuthenticationPrincipal CustomPrincipal principal,
@@ -60,14 +55,14 @@ public class ChatController {
             @PathVariable UUID id,
             @RequestBody PostChatMessageRequest request) {
         UserId userId = toUserId(principal);
-        Chat chat = postMessageUseCase.handle(new PostMessageCommand(userId, request.message(), new ChatId(id)));
+        Chat chat = postMessageUseCase.handle(new PostMessageCommand(userId, request.message(), ChatId.of(id)));
         return ResponseEntity.status(HttpStatus.CREATED).body(new ChatIdResponse(chat.getChatId().id().toString()));
     }
 
     @GetMapping
     public ResponseEntity<List<GeneralChatResponse>> getAllChats(@AuthenticationPrincipal CustomPrincipal principal) {
         UserId userId = toUserId(principal);
-        var chats = getChatsQuery.getAllChats(new GetChatsOfUserQuery(userId));
+        var chats = getChatsQuery.getAllChats(new GetChatsOfUserQueryDto(userId));
         if (chats.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
         }
@@ -78,7 +73,7 @@ public class ChatController {
     public ResponseEntity<ChatContentResponse> getChatContent(@AuthenticationPrincipal CustomPrincipal principal,
             @PathVariable UUID id) {
         UserId userId = toUserId(principal);
-        Chat chat = getChatQuery.handle(new GetChatContentQuery(userId, new ChatId(id)));
+        Chat chat = getChatQuery.handle(new GetChatContentQueryDto(userId, ChatId.of(id)));
         return ResponseEntity.status(HttpStatus.OK).body(new ChatContentResponse(
                 chat.getChatId().id().toString(),
                 chat.getChatName(),
@@ -88,21 +83,8 @@ public class ChatController {
         ));
     }
 
-    @GetMapping("/rag-vault")
-    @PreAuthorize("hasAuthority('admin')")
-    public ResponseEntity<RagVaultContentResponse> getRagVaultContent() {
-        RagVaultContentResponse response = getRagVaultContentUseCase.getVaultContent();
-        return ResponseEntity.ok(response);
-    }
 
-    @PostMapping("/rag-vault")
-    @PreAuthorize("hasAuthority('admin')")
-    public ResponseEntity<RagVaultAddResponse> addRagVaultContent(@RequestBody AddRagContentRequest request) {
-        AddRagContentCommand command = new AddRagContentCommand(request.content(), request.autoChunk());
-        RagVaultAddResponse response = addRagVaultContentUseCase.addContent(command);
-        return ResponseEntity.ok(response);
-    }
     private UserId toUserId(CustomPrincipal principal) {
-        return new UserId(UUID.fromString(principal.subjectId()));
+        return UserId.of(UUID.fromString(principal.subjectId()));
     }
 }

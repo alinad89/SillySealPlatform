@@ -9,6 +9,14 @@ public record ExternalGameId(UUID value) {
         Objects.requireNonNull(value, "value must not be null");
     }
 
+    public static ExternalGameId generate() {
+        return new ExternalGameId(UUID.randomUUID());
+    }
+
+    public static ExternalGameId of(UUID id) {
+        return new ExternalGameId(id);
+    }
+
     public static ExternalGameId fromString(String raw) {
         Objects.requireNonNull(raw, "raw must not be null");
         return new ExternalGameId(UUID.fromString(raw.trim()));

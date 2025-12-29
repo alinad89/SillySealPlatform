@@ -3,8 +3,8 @@ package be.kdg.sillysealplatform.platform.core;
 import be.kdg.sillysealplatform.platform.domain.Player;
 import be.kdg.sillysealplatform.platform.domain.value.LobbyId;
 import be.kdg.sillysealplatform.platform.domain.value.PlayerId;
-import be.kdg.sillysealplatform.platform.port.in.LobbyInvitationAcceptedProjector;
-import be.kdg.sillysealplatform.platform.port.in.command.ProjectLobbyInvitationAcceptedCommand;
+import be.kdg.sillysealplatform.platform.port.in.projector.LobbyInvitationAcceptedProjector;
+import be.kdg.sillysealplatform.platform.port.in.dto.command.ProjectLobbyInvitationAcceptedCommand;
 import be.kdg.sillysealplatform.platform.port.out.LoadLobbyMembershipPort;
 import be.kdg.sillysealplatform.platform.port.out.LoadPlayerPort;
 import be.kdg.sillysealplatform.platform.port.out.SaveLobbyMembershipPort;
@@ -31,11 +31,11 @@ public class LobbyInvitationAcceptedProjectorImpl implements LobbyInvitationAcce
                 command.lobbyId(), command.senderId(), command.receiverId());
 
         // Load the lobby owners  membership
-        var lobbyId = new LobbyId(command.lobbyId());
+        var lobbyId = LobbyId.of(command.lobbyId());
         var senderMembership = loadLobbyMembershipPort.loadByLobbyId(lobbyId).getFirst();
 
         // Load the joining player (receiver)
-        var receiverId = new PlayerId(command.receiverId());
+        var receiverId = PlayerId.of(command.receiverId());
         Player receiverPlayer = loadPlayerPort.loadPlayerById(receiverId);
 
         // Load the receivers membership
